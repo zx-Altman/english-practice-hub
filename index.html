@@ -236,6 +236,7 @@
     <nav id="tabs">
       <button data-tab="today" class="on">今日练习</button>
       <button data-tab="flash">⚡ 随手练</button>
+      <button data-tab="quick">📝 随手记</button>
       <button data-tab="errors">错题本</button>
       <button data-tab="notes">笔记库</button>
       <button data-tab="recite">必背句</button>
@@ -247,6 +248,7 @@
 <div class="wrap">
   <section class="tab on" id="tab-today"></section>
   <section class="tab" id="tab-flash"></section>
+  <section class="tab" id="tab-quick"></section>
   <section class="tab" id="tab-errors"></section>
   <section class="tab" id="tab-notes"></section>
   <section class="tab" id="tab-recite"></section>
@@ -270,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-11-30"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-11-29d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -317,6 +319,7 @@
     $$("nav button").forEach(b => b.classList.toggle("on", b === btn));
     $$("section.tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + btn.dataset.tab));
     if (btn.dataset.tab === "flash") renderFlash();
+    if (btn.dataset.tab === "quick") renderQuick();
   });
 
   /* ================= TODAY ================= */
@@ -1108,6 +1111,102 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     });
   }
 
+  /* ================= QUICK 随手记 ================= */
+  let quickNotes = store.get("ep_quick_notes", []);   // [{id, en, zh, src, addedAt, pushed}]
+  const saveQuick = () => store.set("ep_quick_notes", quickNotes);
+
+  async function pushQuickNotes() {
+    let token = localStorage.getItem("ep_github_token");
+    if (!token) { $("#tokenModal").style.display = "flex"; $("#ghTokenInput").focus(); return; }
+    const pending = quickNotes.filter(n => !n.pushed);
+    if (!pending.length) return;
+    const st = $("#quickStatus");
+    if (st) st.textContent = "⏳ 正在推送给 Claude 判定...";
+    const body = `## 📝 随手记 · ${todayStr()}
+
+### 待判定条目
+
+${pending.map((n, i) => `#### ${i + 1}. ${n.en}
+- **中文**: ${n.zh || "（未填）"}
+- **来源**: ${n.src || "未标注"}
+- **记录时间**: ${n.addedAt}`).join("\n\n")}
+
+---
+> Claude 判定规则：✅地道且常用 → 笔记库+闪卡；✅地道但不常用 → 不入库（说明原因）；❌有错 → 错题本（原句作挑错素材）；⚠️意思对但不地道 → better version 入闪卡`;
+    try {
+      const res = await fetch("https://api.github.com/repos/zx-Altman/english-practice-hub/issues", {
+        method: "POST",
+        headers: { "Authorization": `Bearer ${token.trim()}`, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
+        body: JSON.stringify({ title: `[随手记] ${todayStr()} · ${pending.length} 条`, body, labels: ["quick-notes"] })
+      });
+      if (res.ok) {
+        const d = await res.json();
+        pending.forEach(n => { n.pushed = true; n.pushedAt = todayStr(); });
+        saveQuick(); renderQuick();
+        if (st) st.innerHTML = `✅ 已推送至 <a href="${d.html_url}" target="_blank" style="color:var(--series); font-weight:600; text-decoration:underline;">Issue #${d.number}</a>，等 Claude 判定后入库`;
+      } else {
+        const errJson = await res.json().catch(() => ({}));
+        if (st) st.textContent = `❌ 推送失败: ${errJson.message || res.statusText}（请检查 Token 权限）`;
+      }
+    } catch (err) {
+      if (st) st.textContent = `❌ 网络异常: ${err.message}`;
+    }
+  }
+
+  function renderQuick() {
+    const el = $("#tab-quick"); if (!el) return;
+    const pending = quickNotes.filter(n => !n.pushed);
+    const inputStyle = "width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font:inherit; background:var(--surface-1); color:var(--ink); box-sizing:border-box;";
+    el.innerHTML = `
+      <div class="card" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:16px; font-weight:700;">📝 随手记</div>
+          <div class="muted" style="font-size:12.5px;">碰到好表达随手记，攒着推给 Claude 判定入库</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin:14px 0 10px;">
+          <input id="qnEn" placeholder="英文短语 / 句子（必填）" style="${inputStyle}">
+          <div style="display:flex; gap:8px;">
+            <input id="qnZh" placeholder="中文意思（必填）" style="${inputStyle}">
+            <select id="qnSrc" style="${inputStyle} width:110px;">
+              <option value="">来源</option>
+              <option>听力</option><option>阅读</option><option>工作</option><option>生活</option><option>其他</option>
+            </select>
+          </div>
+          <button class="btn" id="qnAdd">➕ 记一条</button>
+        </div>
+        ${quickNotes.length ? `
+        <div style="max-height:340px; overflow-y:auto;">
+          ${quickNotes.slice().reverse().map(n => `
+          <div style="display:flex; justify-content:space-between; gap:8px; align-items:center; padding:8px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; ${n.pushed ? "opacity:.6;" : ""}">
+            <div style="flex:1;">
+              <div style="font-weight:600;">${n.en} ${n.src ? `<span style="font-size:11px; color:var(--muted);">[${n.src}]</span>` : ""}</div>
+              <div style="font-size:12.5px; color:var(--muted);">${n.zh || ""} ${n.pushed ? "· ✅ 已推送待判定" : ""}</div>
+            </div>
+            ${n.pushed ? "" : `<button class="btn ghost" data-del="${n.id}" style="padding:2px 10px; font-size:12px;">删除</button>`}
+          </div>`).join("")}
+        </div>` : `<div class="muted" style="font-size:13px; padding:8px 0;">还没有记录。练听力、读文章时碰到想留下来的表达，10 秒记一条。</div>`}
+        <div style="margin-top:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button class="btn" id="qnPush" ${pending.length ? "" : "disabled style='opacity:.55;'"}>🚀 推送给 Claude 判定（${pending.length} 条待推）</button>
+          ${quickNotes.some(n => n.pushed) ? `<button class="btn ghost" id="qnClear">清理已推送</button>` : ""}
+        </div>
+        <div id="quickStatus" style="font-size:13px; color:var(--series); margin-top:6px;"></div>
+      </div>`;
+
+    $("#qnAdd").onclick = () => {
+      const en = $("#qnEn").value.trim(), zh = $("#qnZh").value.trim(), src = $("#qnSrc").value;
+      if (!en || !zh) { alert("英文和中文都要填哦（判定需要对照）"); return; }
+      quickNotes.push({ id: Date.now(), en, zh, src, addedAt: new Date().toLocaleString("zh-CN"), pushed: false });
+      saveQuick(); renderQuick();
+      $("#qnEn").focus();
+    };
+    $("#qnPush").onclick = pushQuickNotes;
+    const clearBtn = $("#qnClear");
+    if (clearBtn) clearBtn.onclick = () => { quickNotes = quickNotes.filter(n => !n.pushed); saveQuick(); renderQuick(); };
+    $$("[data-del]", el).forEach(btn => {
+      btn.onclick = () => { quickNotes = quickNotes.filter(n => String(n.id) !== btn.dataset.del); saveQuick(); renderQuick(); };
+    });
+  }
+
   /* ================= ERRORS ================= */
   let errStatus = "all", errCat = "all";
   function renderErrors() {
@@ -1405,7 +1504,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
 
   /* ---------- init ---------- */
   $("#updatedAt").textContent = D.updatedAt;
-  renderToday(); renderFlash(); renderErrors(); renderNotes(); renderRecite(); renderStats();
+  renderToday(); renderFlash(); renderQuick(); renderErrors(); renderNotes(); renderRecite(); renderStats();
 })();
 
 // PWA Service Worker 注册
