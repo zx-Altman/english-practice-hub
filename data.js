@@ -1703,6 +1703,39 @@ const PRACTICE_DATA = {
       { zh: "他向我求助。", wrong: "he ask help for me", right: "He asked me for help." },
       { zh: "我们现在只能等着看。", wrong: "all we can do is to see and wait", right: "All we can do is wait and see." }
     ]},
+    { group: "错题重铸·工作篇（12月）", items: [
+      { zh: "同事的系统崩了，他马上向我求助。", wrong: "my colleague's system broke out and ask me for help firstly", right: "My colleague's system crashed, and he asked me for help right away." },
+      { zh: "他来电话了。", wrong: "（不会说）", right: "I got a call from him." },
+      { zh: "用户来电说系统遇到问题。", wrong: "he run into the system problem", right: "He called to say he had run into a problem with the system." },
+      { zh: "他电脑中病毒了，向我求助。", wrong: "His computer got poisoned", right: "His computer got a virus, so he asked me for help." },
+      { zh: "用户还在用系统，我得随时待命以防出问题。", wrong: "I need to standby", right: "The users are still using the system, so I need to be on call in case they run into problems." },
+      { zh: "卡住的时候，我会向有经验的同事求助。", wrong: "if i finally can't solve", right: "If I get stuck, I ask an experienced colleague for help." },
+      { zh: "希望客户 IT 团队尽快接手，减轻我的工作量。", wrong: "then can save my work capacity", right: "I hope the client's IT team can take over soon — that would reduce my workload." },
+      { zh: "评审结果公布之前，我们只能等着看。", wrong: "Before the judgement result showed", right: "Before the review results are announced, all we can do is wait and see." },
+      { zh: "我在地铁上听播客，听到一半流量用完了。", wrong: "I listen the half of the podcast", right: "I was listening to a podcast on the subway when I ran out of mobile data." },
+      { zh: "电梯里外国客人问早餐厅在哪。", wrong: "asking where is the breakfast restaurant", right: "A foreign guest in the elevator asked where the breakfast restaurant was." }
+    ]},
+    { group: "错题重铸·生活篇（12月）", items: [
+      { zh: "我嗓子有点疼。", wrong: "my throat felt little sore", right: "My throat felt a little sore." },
+      { zh: "文件落在前台了，你方便的时候去取。", wrong: "you can pick it up", right: "I left the documents at the front desk — you can pick them up whenever it's convenient." },
+      { zh: "教练建议我每周允许自己一顿放纵餐。", wrong: "My fitness coach advice me to have a cheat meal", right: "My coach advised me to have one cheat meal a week." },
+      { zh: "这是我的第一个项目，我也担心做不好新的。", wrong: "I also afraid that I can't do the new project", right: "This is my first project, and I'm also afraid I might not handle the next one as well." },
+      { zh: "这个项目做太久，我有点腻了。", wrong: "I'm boring with that a little", right: "After so long on this project, I'm getting a little bored with it." },
+      { zh: "昨晚面条吃多了，今早还很饱。", wrong: "I ate a lot noodles", right: "I ate a lot of noodles last night, so I was still full this morning." },
+      { zh: "饭后散步有助于消化。", wrong: "it can helps digest", right: "Walking after meals helps with digestion." },
+      { zh: "睡个好觉应该能帮我恢复精力。", wrong: "a whole night sleeping can help me recovered", right: "A good night's sleep should help me recharge." },
+      { zh: "我想知会前台一声。", wrong: "I just want to notice the front desk lightly", right: "I just wanted to let the front desk know." },
+      { zh: "客房已经三天没放纸巾了。", wrong: "They supply the tissue for three days", right: "They haven't left tissues in my room for the past three days." },
+      { zh: "我通常攒一大堆衣服再洗。", wrong: "a big pile dirty clothes", right: "I usually wait until I have a big pile of laundry before doing the washing." },
+      { zh: "错过了直播，今天看回放补上。", wrong: "watch the record video to supply", right: "I missed the livestream, so I'm watching the replay today to make up for it." }
+    ]},
+    { group: "错题重铸·健身篇（12月）", items: [
+      { zh: "今天卧推刷新了个人纪录。", wrong: "I got my best pr record", right: "I hit a new bench-press PR today." },
+      { zh: "冲 70 公斤，还留两次余力。", wrong: "reserve 3 times strength", right: "I'm going for 70 kilos, keeping two reps in reserve." },
+      { zh: "今天练胸。", wrong: "the breast exercise", right: "I'm training chest today." },
+      { zh: "研究表明，休息五天不会掉力量。", wrong: "the survey shows doesn't weak your strength", right: "Studies show that taking five days off won't make you lose strength." },
+      { zh: "嗓子疼，我要放轻松多休息。", wrong: "I will easy myself", right: "I'll take it easy and get some rest." }
+    ]},
     { group: "近况与恢复（11月末）", items: [
       { zh: "好久没练英语了。", wrong: "It's almost about 2 weeks that we haven't practice English", right: "It's been a while since we last practiced English." },
       { zh: "她走后我有点孤单，但我习惯了独自生活。", wrong: "she feels little alone", right: "I felt a little lonely, but I'm used to living on my own." },
