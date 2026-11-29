@@ -270,7 +270,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-11-28"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-11-29"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -321,6 +321,18 @@
 
   /* ================= TODAY ================= */
   const packs = D.packs.slice().sort((a, b) => a.date < b.date ? -1 : 1);
+
+  // 周日：自动生成"周赛·本周错题"动态题包（素材来自本周判定数据，不写入 data.js，周一由 Claude 依 Issue 判定并更新错题本）
+  (function injectWeeklyReview() {
+    const now = new Date();
+    if (now.getDay() !== 0) return;                       // 仅周日生效
+    if (packs.find(p => p.date === todayStr())) return;   // 已有当日题包则不生成
+    const wp = buildWeeklyReview();
+    if (!wp) return;
+    packs.push(wp);
+    packs.sort((a, b) => a.date < b.date ? -1 : 1);
+  })();
+
   let packIdx = packs.findIndex(p => p.date === todayStr());
   // 无今日题包 → 显示最近一期"已到日期"的题包（不提前放出未来的题包）
   if (packIdx < 0) {
@@ -498,6 +510,34 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       syncToGitHub(packs[packIdx], progress[packs[packIdx].date]);
     }
   };
+
+  // 周赛题包：本周出错的条目（按频次降序取前6）+ 顽固户补足至8 + 随机2条毕业抽检
+  function buildWeeklyReview() {
+    const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
+    const grads = (D.errorBank || []).filter(e => e.status === "graduated" && e.wrong);
+    const monday = new Date(); monday.setHours(0, 0, 0, 0); monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+    const thisWeek = errs.filter(e => new Date(e.lastWrong) >= monday).sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0));
+    const pool = thisWeek.slice(0, 6);
+    const seen = new Set(pool.map(e => e.id));
+    errs.slice().sort((a, b) => (b.wrongCount || 0) - (a.wrongCount || 0)).forEach(e => {
+      if (pool.length < 8 && !seen.has(e.id)) { pool.push(e); seen.add(e.id); }
+    });
+    const gradPicks = grads.slice().sort(() => Math.random() - 0.5).slice(0, Math.min(2, grads.length));
+    if (!pool.length && !gradPicks.length) return null;
+    const mkItem = (e, isGrad) => {
+      const tag = isGrad
+        ? `<span style="font-size:12px; color:var(--series); border:1px solid var(--grid); border-radius:6px; padding:0 6px;">🎓 毕业抽检</span>`
+        : `<span style="font-size:12px; color:var(--serious);">已错 ${e.wrongCount || 1} 次</span>`;
+      const useFix = Math.random() < 0.5;
+      return useFix
+        ? { q: `改错：<br>❌ <span style="color:var(--serious)">${e.wrong}</span><br>${tag}${e.sc ? `<br><span style="font-size:12px; color:var(--muted);">📌 ${e.sc}</span>` : ""}`,
+            a: `⭐ ${e.right}`, notes: [e.note] }
+        : { q: `翻译：用英文表达这个意思<br><b>${e.sc || e.wrong}</b><br>${tag}`,
+            a: `⭐ ${e.right}`, notes: [e.note] };
+    };
+    return { date: todayStr(), weekday: "周日", type: "🏆 周赛·本周错题",
+      items: pool.map(e => mkItem(e, false)).concat(gradPicks.map(e => mkItem(e, true))) };
+  }
 
   function renderToday() {
     const el = $("#tab-today");
@@ -1143,15 +1183,33 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   }
 
   /* ================= NOTES ================= */
+  // 笔记库"已入题"判定：该表达是否出现在任何题包内容中（提示性口径：入题≠已掌握）
+  const packCorpus = (D.packs || []).map(p =>
+    p.items.map(it => (it.q || "") + " " + (it.a || "") + " " + (it.notes || []).join(" ")).join(" ")
+  ).join(" ").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ");
+  function noteInPacks(en) {
+    const primary = (en || "").split(/[\/;；]/)[0].toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const words = primary.split(" ").filter(w => w.length > 2);
+    if (words.length < 2) return false;
+    const key = words.slice(0, 4).join(" ");
+    return key.length > 3 && packCorpus.includes(key);
+  }
+
   function renderNotes() {
     const el = $("#tab-notes");
-    el.innerHTML = D.notes.map((g, gi) => `
+    el.innerHTML = D.notes.map((g, gi) => {
+      const covered = g.items.filter(it => noteInPacks(it.en)).length;
+      return `
       <details class="note-group" ${gi === 0 ? "open" : ""}>
-        <summary>${g.scene}<span class="count">${g.items.length} 条</span></summary>
+        <summary>${g.scene}<span class="count">${covered}/${g.items.length} 已入题</span></summary>
         <div class="body">
-          ${g.items.map(it => `<div class="note-item"><div>${it.en}</div><div class="zh">${it.zh}</div></div>`).join("")}
+          ${g.items.map(it => {
+            const inP = noteInPacks(it.en);
+            return `<div class="note-item"><div>${it.en} <span style="font-size:11px; color:${inP ? "var(--good-text)" : "var(--muted)"};">${inP ? "✅ 已入题" : "🆕 未入题"}</span></div><div class="zh">${it.zh}</div></div>`;
+          }).join("")}
         </div>
-      </details>`).join("");
+      </details>`;
+    }).join("");
   }
 
   /* ================= RECITE ================= */
