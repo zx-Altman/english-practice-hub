@@ -1596,7 +1596,8 @@ const PRACTICE_DATA = {
     { id: "day-to-day-ph", zh: "日常业务", en: "day-to-day business", tip: "", tags: "工作" },
     { id: "purchasing-ph", zh: "采购", en: "purchasing / procurement", tip: "供应链语境两个词都常用", tags: "工作" },
     { id: "got-a-call-ph", zh: "接到某人电话", en: "I got a call from him", tip: "不说 the phone call；电话响了 = My phone rang", tags: "生活" },
-    { id: "itinerary-ph", zh: "旅行行程", en: "itinerary", tip: "keep the itinerary relaxed 行程排松点；trip schedule 也可以", tags: "生活" }
+    { id: "itinerary-ph", zh: "旅行行程", en: "itinerary", tip: "keep the itinerary relaxed 行程排松点；trip schedule 也可以", tags: "生活" },
+    { id: "in-case-ph", zh: "以防万一（提前准备）", en: "in case", tip: "in case it rains ≠ if it rains；in case of + 名词", tags: "通用" }
   ],
 
   notes: [
