@@ -1437,6 +1437,10 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "postpone-passive", category: "语法", sc: "新项目被推迟了", wrong: "the new project which has been negotiating will delay", right: "the new project we've been negotiating with the clients has been postponed", note: "①项目被推迟用被动 has been postponed（will delay 是主动）②项目不会自己谈判，主语要换人：we've been negotiating；搁置也可说 has been put on hold", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
+    { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 是正式场合陪同（且不加 with）", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
+    { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
+    { id: "reflect-stuff", category: "词汇", sc: "同事跟我提到房间热", wrong: "my colleague also reflect this stuff with me", right: "my colleague also mentioned this to me", note: "提到某事用 mention sth to sb；reflect 是反射/反思", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process / that introduce the purchase / She get's back", right: "The book uses different examples and walks through the process / that introduces purchasing / She gets back", note: "一般现在时第三人称单数动词加 s（无撇号！）：uses / walks / introduces / gets——get's 是错写；采购作为领域用 purchasing", wrongCount: 3, lastWrong: "2026-11-30", status: "active" },
     { id: "lonely-alone", category: "词汇", sc: "她走后的感受", wrong: "she feels little alone", right: "I felt a little lonely after she left", note: "lonely = 孤单感受；alone / on my own = 独自状态（11-28 讲过，11-30 又写 a little alone——感受必须用 lonely）", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "used-to-doing", category: "语法", sc: "习惯独自生活", wrong: "i have been used to live along", right: "I'm used to living on my own", note: "be used to + doing（11-28 讲过，11-30 又写 used to live）；along ≠ alone 拼写注意", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
@@ -1597,7 +1601,13 @@ const PRACTICE_DATA = {
     { id: "purchasing-ph", zh: "采购", en: "purchasing / procurement", tip: "供应链语境两个词都常用", tags: "工作" },
     { id: "got-a-call-ph", zh: "接到某人电话", en: "I got a call from him", tip: "不说 the phone call；电话响了 = My phone rang", tags: "生活" },
     { id: "itinerary-ph", zh: "旅行行程", en: "itinerary", tip: "keep the itinerary relaxed 行程排松点；trip schedule 也可以", tags: "生活" },
-    { id: "in-case-ph", zh: "以防万一（提前准备）", en: "in case", tip: "in case it rains ≠ if it rains；in case of + 名词", tags: "通用" }
+    { id: "in-case-ph", zh: "以防万一（提前准备）", en: "in case", tip: "in case it rains ≠ if it rains；in case of + 名词", tags: "通用" },
+    { id: "in-a-row-ph", zh: "连续（几天）", en: "in a row", tip: "I've worked out several days in a row 连续练了几天", tags: "健身" },
+    { id: "cover-work-ph", zh: "暂时代班（替同事干活）", en: "cover someone's work", tip: "短期代班用 cover；take over 是正式接管", tags: "工作" },
+    { id: "foreign-friends-ph", zh: "外国朋友", en: "foreign friends", tip: "不说 abroad friends / foreigner friends；abroad 是副词", tags: "通用" },
+    { id: "face-mask-ph", zh: "敷面膜", en: "put on a face mask", tip: "面膜是 face mask", tags: "生活" },
+    { id: "approve-timeoff-ph", zh: "经理批准了休假", en: "he approved a few days off", tip: "跟经理谈休假：talk to my manager about taking some time off", tags: "工作" },
+    { id: "postponed-ph", zh: "被推迟/搁置了", en: "has been postponed / put on hold", tip: "被动；项目延期常用", tags: "工作" }
   ],
 
   notes: [
