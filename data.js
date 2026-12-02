@@ -1437,6 +1437,10 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "backshift-could", category: "语法", sc: "主管今天来告诉我可以休假", wrong: "he told me I can take some days off", right: "he told me I could take a few days off", note: "转述过去说的话要时态回退：can→could、will→would（主句过去时从句跟着退）——与 would/will 辨析同源", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
+    { id: "discuss-communicate", category: "搭配", sc: "和在泰国定居的朋友商量行程", wrong: "I'm still communicating the schedule with my friends", right: "I'm still discussing the plans with my friends", note: "商量某事用 discuss sth with sb（直接及物）；communicate 偏传达信息（communicate sth to sb）；另外长期居住状态用 who live 而非 who have been living", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
+    { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
+    { id: "seems-that", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team seems that they can't take over", right: "It seems that the client's IT team might not be able to take over", note: "seems that 的主语必须是 it：It seems that... 或改用 might not be able to 直接说", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "postpone-passive", category: "语法", sc: "新项目被推迟了", wrong: "the new project which has been negotiating will delay", right: "the new project we've been negotiating with the clients has been postponed", note: "①项目被推迟用被动 has been postponed（will delay 是主动）②项目不会自己谈判，主语要换人：we've been negotiating；搁置也可说 has been put on hold", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 是正式场合陪同（且不加 with）", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
@@ -1446,8 +1450,8 @@ const PRACTICE_DATA = {
     { id: "used-to-doing", category: "语法", sc: "习惯独自生活", wrong: "i have been used to live along", right: "I'm used to living on my own", note: "be used to + doing（11-28 讲过，11-30 又写 used to live）；along ≠ alone 拼写注意", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "fun-fan", category: "词汇", sc: "房间太热找前台要风扇", wrong: "i ask the front desk for a fun", right: "I asked the front desk for a fan", note: "11-30 正确产出 asked the front desk for a fan（修正生效），毕业观察中", wrongCount: 1, lastWrong: "2026-11-28", status: "active" },
     { id: "broke-out", category: "词汇", sc: "同事系统崩溃打来电话", wrong: "my colleague's system broke out", right: "My colleague's system crashed", note: "break out 是（战争/疫情）爆发；系统崩溃用 crashed / broke down", wrongCount: 1, lastWrong: "2026-11-27", status: "active" },
-    { id: "a-little-little", category: "语法", sc: "描述嗓子有点疼", wrong: "my throat felt little sore", right: "my throat felt a little sore", note: "11-30 自由产出 a little sore + 12-01 改错 a little 双确认，毕业观察最后阶段", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
-    { id: "pick-them-up", category: "语法", sc: "文件落前台让人去取", wrong: "you can pick it up when it's convenient", right: "you can pick them up when it's convenient", note: "代词跟名词单复数一致：documents → them（四次漏检，本周头号目标）", wrongCount: 4, lastWrong: "2026-12-01", status: "active" },
+    { id: "a-little-little", category: "语法", sc: "描述嗓子有点疼", wrong: "my throat felt little sore", right: "my throat felt a little sore", note: "毕业🎓：a little 三连确认（11-30 自由产出 + 12-01 改错 + 12-02 辨析），little=几乎不 的反转已根治", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
+    { id: "pick-them-up", category: "语法", sc: "文件落前台让人去取", wrong: "you can pick it up when it's convenient", right: "you can pick them up when it's convenient", note: "documents → them（四次漏检后 12-02 辨析首次识别正确，产出层待验证）", wrongCount: 4, lastWrong: "2026-12-01", status: "active" },
     { id: "firstly-right-away", category: "词汇", sc: "同事第一时间求助", wrong: "he asked me for help firstly", right: "he asked me for help right away", note: "firstly 是列举第一点；第一时间/立刻 = right away / immediately（12-01 漏修 firstly）", wrongCount: 2, lastWrong: "2026-12-01", status: "active" },
     { id: "phone-call", category: "词汇缺口", sc: "用户/同事来电向你求助或通知事情", wrong: "（不会说）他来电话了", right: "I got a call from him. / He called me. / My phone rang.", note: "12-04 首次正确产出 got a call from my colleague（毕业观察中，再 1 次毕业）", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
     { id: "advice-advise", category: "词汇", wrong: "My fitness coach advice me to have a cheat meal", right: "My coach advised me to have a cheat meal a week", note: "advice 是名词，动词是 advise（过去式 advised）", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
@@ -1610,7 +1614,12 @@ const PRACTICE_DATA = {
     { id: "postponed-ph", zh: "被推迟/搁置了", en: "has been postponed / put on hold", tip: "被动；项目延期常用", tags: "工作" },
     { id: "bliss-ph", zh: "极乐/幸福感", en: "bliss", tip: "名词！pure bliss 无比幸福；形容词是 blissful", tags: "生活" },
     { id: "middle-ph", zh: "持中间立场", en: "fall somewhere in the middle", tip: "不加 in：I fall somewhere in the middle on this", tags: "通用" },
-    { id: "insult-ph", zh: "侮辱/辱骂", en: "insult", tip: "动词名词同形；侮辱性的 = insulting", tags: "通用" }
+    { id: "insult-ph", zh: "侮辱/辱骂", en: "insult", tip: "动词名词同形；侮辱性的 = insulting", tags: "通用" },
+    { id: "miss-out-ph", zh: "错过（好处/机会）", en: "miss out on sth", tip: "FOMO = fear of missing out", tags: "通用" },
+    { id: "fomo-ph", zh: "错失恐惧症", en: "FOMO", tip: "fear of missing out；口语常用缩写", tags: "通用" },
+    { id: "matters-most-ph", zh: "最重要的是…", en: "What matters most is ...", tip: "替换 the most important；so I focus on the present", tags: "通用" },
+    { id: "talk-over-ph", zh: "和某人商量某事", en: "talk it over with sb", tip: "I'll talk it over with my girlfriend", tags: "生活" },
+    { id: "comes-around-ph", zh: "（周期性）又到来", en: "comes around", tip: "Christmas comes around so fast 节日转眼又到；机会再来 = when it comes around", tags: "通用" }
   ],
 
   notes: [
