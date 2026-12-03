@@ -1618,7 +1618,7 @@ const PRACTICE_DATA = {
     { id: "miss-out-ph", zh: "错过（好处/机会）", en: "miss out on sth", tip: "FOMO = fear of missing out", tags: "通用" },
     { id: "fomo-ph", zh: "错失恐惧症", en: "FOMO", tip: "fear of missing out；口语常用缩写", tags: "通用" },
     { id: "matters-most-ph", zh: "最重要的是…", en: "What matters most is ...", tip: "替换 the most important；so I focus on the present", tags: "通用" },
-    { id: "talk-over-ph", zh: "和某人商量某事", en: "talk it over with sb", tip: "I'll talk it over with my girlfriend", tags: "生活" },
+    { id: "talk-over-ph", zh: "和某人商量某事", en: "talk it over with sb", tip: "I'll talk it over with my girlfriend；一字之差：take it over = 接管（完全不同！）", tags: "生活" },
     { id: "comes-around-ph", zh: "（周期性）又到来", en: "comes around", tip: "Christmas comes around so fast 节日转眼又到；机会再来 = when it comes around", tags: "通用" }
   ],
 
