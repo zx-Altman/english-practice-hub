@@ -2,7 +2,7 @@
 // 修改这里，网站刷新即可看到最新内容
 const PRACTICE_DATA = {
 
-  updatedAt: "2026-11-27",
+  updatedAt: "2026-12-04",
 
   // ============ 每日题包（按日期） ============
   packs: [
@@ -1239,30 +1239,30 @@ const PRACTICE_DATA = {
     {
       date: "2026-12-04", weekday: "周五", type: "综合回忆",
       items: [
-        { q: "回忆造句：好久没练英语了。",
-          a: "It's been a while since we last practiced English.",
-          notes: ["It's been ... since ..."] },
-        { q: "回忆造句：她走后有点孤单，但我习惯了独自生活，能应付。",
-          a: "I felt a little lonely after she left, but I'm used to living on my own, so I can handle it.",
-          notes: ["be used to living on my own"] },
-        { q: "回忆造句：练腿后一两天会肌肉酸痛，但那给我成就感。",
-          a: "I feel sore one or two days after leg day, but it gives me a sense of achievement.",
-          notes: ["feel sore", "a sense of achievement"] },
-        { q: "回忆造句：房间太热，找前台要了一台风扇。",
-          a: "My room was too warm, so I asked the front desk for a fan.",
-          notes: ["ask sb for sth"] },
-        { q: "回忆造句：这本书用实例带我一步步走完了采购流程。",
-          a: "The book walks you through the whole purchasing process step by step with practical examples.",
-          notes: ["walk someone through"] },
-        { q: "回忆造句：实际业务中，事情不总和理论一致。",
-          a: "In practice, things don't always match the theory.",
-          notes: ["in practice"] },
-        { q: "回忆造句：接到电话说同事系统崩了，向我求助。",
-          a: "I got a call saying my colleague's system had crashed, and he asked me for help.",
-          notes: ["got a call from", "ask me for help"] },
-        { q: "回忆造句：还有一些要和业务伙伴处理的收尾工作。",
-          a: "I still have some remaining work to wrap up with our business partners.",
-          notes: ["wrap up the remaining work"] }
+        { q: "回忆造句：好久没聊了，你最近在忙什么？",
+          a: "It's been a while — what have you been up to lately?",
+          notes: ["It's been a while", "what have you been up to（不说 busying with）"] },
+        { q: "回忆造句：主管今天来告诉我，过几天我可以休几天假。",
+          a: "Our project supervisor came today and told me I could take a few days off later.",
+          notes: ["转述时态回退 can→could", "take a few days off"] },
+        { q: "回忆造句：我还在和在泰国定居的朋友商量旅行计划。",
+          a: "I'm still discussing the plans with my friends who live in Thailand.",
+          notes: ["discuss sth with sb", "长期居住用 who live"] },
+        { q: "回忆造句：错过就错过吧，过去的事就让它过去，最重要的是专注当下。",
+          a: "I just let it go — it's already in the past. What matters most is focusing on the present.",
+          notes: ["let it go", "in the past", "What matters most is"] },
+        { q: "回忆造句：我在地铁上听播客，听到一半手机流量用完了。",
+          a: "I was listening to a podcast on the subway when I ran out of mobile data.",
+          notes: ["on the subway", "ran out of"] },
+        { q: "回忆造句：书上讲的是理想情况，但实际业务不总和理论一致。",
+          a: "The book describes an ideal situation, but in practice, day-to-day business doesn't always match the theory.",
+          notes: ["in practice", "doesn't always match（不总≠总不）"] },
+        { q: "回忆造句：项目收尾阶段，还有一些要和业务伙伴确认的遗留事项。",
+          a: "In the wrap-up phase of the project, there are still some remaining items to confirm with our business partners.",
+          notes: ["wrap-up phase", "items to confirm（不挂空 need）"] },
+        { q: "回忆造句：客户 IT 团队可能接不了手，我不确定交接能否顺利进行。",
+          a: "It seems that the client's IT team might not be able to take over the project, so I'm not sure whether the handover will go smoothly.",
+          notes: ["It seems that", "might not be able to", "go smoothly"] }
       ]
     },
     {

@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-03"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-04"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -607,7 +607,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       };
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
-      $("#redo").onclick = () => { delete progress[p.date]; store.set("ep_progress", progress); qi = 0; revealed = false; renderToday(); };
+      $("#redo").onclick = () => {
+        delete progress[p.date]; store.set("ep_progress", progress);
+        const pl = store.get("ep_pushed", {}); delete pl[p.date]; store.set("ep_pushed", pl); // 重做同时重置推送标记，完成后可重新推送
+        qi = 0; revealed = false; renderToday();
+      };
       $("#navPrev").onclick = () => { if (packIdx > 0) { packIdx--; revealed = false; renderToday(); } };
       $("#navNext").onclick = () => { if (packIdx < packs.length - 1) { packIdx++; revealed = false; renderToday(); } };
       // 完成后自动推送打卡（同步占位防并发重入；失败回滚标记，下次进入自动重试）
