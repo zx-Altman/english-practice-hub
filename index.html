@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-04b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-05"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -325,12 +325,13 @@
   /* ================= TODAY ================= */
   const packs = D.packs.slice().sort((a, b) => a.date < b.date ? -1 : 1);
 
-  // 周日：自动生成"周赛·本周错题"动态题包（素材来自本周判定数据，不写入 data.js，周一由 Claude 依 Issue 判定并更新错题本）
-  (function injectWeeklyReview() {
+  // 周末动态题包：周六混合训练（本周题包乱序复测）+ 周日周赛（本周错题清算）
+  (function injectWeekendPack() {
     const now = new Date();
-    if (now.getDay() !== 0) return;                       // 仅周日生效
+    const day = now.getDay();                             // 6=周六, 0=周日
+    if (day !== 6 && day !== 0) return;
     if (packs.find(p => p.date === todayStr())) return;   // 已有当日题包则不生成
-    const wp = buildWeeklyReview();
+    const wp = day === 0 ? buildWeeklyReview() : buildWeekendMix();
     if (!wp) return;
     packs.push(wp);
     packs.sort((a, b) => a.date < b.date ? -1 : 1);
@@ -513,6 +514,20 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       syncToGitHub(packs[packIdx], progress[packs[packIdx].date]);
     }
   };
+
+  // 周六混合训练：本周（周一至今）题包素材乱序混合复测（间隔检索）
+  function buildWeekendMix() {
+    const mon = new Date(); mon.setHours(0, 0, 0, 0); mon.setDate(mon.getDate() - ((mon.getDay() + 6) % 7));
+    const pad = n => String(n).padStart(2, "0");
+    const monStr = mon.getFullYear() + "-" + pad(mon.getMonth() + 1) + "-" + pad(mon.getDate());
+    const items = [];
+    (D.packs || []).forEach(p => {
+      if (p.date >= monStr && p.date <= todayStr()) p.items.forEach(it => items.push(Object.assign({}, it)));
+    });
+    if (items.length < 5) return null;
+    items.sort(() => Math.random() - 0.5);
+    return { date: todayStr(), weekday: "周六", type: "🎯 周末混合训练", items: items.slice(0, 10) };
+  }
 
   // 周赛题包：本周出错的条目（按频次降序取前6）+ 顽固户补足至8 + 随机2条毕业抽检
   function buildWeeklyReview() {

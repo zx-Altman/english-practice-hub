@@ -1437,6 +1437,8 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "smooth-soothe", category: "词汇", sc: "喝水缓解嗓子不适", wrong: "I hope the water can smooth my throat well", right: "I hope it helps soothe my throat", note: "缓解（喉咙）用 soothe；smooth 是光滑", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
+    { id: "ate-full", category: "中式直译", sc: "午饭吃得很饱", wrong: "I ate a little full", right: "I'm quite full / I ate a lot and I'm full", note: "饱是状态（be full）不是吃的动作；吃得很饱 = I ate quite a lot / I'm stuffed（口语）", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
     { id: "might-not-able", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team might not able to take over", right: "The client's IT team might not be able to take over", note: "might not 后必须带 be：might not be able to（able 是形容词）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "traveling-plan", category: "中式直译", sc: "和泰国朋友商量旅行计划", wrong: "discussing the traveling plan with my friend", right: "discussing the plans with my friends", note: "旅行计划 = travel plans / the plans（travel 不加 ing）；朋友泛指复数 friends", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "12-03 入库、12-04 当天正确产出 on the subway——即时闭环", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
@@ -1628,7 +1630,12 @@ const PRACTICE_DATA = {
     { id: "exclude-ph", zh: "排除", en: "exclude sth from ...", tip: "exclude A from B 把A从B中排除", tags: "通用" },
     { id: "chill-ph", zh: "冷静/放松（口语）", en: "chill", tip: "chill out 冷静一下；形容词 chill vibes 很松弛", tags: "通用" },
     { id: "subtle-ph", zh: "委婉/微妙", en: "subtle", tip: "a subtle hint 委婉暗示；be subtle about it 说得委婉点", tags: "通用" },
-    { id: "hang-up-ph", zh: "挂断电话", en: "hang up", tip: "hang up on sb 挂某人电话（不礼貌）", tags: "生活" }
+    { id: "hang-up-ph", zh: "挂断电话", en: "hang up", tip: "hang up on sb 挂某人电话（不礼貌）", tags: "生活" },
+    { id: "under-weather-ph", zh: "身体不舒服（口语）", en: "under the weather", tip: "It's hard to work when I'm under the weather", tags: "生活" },
+    { id: "soothe-throat-ph", zh: "润嗓子/缓解喉咙", en: "soothe my throat", tip: "honey water to soothe my throat", tags: "生活" },
+    { id: "boxed-meal-ph", zh: "盒饭", en: "a boxed meal", tip: "也可以说 a lunchbox meal / takeout", tags: "生活" },
+    { id: "housekeeping-ph", zh: "客房保洁（酒店）", en: "housekeeping", tip: "ask housekeeping to clean my room", tags: "生活" },
+    { id: "feel-like-ph", zh: "不想（做某事）", en: "didn't feel like having lunch", tip: "feel like doing；He had a big breakfast so he didn't feel like lunch", tags: "生活" }
   ],
 
   notes: [
