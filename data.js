@@ -1437,11 +1437,15 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "travel-to", category: "介词", sc: "假期先去泰国旅行", wrong: "I think I can travel Thailand at first", right: "I think I can travel to Thailand first", note: "travel to + 地点（to 不能省）；at first → first（先做A再做B用 first）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
+    { id: "think-through", category: "搭配", sc: "问对方是否想清楚了", wrong: "have you thought it very carefully", right: "have you thought it through carefully", note: "想清楚/想透用 think it through；at first → first", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
+    { id: "let-feel", category: "中式直译", sc: "泰国总让人很放松", wrong: "this country can always let me feel very easy and relaxed", right: "this country always makes me feel relaxed and at ease", note: "让某人感到…用 make sb feel（不用 let）；at ease 轻松自在——与 make me get/have 同族拼积木问题", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
+    { id: "near-nearby", category: "介词", sc: "朋友住在芭提雅附近", wrong: "He live in a country side, nearby the Pattaya", right: "He lives in the countryside near Pattaya", note: "near + 地点（介词）；nearby 作介词时不加 the；countryside 要加 the——三单 lives 同时注意", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "smooth-soothe", category: "词汇", sc: "喝水缓解嗓子不适", wrong: "I hope the water can smooth my throat well", right: "I hope it helps soothe my throat", note: "缓解（喉咙）用 soothe；smooth 是光滑", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
-    { id: "ate-full", category: "中式直译", sc: "午饭吃得很饱", wrong: "I ate a little full", right: "I'm quite full / I ate a lot and I'm full", note: "饱是状态（be full）不是吃的动作；吃得很饱 = I ate quite a lot / I'm stuffed（口语）", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
+    { id: "ate-full", category: "中式直译", sc: "午饭吃得很饱", wrong: "I ate a little full", right: "I'm quite full / I ate a lot and I'm full", note: "饱是状态 be full / feel full：I ate a little full ✗、help me get full → help me feel full", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
     { id: "might-not-able", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team might not able to take over", right: "The client's IT team might not be able to take over", note: "might not 后必须带 be：might not be able to（able 是形容词）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "traveling-plan", category: "中式直译", sc: "和泰国朋友商量旅行计划", wrong: "discussing the traveling plan with my friend", right: "discussing the plans with my friends", note: "旅行计划 = travel plans / the plans（travel 不加 ing）；朋友泛指复数 friends", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
-    { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "12-03 入库、12-04 当天正确产出 on the subway——即时闭环", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
+    { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "交通工具用 on：on THE subway（定冠词 the 别丢，12-05 写成 on subway）；小汽车 in the car", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
     { id: "busying-with", category: "中式直译", sc: "问对方最近在忙什么", wrong: "what are you busying with recently", right: "What have you been up to lately? / What's keeping you busy?", note: "busy 是形容词不能加 ing 变动词；最近在忙什么 = what have you been up to", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
     { id: "always-dont", category: "语法", sc: "理论和实际不总一致", wrong: "the actual business always don't match the theory", right: "actual business doesn't always match the theory", note: "12-03 犯 always don't、12-04 当天修正为 don't always match——一天内纠错生效，毕业观察中", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
     { id: "backshift-could", category: "语法", sc: "主管今天来告诉我可以休假", wrong: "he told me I can take some days off", right: "he told me I could take a few days off", note: "转述时态回退：can→could、will→would（12-01 建条当日复发、12-04 再犯——主句过去时从句跟着退）", wrongCount: 2, lastWrong: "2026-12-04", status: "active" },
@@ -1452,7 +1456,7 @@ const PRACTICE_DATA = {
     { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 是正式场合陪同（且不加 with）", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "reflect-stuff", category: "词汇", sc: "同事跟我提到房间热", wrong: "my colleague also reflect this stuff with me", right: "my colleague also mentioned this to me", note: "提到某事用 mention sth to sb；reflect 是反射/反思", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
-    { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单加 s 无撇号（who live→lives 等；本周第 5 处，下周一围剿）", wrongCount: 5, lastWrong: "2026-12-04", status: "active" },
+    { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单+主谓一致：she don't/think、who live、He live、cities which is（12-04 一晚四处；12-05 混合训练 uses 已对——识别固化中）", wrongCount: 6, lastWrong: "2026-12-05", status: "active" },
     { id: "lonely-alone", category: "词汇", sc: "她走后的感受", wrong: "she feels little alone", right: "I felt a little lonely after she left", note: "lonely = 孤单感受；alone / on my own = 独自状态（11-28 讲过，11-30 又写 a little alone——感受必须用 lonely）", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "used-to-doing", category: "语法", sc: "习惯独自生活", wrong: "i have been used to live along", right: "I'm used to living on my own", note: "be used to + doing（11-28 讲过，11-30 又写 used to live）；along ≠ alone 拼写注意", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "fun-fan", category: "词汇", sc: "房间太热找前台要风扇", wrong: "i ask the front desk for a fun", right: "I asked the front desk for a fan", note: "11-30 正确产出 asked the front desk for a fan（修正生效），毕业观察中", wrongCount: 1, lastWrong: "2026-11-28", status: "active" },
@@ -1635,7 +1639,10 @@ const PRACTICE_DATA = {
     { id: "soothe-throat-ph", zh: "润嗓子/缓解喉咙", en: "soothe my throat", tip: "honey water to soothe my throat", tags: "生活" },
     { id: "boxed-meal-ph", zh: "盒饭", en: "a boxed meal", tip: "也可以说 a lunchbox meal / takeout", tags: "生活" },
     { id: "housekeeping-ph", zh: "客房保洁（酒店）", en: "housekeeping", tip: "ask housekeeping to clean my room", tags: "生活" },
-    { id: "feel-like-ph", zh: "不想（做某事）", en: "didn't feel like having lunch", tip: "feel like doing；He had a big breakfast so he didn't feel like lunch", tags: "生活" }
+    { id: "feel-like-ph", zh: "不想（做某事）", en: "didn't feel like having lunch", tip: "feel like doing；He had a big breakfast so he didn't feel like lunch", tags: "生活" },
+    { id: "do-both-ph", zh: "两个都要", en: "do both", tip: "I want to do both — travel and go home（不说 get both of them）", tags: "生活" },
+    { id: "spontaneous-ph", zh: "说走就走/随性", en: "be spontaneous / travel spontaneously", tip: "I like traveling spontaneously in Thailand；名词 spontaneity", tags: "生活" },
+    { id: "highlight-reel-ph", zh: "精彩集锦/高光剪辑", en: "highlight reel", tip: "体育/短视频语境常用", tags: "通用" }
   ],
 
   notes: [
