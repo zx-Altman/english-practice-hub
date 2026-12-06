@@ -1643,7 +1643,8 @@ const PRACTICE_DATA = {
     { id: "feel-like-ph", zh: "不想（做某事）", en: "didn't feel like having lunch", tip: "feel like doing；He had a big breakfast so he didn't feel like lunch", tags: "生活" },
     { id: "do-both-ph", zh: "两个都要", en: "do both", tip: "I want to do both — travel and go home（不说 get both of them）", tags: "生活" },
     { id: "spontaneous-ph", zh: "说走就走/随性", en: "be spontaneous / travel spontaneously", tip: "I like traveling spontaneously in Thailand；名词 spontaneity", tags: "生活" },
-    { id: "highlight-reel-ph", zh: "精彩集锦/高光剪辑", en: "highlight reel", tip: "体育/短视频语境常用", tags: "通用" }
+    { id: "highlight-reel-ph", zh: "精彩集锦/高光剪辑", en: "highlight reel", tip: "体育/短视频语境常用", tags: "通用" },
+    { id: "devils-advocate-ph", zh: "故意唱反调（检验观点）", en: "play devil's advocate", tip: "Let me play devil's advocate here 让我唱个反调——≠ 换角度思考", tags: "认识级", mode: "rec" }
   ],
 
   notes: [

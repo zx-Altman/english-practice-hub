@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-06"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-06b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1090,11 +1090,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
              display:flex; flex-direction:column; justify-content:center; gap:8px;
              background:var(--surface-1);">
           ${flashState.revealed ? `
-            <div style="font-size:20px; font-weight:700; color:var(--good-text);">${card.en}</div>
+            <div style="font-size:20px; font-weight:700; color:var(--good-text);">${card.mode === "rec" ? card.zh : card.en}</div>
             ${card.tip ? `<div style="font-size:13px; color:var(--muted);">💡 ${card.tip}</div>` : ""}
           ` : `
-            <div style="font-size:20px; font-weight:700;">${card.zh}${isNew ? ` <span style="font-size:12px; font-weight:600; color:var(--series); border:1px dashed var(--grid); border-radius:6px; padding:1px 8px; vertical-align:middle;">🆕 新卡</span>` : ""}</div>
-            <div style="font-size:12.5px; color:var(--muted);">👇 ${isNew ? "翻面直接认识它，下一轮开始测试" : "点我翻面看答案"}</div>
+            <div style="font-size:20px; font-weight:700;">${card.mode === "rec" ? card.en : card.zh}${isNew ? ` <span style="font-size:12px; font-weight:600; color:var(--series); border:1px dashed var(--grid); border-radius:6px; padding:1px 8px; vertical-align:middle;">🆕 新卡</span>` : ""}${card.mode === "rec" ? ` <span style="font-size:12px; color:var(--muted); border:1px solid var(--grid); border-radius:6px; padding:1px 8px; vertical-align:middle;">👁 认识级</span>` : ""}</div>
+            <div style="font-size:12.5px; color:var(--muted);">👇 ${card.mode === "rec" ? "想一下中文意思，点我核对" : isNew ? "翻面直接认识它，下一轮开始测试" : "点我翻面看答案"}</div>
           `}
         </div>
         ${flashState.revealed ? (isNew ? `
