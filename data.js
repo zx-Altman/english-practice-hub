@@ -1437,6 +1437,10 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "handle-with", category: "介词", sc: "同事休假后独自处理工作", wrong: "I need to handle with my work", right: "I need to handle my work on my own", note: "handle 是及物动词直接跟宾语，不加 with", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "keep-eye-on", category: "介词", sc: "盯住业务需求和系统问题", wrong: "keep an eye with our business requirements", right: "keep an eye on our business requirements", note: "keep an eye ON sth 盯着/留意某事", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "maintain-maintenance", category: "词汇", sc: "酒店餐厅下午维护关闭", wrong: "the hotel canteen was maintaining this afternoon", right: "the hotel canteen was closed for maintenance this afternoon", note: "维护关闭 = closed for maintenance / under maintenance；maintain 是维护的动作，maintenance 是名词", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "watch-it-until", category: "中式直译", sc: "咳嗽观察到明天再说", wrong: "I will watch it until tomorrow", right: "I'll see how it goes tomorrow / I'll keep an eye on it", note: "观察病情进展 = see how it goes / keep an eye on it——watch it 单独说有「当心」的意思", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "called-that", category: "语法", sc: "用户来电说系统遇到问题", wrong: "the user called me that they ran into some system problem", right: "the user called to say that they had run into a problem with the system", note: "call 不能直接接 that 从句：called (me) to say that...；转述时 ran→had run；a system problem 与 a problem with the system 都对", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "travel-to", category: "介词", sc: "假期先去泰国旅行", wrong: "I think I can travel Thailand at first", right: "I think I can travel to Thailand first", note: "travel to + 地点（to 不能省）；at first → first（先做A再做B用 first）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "think-through", category: "搭配", sc: "问对方是否想清楚了", wrong: "have you thought it very carefully", right: "have you thought it through carefully", note: "想清楚/想透用 think it through；at first → first", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
@@ -1646,6 +1650,8 @@ const PRACTICE_DATA = {
     { id: "highlight-reel-ph", zh: "精彩集锦/高光剪辑", en: "highlight reel", tip: "体育/短视频语境常用", tags: "通用" },
     { id: "devils-advocate-ph", zh: "故意唱反调（检验观点）", en: "play devil's advocate", tip: "Let me play devil's advocate here 让我唱个反调——≠ 换角度思考", tags: "认识级", mode: "rec" },
     { id: "throw-party-ph", zh: "办一场派对", en: "throw a party", tip: "不说 hold/open a party；have a party 也常用；throw her a birthday party", tags: "生活" },
+    { id: "takeout-ph", zh: "外卖", en: "takeout / food delivery", tip: "I ordered takeout for dinner；had it delivered 送上门", tags: "生活" },
+    { id: "on-the-mend-ph", zh: "（病）好转中", en: "on the mend", tip: "I'm on the mend 康复中——比 getting better 更地道", tags: "生活" },
   ],
 
   // ============ 随手记判定历史（Claude 处理 Issue 后同步） ============

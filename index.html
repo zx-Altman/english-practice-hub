@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-06b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-06d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -331,7 +331,14 @@
     const day = now.getDay();                             // 6=周六, 0=周日
     if (day !== 6 && day !== 0) return;
     if (packs.find(p => p.date === todayStr())) return;   // 已有当日题包则不生成
-    const wp = day === 0 ? buildWeeklyReview() : buildWeekendMix();
+    const cached = store.get("ep_dynpack", null);
+    let wp = null;
+    if (cached && cached.date === todayStr() && cached.pack) {
+      wp = cached.pack;   // 当日已生成过：复用同一套，刷新/重进不换题
+    } else {
+      wp = day === 0 ? buildWeeklyReview() : buildWeekendMix();
+      if (wp) store.set("ep_dynpack", { date: todayStr(), pack: wp });
+    }
     if (!wp) return;
     packs.push(wp);
     packs.sort((a, b) => a.date < b.date ? -1 : 1);
@@ -1183,6 +1190,17 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
           <div style="font-size:16px; font-weight:700;">📝 随手记</div>
           <div class="muted" style="font-size:12.5px;">碰到好表达随手记，攒着推给 Claude 判定入库</div>
         </div>
+        ${(D.quickFeedback || []).length ? `
+        <details style="margin:10px 0;">
+          <summary style="cursor:pointer; font-size:13.5px; font-weight:600;">📜 判定历史（${D.quickFeedback.length} 条）</summary>
+          <div style="max-height:220px; overflow-y:auto; margin-top:6px;">
+            ${D.quickFeedback.slice().reverse().map(f => `
+            <div style="padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:5px;">
+              <div style="font-weight:600; font-size:13px;">${f.en} <span style="font-size:11px; font-weight:400; color:${f.verdict.includes("认识") ? "var(--series)" : "var(--good-text)"};">${f.verdict}</span></div>
+              <div style="font-size:12px; color:var(--muted);">${f.zh} · ${f.date} · ${f.note}</div>
+            </div>`).join("")}
+          </div>
+        </details>` : ""}
         <div style="display:flex; flex-direction:column; gap:8px; margin:14px 0 10px;">
           <input id="qnEn" placeholder="英文短语 / 句子（必填）" style="${inputStyle}">
           <div style="display:flex; gap:8px;">
