@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-05b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-06"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -546,7 +546,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       const tag = isGrad
         ? `<span style="font-size:12px; color:var(--series); border:1px solid var(--grid); border-radius:6px; padding:0 6px;">🎓 毕业抽检</span>`
         : `<span style="font-size:12px; color:var(--serious);">已错 ${e.wrongCount || 1} 次</span>`;
-      const useFix = Math.random() < 0.5;
+      const ruleLike = /时态|主语|三单|所有格|单复数|语序|被动|复述|挂空|中式|想不起/.test(e.sc || "");
+      const useFix = ruleLike || Math.random() < 0.5;  // 规则描述类场景只出改错（翻译题干无法成立）
       return useFix
         ? { q: `改错：<br>❌ <span style="color:var(--serious)">${e.wrong}</span><br>${tag}${e.sc ? `<br><span style="font-size:12px; color:var(--muted);">📌 ${e.sc}</span>` : ""}`,
             a: `⭐ ${e.right}`, notes: [e.note] }
