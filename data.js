@@ -2,7 +2,7 @@
 // 修改这里，网站刷新即可看到最新内容
 const PRACTICE_DATA = {
 
-  updatedAt: "2026-12-04",
+  updatedAt: "2026-12-06",
 
   // ============ 每日题包（按日期） ============
   packs: [
@@ -1644,8 +1644,23 @@ const PRACTICE_DATA = {
     { id: "do-both-ph", zh: "两个都要", en: "do both", tip: "I want to do both — travel and go home（不说 get both of them）", tags: "生活" },
     { id: "spontaneous-ph", zh: "说走就走/随性", en: "be spontaneous / travel spontaneously", tip: "I like traveling spontaneously in Thailand；名词 spontaneity", tags: "生活" },
     { id: "highlight-reel-ph", zh: "精彩集锦/高光剪辑", en: "highlight reel", tip: "体育/短视频语境常用", tags: "通用" },
-    { id: "devils-advocate-ph", zh: "故意唱反调（检验观点）", en: "play devil's advocate", tip: "Let me play devil's advocate here 让我唱个反调——≠ 换角度思考", tags: "认识级", mode: "rec" }
+    { id: "devils-advocate-ph", zh: "故意唱反调（检验观点）", en: "play devil's advocate", tip: "Let me play devil's advocate here 让我唱个反调——≠ 换角度思考", tags: "认识级", mode: "rec" },
+    { id: "throw-party-ph", zh: "办一场派对", en: "throw a party", tip: "不说 hold/open a party；have a party 也常用；throw her a birthday party", tags: "生活" },
   ],
+
+  // ============ 随手记判定历史（Claude 处理 Issue 后同步） ============
+  quickFeedback: [
+    { date: "2026-11-30", en: "bliss", zh: "幸福的", verdict: "⚠️ 修正后入库", note: "bliss 是名词（pure bliss），形容词是 blissful" },
+    { date: "2026-11-30", en: "fall in somewhere in the middle", zh: "保持中立", verdict: "⚠️ 修正后入库", note: "去掉多余的 in：fall somewhere in the middle" },
+    { date: "2026-11-30", en: "insult", zh: "辱骂", verdict: "✅ 入库", note: "动词名词同形；侮辱性的 = insulting" },
+    { date: "2026-12-01", en: "comes around", zh: "到来", verdict: "✅ 入库", note: "周期性再到来：Christmas comes around so fast" },
+    { date: "2026-12-02", en: "exclude", zh: "排除", verdict: "✅ 入库", note: "exclude A from B" },
+    { date: "2026-12-02", en: "chill", zh: "冷静", verdict: "✅ 入库", note: "chill out 冷静一下；形容词 chill vibes" },
+    { date: "2026-12-02", en: "be subtle", zh: "委婉", verdict: "⚠️ 修正后入库", note: "subtle 委婉/微妙：a subtle hint" },
+    { date: "2026-12-02", en: "hang up", zh: "挂断", verdict: "✅ 入库", note: "hang up on sb 挂某人电话" },
+    { date: "2026-12-04", en: "highlight reel", zh: "精彩集锦", verdict: "✅ 入库", note: "体育/短视频语境" }
+  ],
+
 
   notes: [
     { scene: "健身与恢复", items: [
