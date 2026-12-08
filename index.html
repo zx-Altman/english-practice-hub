@@ -272,7 +272,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-08b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-08c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -586,9 +586,10 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       <details style="margin-bottom:14px;">
         <summary style="cursor:pointer; font-size:13.5px; font-weight:600;">📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</summary>
         <div style="margin-top:8px; max-height:260px; overflow-y:auto;">
-          ${digest.errors.map(e => `<div style="padding:5px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:5px; font-size:12.5px;">
-            <span style="color:var(--serious); text-decoration:line-through;">${e.wrong}</span> → <span style="color:var(--good-text); font-weight:600;">${e.right}</span>
-            <div style="color:var(--muted); font-size:11.5px;">${e.note}</div>
+          ${digest.errors.map(e => `<div style="padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:12.5px; line-height:1.5;">
+            <div style="color:var(--serious);">❌ ${e.orig}</div>
+            <div style="color:var(--good-text); font-weight:600;">✅ ${e.fix}</div>
+            <div style="color:var(--muted); font-size:11.5px;">💡 ${e.note}</div>
           </div>`).join("")}
           ${digest.expressions.map(x => `<div style="padding:5px 10px; border:1px dashed var(--grid); border-radius:8px; margin-bottom:5px; font-size:12.5px;">
             <b>${x.en}</b> — ${x.zh}

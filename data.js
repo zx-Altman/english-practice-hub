@@ -1911,11 +1911,11 @@ const PRACTICE_DATA = {
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
     { date: "2026-12-07", errors: [
-        { wrong: "much tired / much bored", right: "very tired", note: "much 不修饰原级形容词" },
-        { wrong: "need get more nutritions", right: "need to get more nutrition", note: "need to do；nutrition 不可数" },
-        { wrong: "makes me much bored", right: "it's bothering me", note: "烦是 bother；bored 是无聊" },
-        { wrong: "on my own pace", right: "at my own pace", note: "at" },
-        { wrong: "gone back their home", right: "gone back home", note: "home 前不加物主代词" }
+        { orig: "I'm feeling much tired, but I still want to stick to my learning habit.", fix: "I'm feeling very tired, but I still want to stick to my learning routine.", note: "much 不修饰原级形容词；坚持习惯的「习惯」用 routine" },
+        { orig: "It's noisy for my next room which makes me much bored.", fix: "There's some noise from the next room, and it's bothering me a little.", note: "中式主语错位：噪音从隔壁来用 there be 句型；烦用 bother（bored 是无聊）" },
+        { orig: "I'm in the muscle growth stage and need get more nutritions.", fix: "I'm trying to build muscle, so I need to get more nutrition.", note: "need 后接 to do；nutrition 不可数；增肌不堆名词——trying to build muscle" },
+        { orig: "The book is too thick and I need to read it on my own pace.", fix: "It's a thick book, so I'll read it at my own pace.", note: "按自己节奏 = at my own pace" },
+        { orig: "Most of my colleagues have gone back their home.", fix: "Most of my colleagues have gone back home.", note: "home 前不加物主代词（go home / back home）" }
       ], expressions: [
         { en: "stick to my routine", zh: "坚持习惯" },
         { en: "call it a night", zh: "今晚到此为止" },
@@ -1924,18 +1924,18 @@ const PRACTICE_DATA = {
         { en: "get back on track", zh: "回到正轨" }
       ] },
     { date: "2026-12-08", errors: [
-        { wrong: "most of my symptoms has been disappeared", right: "most of my symptoms have disappeared", note: "🗣口语：disappear 不及物不加被动；复数 have" },
-        { wrong: "I can't sure my problem has healed", right: "I'm not sure I've fully recovered", note: "🗣口语：can't 不接形容词" },
-        { wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "🗣口语：咳嗽好转 clears up；heal 是伤口" },
-        { wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "🗣口语：have a cough" },
-        { wrong: "a big amount of the decrease on the temperature", right: "the temperature will drop a lot", note: "🗣口语：先想核心事件再组句" },
-        { wrong: "I have went outside twice（修成 gone）", right: "I've been outside twice", note: "been=去过且回来；gone=去了没回" },
-        { wrong: "The user called me that...（判为正确句）", right: "called me to say that", note: "call 不接 that 从句" },
-        { wrong: "was maintaining（判为正确句）", right: "was closed for maintenance", note: "餐厅不会自己维护自己" },
-        { wrong: "came back early（判为正确句）", right: "went back early", note: "离开现场用 go back" }
+        { orig: "Most of my symptoms has been disappeared completely.", fix: "Most of my symptoms have disappeared completely.", note: "🗣口语：disappear 不及物不加被动 been；主语复数用 have" },
+        { orig: "I can't sure my problem has healed completely.", fix: "I'm not sure I've fully recovered.", note: "🗣口语：can't 后接动词不接形容词 sure" },
+        { orig: "When my cough can heal completely after the flu?", fix: "How long until my cough clears up after the flu?", note: "🗣口语：咳嗽好转用 clears up；heal 用于伤口；症状拖着用 lingers" },
+        { orig: "It's difficult to work out when I'm still feel a little cough.", fix: "It's difficult to work out when I still have a slight cough.", note: "🗣口语：咳嗽是 have a cough（名词），feel 后不接咳嗽" },
+        { orig: "There is a big amount of the decrease on the temperature tomorrow.", fix: "The temperature will drop a lot tomorrow.", note: "🗣口语：长句绕圈典型——先想核心事件（温度降）再用 SVO 组句" },
+        { orig: "I have went outside twice today.（修正时写成了 gone）", fix: "I've been outside twice today.", note: "been = 去过且回来；gone = 去了还没回——抽检失败，perfect-continuous 降级重围" },
+        { orig: "The user called me that the system crashed.（判为正确句）", fix: "The user called me to say that the system had crashed.", note: "call 不接 that 从句：called (me) to say that...；转述回退 had crashed" },
+        { orig: "The hotel canteen was maintaining this afternoon.（判为正确句）", fix: "The hotel canteen was closed for maintenance this afternoon.", note: "动作类动词（maintain/repair/clean）要被动或 under maintenance；变化类（end/drop/heal）才能无灵主语主动" }
       ], expressions: [
-        { en: "been vs gone", zh: "去过 vs 去了未回" },
-        { en: "for maintenance", zh: "维护关闭" }
+        { en: "been vs gone", zh: "去过且回来 vs 去了未回" },
+        { en: "for maintenance", zh: "维护关闭" },
+        { en: "clears up（咳嗽）", zh: "好转" }
       ] }
   ],
 
