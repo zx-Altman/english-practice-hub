@@ -1669,6 +1669,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转用 clears up / goes away；heal 用于伤口愈合；症状拖着用 lingers / hangs on", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（名词）；feel 后不接咳嗽名词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "at-pace", category: "介词", sc: "厚书按自己节奏读", wrong: "I need to read it on my own pace", right: "I'll read it at my own pace", note: "按自己节奏用 at my own pace", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "need-to-do", category: "语法", sc: "增肌期需要摄入更多营养", wrong: "I m in the muscle growth stage and need get more nutritions", right: "I'm trying to build muscle, so I need to get more nutrition", note: "need 后接 to do（need get ✗）；nutrition 不可数不加 s；增肌说 trying to build muscle 不堆名词", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
@@ -1709,7 +1714,7 @@ const PRACTICE_DATA = {
     { id: "listen-to", category: "介词", wrong: "I listen the half of the podcast", right: "I was listening to half of the podcast", note: "listen 后必须 to（listening the podcast → listening to）——回潮第 3 次", wrongCount: 3, lastWrong: "2026-12-04", status: "active" },
     { id: "judgement-review", category: "词汇", wrong: "Before the judgement result showed", right: "Before the review results are announced", note: "评审/结果公布用被动 are announced / are released；turn out 是'结果是/证明是'（It turned out that...）不及物，不能作'公布'用", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
     { id: "its-been-since", sc: "两周没练英语，重新开始", category: "句式", wrong: "It's almost about 2 weeks that we haven't practice English", right: "It's been almost two weeks since we last practiced English", note: "自从…已经…用 It's been + 时间 + since + 过去式；since 后用过去时", wrongCount: 1, lastWrong: "2026-11-24", status: "active" },
-    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "毕业🎓：11-30 自由产出 We've been working on + 12-01 改错 have been working on 双确认；时态围剿收官", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
+    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "降级：12-08 抽检失败——have went 修成了 gone（应为 been：去过且回来）——been/gone 辨析缺失，重新围剿", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
     { id: "feel-sore", sc: "练腿后的肌肉酸痛", category: "词汇", wrong: "I feel a little soreness", right: "I feel a little sore", note: "毕业🎓：11-29 周赛与 11-30 两次正确产出（feel sore / a little sore）", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
     { id: "possessive-s", sc: "每周日晚上全家视频通话", category: "语法", wrong: "every sunday's night", right: "every Sunday night", note: "①时间+事物用 's（today's practice）②时间+时间直接叠加不加 's（Sunday night）③人的所有格 roommate's 不双写 s ④室友是 roommate", wrongCount: 2, lastWrong: "2026-11-26", status: "active" },
     { id: "tense-consistency", sc: "客人请前台帮忙开保险箱（过去的事）", category: "语法", wrong: "asked the front desk for help, but she can't open the safe", right: "asked ... for help, but she couldn't open the safe", note: "过去叙事时态一致（it's too cold → it was；本周挑错围剿中）", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
@@ -1902,6 +1907,32 @@ const PRACTICE_DATA = {
     { date: "2026-12-04", en: "highlight reel", zh: "精彩集锦", verdict: "✅ 入库", note: "体育/短视频语境" }
   ],
 
+
+  // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
+  dailyDigest: [
+    { date: "2026-12-07", errors: [
+        { wrong: "much tired / much bored", right: "very tired", note: "much 不修饰原级形容词" },
+        { wrong: "need get more nutritions", right: "need to get more nutrition", note: "need to do；nutrition 不可数" },
+        { wrong: "makes me much bored", right: "it's bothering me", note: "烦是 bother；bored 是无聊" },
+        { wrong: "on my own pace", right: "at my own pace", note: "at" },
+        { wrong: "gone back their home", right: "gone back home", note: "home 前不加物主代词" }
+      ], expressions: [
+        { en: "stick to my routine", zh: "坚持习惯" },
+        { en: "call it a night", zh: "今晚到此为止" },
+        { en: "return window", zh: "退货期限" },
+        { en: "in a row", zh: "连续" },
+        { en: "get back on track", zh: "回到正轨" }
+      ] },
+    { date: "2026-12-08", errors: [
+        { wrong: "I have went outside twice（修成 gone）", right: "I've been outside twice", note: "been=去过且回来；gone=去了没回" },
+        { wrong: "The user called me that...（判为正确句）", right: "called me to say that", note: "call 不接 that 从句" },
+        { wrong: "was maintaining（判为正确句）", right: "was closed for maintenance", note: "餐厅不会自己维护自己" },
+        { wrong: "came back early（判为正确句）", right: "went back early", note: "离开现场用 go back" }
+      ], expressions: [
+        { en: "been vs gone", zh: "去过 vs 去了未回" },
+        { en: "for maintenance", zh: "维护关闭" }
+      ] }
+  ],
 
   notes: [
     { scene: "健身与恢复", items: [
