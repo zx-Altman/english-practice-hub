@@ -1924,6 +1924,11 @@ const PRACTICE_DATA = {
         { en: "get back on track", zh: "回到正轨" }
       ] },
     { date: "2026-12-08", errors: [
+        { wrong: "most of my symptoms has been disappeared", right: "most of my symptoms have disappeared", note: "🗣口语：disappear 不及物不加被动；复数 have" },
+        { wrong: "I can't sure my problem has healed", right: "I'm not sure I've fully recovered", note: "🗣口语：can't 不接形容词" },
+        { wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "🗣口语：咳嗽好转 clears up；heal 是伤口" },
+        { wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "🗣口语：have a cough" },
+        { wrong: "a big amount of the decrease on the temperature", right: "the temperature will drop a lot", note: "🗣口语：先想核心事件再组句" },
         { wrong: "I have went outside twice（修成 gone）", right: "I've been outside twice", note: "been=去过且回来；gone=去了没回" },
         { wrong: "The user called me that...（判为正确句）", right: "called me to say that", note: "call 不接 that 从句" },
         { wrong: "was maintaining（判为正确句）", right: "was closed for maintenance", note: "餐厅不会自己维护自己" },
