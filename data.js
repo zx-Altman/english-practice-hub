@@ -1363,7 +1363,7 @@ const PRACTICE_DATA = {
           a: "This software needs to turn my speech into text, so sometimes it transcribes things incorrectly.",
           notes: ["三单", "speech-to-text"] },
         { q: "找出句中的错误并改正：<br>We watched the street singing last night, so we came back early because it was cold.",
-          spots: [{ bad: "came back early", why: "离开现场回家用 went back（come back 是朝说话人所在地回来）" }],
+          spots: [{ bad: "came back early", why: "两可：went back（现场视角）是叙述离场的默认选项；came back 锚在酒店也可成立" }],
           fix: "We watched the street singing last night, but we went back early because it was cold.",
           a: "We watched some street singing last night, but we went back early because it was really cold.",
           notes: ["go back vs come back"] },
@@ -1400,7 +1400,8 @@ const PRACTICE_DATA = {
           notes: ["return window"] },
         { q: "选出更地道的表达：<br>A. It was really cold, so we went back early.<br>B. It was really cold, so we came back early.",
           a: "A. It was really cold, so we went back early.",
-          notes: ["go back（离开现场）"] },
+          polish: true,
+          notes: ["【本题两可，已作废】go back=现场视角（叙述离场的默认安全选项）；come back=视角锚在返回地（酒店），从今天回想昨晚「我们早早就回来了」完全自然"] },
         { q: "选出更地道的表达：<br>A. I dribbled and shot some shoots at the court.<br>B. I did some dribbling and shooting practice at the court.",
           a: "B. I did some dribbling and shooting practice at the court.",
           notes: ["shooting practice"] },
@@ -1669,6 +1670,8 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
+    { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转用 clears up / goes away；heal 用于伤口愈合；症状拖着用 lingers / hangs on", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
@@ -1714,7 +1717,7 @@ const PRACTICE_DATA = {
     { id: "listen-to", category: "介词", wrong: "I listen the half of the podcast", right: "I was listening to half of the podcast", note: "listen 后必须 to（listening the podcast → listening to）——回潮第 3 次", wrongCount: 3, lastWrong: "2026-12-04", status: "active" },
     { id: "judgement-review", category: "词汇", wrong: "Before the judgement result showed", right: "Before the review results are announced", note: "评审/结果公布用被动 are announced / are released；turn out 是'结果是/证明是'（It turned out that...）不及物，不能作'公布'用", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
     { id: "its-been-since", sc: "两周没练英语，重新开始", category: "句式", wrong: "It's almost about 2 weeks that we haven't practice English", right: "It's been almost two weeks since we last practiced English", note: "自从…已经…用 It's been + 时间 + since + 过去式；since 后用过去时", wrongCount: 1, lastWrong: "2026-11-24", status: "active" },
-    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "降级：12-08 抽检失败——have went 修成了 gone（应为 been：去过且回来）——been/gone 辨析缺失，重新围剿", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
+    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "been/gone 辨析：12-08 抽检失败（修成 gone）+ 口语再犯 haven't come back home → haven't been home——双重复发，重点围剿", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
     { id: "feel-sore", sc: "练腿后的肌肉酸痛", category: "词汇", wrong: "I feel a little soreness", right: "I feel a little sore", note: "毕业🎓：11-29 周赛与 11-30 两次正确产出（feel sore / a little sore）", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
     { id: "possessive-s", sc: "每周日晚上全家视频通话", category: "语法", wrong: "every sunday's night", right: "every Sunday night", note: "①时间+事物用 's（today's practice）②时间+时间直接叠加不加 's（Sunday night）③人的所有格 roommate's 不双写 s ④室友是 roommate", wrongCount: 2, lastWrong: "2026-11-26", status: "active" },
     { id: "tense-consistency", sc: "客人请前台帮忙开保险箱（过去的事）", category: "语法", wrong: "asked the front desk for help, but she can't open the safe", right: "asked ... for help, but she couldn't open the safe", note: "过去叙事时态一致（it's too cold → it was；本周挑错围剿中）", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
@@ -1892,6 +1895,10 @@ const PRACTICE_DATA = {
     { id: "throw-party-ph", zh: "办一场派对", en: "throw a party", tip: "不说 hold/open a party；have a party 也常用；throw her a birthday party", tags: "生活" },
     { id: "takeout-ph", zh: "外卖", en: "takeout / food delivery", tip: "I ordered takeout for dinner；had it delivered 送上门", tags: "生活" },
     { id: "on-the-mend-ph", zh: "（病）好转中", en: "on the mend", tip: "I'm on the mend 康复中——比 getting better 更地道", tags: "生活" },
+    { id: "nauseous-ph", zh: "恶心/想吐", en: "nauseous", tip: "≠ dizzy（头晕）：I feel nauseous 恶心", tags: "生活" },
+    { id: "per-diem-ph", zh: "出差日补贴", en: "per diem", tip: "Friday's per diem 周五的补贴（拉丁语借词，职场常用）", tags: "工作" },
+    { id: "time-to-time-ph", zh: "时不时", en: "from time to time", tip: "It still happens from time to time", tags: "通用" },
+    { id: "dry-heaving-ph", zh: "干呕", en: "dry heaving", tip: "retching 同义；症状描述用", tags: "认识级", mode: "rec" },
   ],
 
   // ============ 随手记判定历史（Claude 处理 Issue 后同步） ============
@@ -1910,6 +1917,17 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-09", errors: [
+        { orig: "The noise from the next door is bothering me.", fix: "The noise from next door is bothering me.", note: "next door 不加 the（加了变成「隔壁那扇门」）" },
+        { orig: "I'm going to freshing up and call it a day.", fix: "I'm going to freshen up and call it a night.", note: "freshen up 拼写；睡前到此为止 = call it a night（day 是白天的活动收尾）" },
+        { orig: "I feel a little headache.", fix: "I have a slight headache.", note: "🗣口语：症状用 have——have a headache/cough/fever；feel 只接形容词" },
+        { orig: "I haven't come back home for a long time.", fix: "I haven't been home for a long time.", note: "🗣口语：been/gone 家族再犯——haven't been home" },
+        { orig: "It happens whether from the lunch or the dinner.", fix: "It happens whether I go there for lunch or dinner.", note: "🗣口语：whether 后接完整从句，不直译名词并列" }
+      ], expressions: [
+        { en: "nauseous vs dizzy", zh: "恶心 vs 头晕" },
+        { en: "per diem", zh: "出差日补贴" },
+        { en: "from time to time", zh: "时不时" }
+      ] },
     { date: "2026-12-07", errors: [
         { orig: "I'm feeling much tired, but I still want to stick to my learning habit.", fix: "I'm feeling very tired, but I still want to stick to my learning routine.", note: "much 不修饰原级形容词；坚持习惯的「习惯」用 routine" },
         { orig: "It's noisy for my next room which makes me much bored.", fix: "There's some noise from the next room, and it's bothering me a little.", note: "中式主语错位：噪音从隔壁来用 there be 句型；烦用 bother（bored 是无聊）" },
