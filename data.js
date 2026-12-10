@@ -1435,13 +1435,13 @@ const PRACTICE_DATA = {
           a: "I want to finish reading the supply chain book before this project wraps up.",
           notes: ["before ... wraps up", "finish reading"] },
         { q: "造句：网购的东西不合适，退货期限快到了。",
-          a: "The return window is almost closed, so I need to send the package back.",
+          a: "The stuff I bought online didn't fit, and the return window is almost closed, so I need to send it back.",
           notes: ["return window"] },
         { q: "造句：女朋友回工作地了，这个周末我独自回到自己的日常节奏。",
           a: "My girlfriend's gone back to her workplace, so this weekend I'll get back into my own routine.",
           notes: ["get back into my routine"] },
         { q: "造句：错过了聚会也没什么，过去的事就让它过去，专注当下。",
-          a: "It's fine that I missed the party — it's already in the past. What matters most is the present.",
+          a: "It's fine that I missed the party — I just let it go. What matters most is focusing on the present.",
           notes: ["let it go", "What matters most is"] },
         { q: "造句：我想先和女朋友商量一下假期计划再定。",
           a: "I want to talk it over with my girlfriend before deciding on the holiday plans.",
@@ -1670,6 +1670,12 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形：return window（不加 ing）——12-07 与 12-10 两次复发", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
+    { id: "miss-out-on", category: "介词", sc: "错过聚会不遗憾", wrong: "It's nothing to miss out the party", right: "Missing the party is no big deal", note: "miss out 后必须带 on：miss out on the party；It's nothing to... 是中式结构，用 no big deal", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
+    { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对用 for；tiny 是极小（夸张），small 即可", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
+    { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
+    { id: "appoint-doctor", category: "词汇", sc: "症状在好转不用看医生", wrong: "I don't need to appoint a doctor to visit it", right: "I don't need to see a doctor", note: "appoint 是任命；看医生 see a doctor / make a doctor's appointment", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
+    { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须接 it 或名词：worth it / worth the trouble", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
     { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
@@ -1701,7 +1707,7 @@ const PRACTICE_DATA = {
     { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "seems-that", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team seems that they can't take over", right: "It seems that the client's IT team might not be able to take over", note: "seems that 的主语必须是 it：It seems that... 或改用 might not be able to 直接说", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "postpone-passive", category: "语法", sc: "新项目被推迟了", wrong: "the new project which has been negotiating will delay", right: "the new project we've been negotiating with the clients has been postponed", note: "①项目被推迟用被动 has been postponed（will delay 是主动）②项目不会自己谈判，主语要换人：we've been negotiating；搁置也可说 has been put on hold", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
-    { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 是正式场合陪同（且不加 with）", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
+    { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 不加 with 且偏正式（12-09 口语复发：accompany with my parents）", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "reflect-stuff", category: "词汇", sc: "同事跟我提到房间热", wrong: "my colleague also reflect this stuff with me", right: "my colleague also mentioned this to me", note: "提到某事用 mention sth to sb；reflect 是反射/反思", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单+主谓一致：she don't/think、who live、He live、cities which is（12-04 一晚四处；12-05 混合训练 uses 已对——识别固化中）", wrongCount: 6, lastWrong: "2026-12-05", status: "active" },
@@ -1917,6 +1923,20 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-10", errors: [
+        { orig: "the returning window is almost closed", fix: "the return window is almost closed", note: "名词修饰用原形——12-07 后第二次，进错题本" },
+        { orig: "It's nothing to miss out the party.", fix: "Missing the party is no big deal.", note: "miss out 必须带 on；It's nothing to... 是中式结构" },
+        { orig: "throw a tiny birthday party to my girlfriend", fix: "throw a small birthday party for her", note: "为某人办派对用 for；throw 用对了（新考点一次过）" },
+        { orig: "My girlfriend just got back her workplace.", fix: "My girlfriend just went back to her workplace.", note: "got back 后接地点要说 got back TO" },
+        { orig: "before this project wrap up", fix: "before this project wraps up", note: "三单残留：before 从句里的 wraps" },
+        { orig: "I need to return them back.", fix: "I need to return them.", note: "🗣口语：return 已含「回」义，不加 back" },
+        { orig: "I don't need to appoint a doctor to visit it.", fix: "I don't need to see a doctor.", note: "🗣口语：appoint 是任命；看医生 see a doctor" },
+        { orig: "I can accompany with my parents.", fix: "I can spend time with my parents.", note: "🗣口语：accompany with 复发——陪家人 spend time with" }
+      ], expressions: [
+        { en: "get back to work vs into my routine", zh: "回岗位(to) vs 重投节奏(into)" },
+        { en: "per diem", zh: "出差日补贴（口语用对了）" },
+        { en: "the system's requirements", zh: "无生命所有格（组织/系统/时间可用）" }
+      ] },
     { date: "2026-12-09", errors: [
         { orig: "The noise from the next door is bothering me.", fix: "The noise from next door is bothering me.", note: "next door 不加 the（加了变成「隔壁那扇门」）" },
         { orig: "I'm going to freshing up and call it a day.", fix: "I'm going to freshen up and call it a night.", note: "freshen up 拼写；睡前到此为止 = call it a night（day 是白天的活动收尾）" },
