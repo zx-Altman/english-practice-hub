@@ -1670,7 +1670,7 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
-    { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形：return window（不加 ing）——12-07 与 12-10 两次复发", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
+    { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形 return window：12-07/12-10 两次错 → 12-12 正确产出（didn't fit + return window 双修正闭环）——毕业观察中", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
     { id: "miss-out-on", category: "介词", sc: "错过聚会不遗憾", wrong: "It's nothing to miss out the party", right: "Missing the party is no big deal", note: "miss out 后必须带 on：miss out on the party；It's nothing to... 是中式结构，用 no big deal", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
     { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对用 for；tiny 是极小（夸张），small 即可", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
     { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
@@ -1723,7 +1723,7 @@ const PRACTICE_DATA = {
     { id: "listen-to", category: "介词", wrong: "I listen the half of the podcast", right: "I was listening to half of the podcast", note: "listen 后必须 to（listening the podcast → listening to）——回潮第 3 次", wrongCount: 3, lastWrong: "2026-12-04", status: "active" },
     { id: "judgement-review", category: "词汇", wrong: "Before the judgement result showed", right: "Before the review results are announced", note: "评审/结果公布用被动 are announced / are released；turn out 是'结果是/证明是'（It turned out that...）不及物，不能作'公布'用", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
     { id: "its-been-since", sc: "两周没练英语，重新开始", category: "句式", wrong: "It's almost about 2 weeks that we haven't practice English", right: "It's been almost two weeks since we last practiced English", note: "自从…已经…用 It's been + 时间 + since + 过去式；since 后用过去时", wrongCount: 1, lastWrong: "2026-11-24", status: "active" },
-    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "been/gone 辨析：12-08 抽检失败（修成 gone）+ 口语再犯 haven't come back home → haven't been home——双重复发，重点围剿", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
+    { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "been/gone：12-08 双重复发降级 → 12-12 混合训练修正成功（been outside）——首次修正，今日周赛重点验证", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
     { id: "feel-sore", sc: "练腿后的肌肉酸痛", category: "词汇", wrong: "I feel a little soreness", right: "I feel a little sore", note: "毕业🎓：11-29 周赛与 11-30 两次正确产出（feel sore / a little sore）", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
     { id: "possessive-s", sc: "每周日晚上全家视频通话", category: "语法", wrong: "every sunday's night", right: "every Sunday night", note: "①时间+事物用 's（today's practice）②时间+时间直接叠加不加 's（Sunday night）③人的所有格 roommate's 不双写 s ④室友是 roommate", wrongCount: 2, lastWrong: "2026-11-26", status: "active" },
     { id: "tense-consistency", sc: "客人请前台帮忙开保险箱（过去的事）", category: "语法", wrong: "asked the front desk for help, but she can't open the safe", right: "asked ... for help, but she couldn't open the safe", note: "过去叙事时态一致（it's too cold → it was；本周挑错围剿中）", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
@@ -1923,6 +1923,14 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-12", errors: [
+        { orig: "I have went outside twice today.", fix: "I've been outside twice today.", note: "been 修对了！双重复发后首次修正——今天周赛毕业抽检验证" },
+        { orig: "This software need to...（修正写了 in）", fix: "This software needs to turn my speech into text.", note: "错点是三单 needs + speech-to-text，in 没修到点上" },
+        { orig: "then we decide（Q1 衔接）", fix: "...with my girlfriend first, and then decide. / before deciding.", note: "then 前缺连接；decide 挂空——discuss with 本身完全正确（参考的 talk it over 同义）" }
+      ], expressions: [
+        { en: "didn't fit + return window", zh: "周四两个错点当天双修正闭环 ✅" },
+        { en: "came back", zh: "你的判断按两可规则成立——两次质疑都对" }
+      ] },
     { date: "2026-12-10", errors: [
         { orig: "the returning window is almost closed", fix: "the return window is almost closed", note: "名词修饰用原形——12-07 后第二次，进错题本" },
         { orig: "It's nothing to miss out the party.", fix: "Missing the party is no big deal.", note: "miss out 必须带 on；It's nothing to... 是中式结构" },
