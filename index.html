@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-14b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-14c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -328,21 +328,28 @@
   /* ================= TODAY ================= */
   const packs = D.packs.slice().sort((a, b) => a.date < b.date ? -1 : 1);
 
-  // 周末动态题包：周六混合训练（本周题包乱序复测）+ 周日周赛（本周错题清算）
+  // 周末动态题包：周六混合训练 → 做完后周日生成周赛；周一仍可补做未完成的周末题包（按周末锚点缓存）
   (function injectWeekendPack() {
     const now = new Date();
-    const day = now.getDay();                             // 6=周六, 0=周日
-    if (day !== 6 && day !== 0) return;
-    if (packs.find(p => p.date === todayStr())) return;   // 已有当日题包则不生成
-    const cached = store.get("ep_dynpack", null);
-    let wp = null;
-    if (cached && cached.date === todayStr() && cached.pack) {
-      wp = cached.pack;   // 当日已生成过：复用同一套，刷新/重进不换题
-    } else {
-      wp = day === 0 ? buildWeeklyReview() : buildWeekendMix();
-      if (wp) store.set("ep_dynpack", { date: todayStr(), pack: wp });
+    const day = now.getDay();                             // 6=周六, 0=周日, 1=周一
+    if (day !== 6 && day !== 0 && day !== 1) return;
+    if (day !== 1 && packs.find(p => p.date === todayStr())) return;  // 周六/周日有正式题包则不生成；周一总是注入周末遗留
+    const sat = new Date(now); sat.setDate(now.getDate() - ((day + 6) % 7));
+    const pad = n => String(n).padStart(2, "0");
+    const satStr = sat.getFullYear() + "-" + pad(sat.getMonth() + 1) + "-" + pad(sat.getDate());
+    let cache = store.get("ep_dynpack", null);
+    if (!cache || cache.weekend !== satStr) cache = { weekend: satStr };
+    const isDone = pk => {
+      const rec = (store.get("ep_progress", {}) || {})[pk.date];
+      return !!(rec && rec.grades && pk.items.every((_, i) => rec.grades[i]));
+    };
+    if (!cache.mix && day !== 1) cache.mix = buildWeekendMix() || null;       // 周一不新生成，只用缓存
+    if (day !== 6 && cache.mix && !cache.review && isDone(cache.mix)) {
+      cache.review = buildWeeklyReview() || null;                             // 周六的做完 → 周赛
     }
-    if (!wp) return;
+    store.set("ep_dynpack", cache);
+    const wp = cache.review || cache.mix;
+    if (!wp || packs.find(p => p.date === wp.date)) return;
     packs.push(wp);
     packs.sort((a, b) => a.date < b.date ? -1 : 1);
   })();
