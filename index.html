@@ -237,6 +237,7 @@
       <button data-tab="today" class="on">今日练习</button>
       <button data-tab="flash">⚡ 随手练</button>
       <button data-tab="quick">📝 随手记</button>
+      <button data-tab="qa">📖 易混点</button>
       <button data-tab="errors">错题本</button>
       <button data-tab="notes">笔记库</button>
       <button data-tab="recite">必背句</button>
@@ -249,6 +250,7 @@
   <section class="tab on" id="tab-today"></section>
   <section class="tab" id="tab-flash"></section>
   <section class="tab" id="tab-quick"></section>
+  <section class="tab" id="tab-qa"></section>
   <section class="tab" id="tab-errors"></section>
   <section class="tab" id="tab-notes"></section>
   <section class="tab" id="tab-recite"></section>
@@ -272,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-13"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-14"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -320,6 +322,7 @@
     $$("section.tab").forEach(s => s.classList.toggle("on", s.id === "tab-" + btn.dataset.tab));
     if (btn.dataset.tab === "flash") renderFlash();
     if (btn.dataset.tab === "quick") renderQuick();
+    if (btn.dataset.tab === "qa") renderQa();
   });
 
   /* ================= TODAY ================= */
@@ -1264,6 +1267,22 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     });
   }
 
+  /* ================= QA 易混点（用户主动问过的知识点，最精准的薄弱信号） ================= */
+  function renderQa() {
+    const el = $("#tab-qa"); if (!el) return;
+    const qa = (D.qaNotes || []).slice().reverse();
+    el.innerHTML = `
+      <div class="card" style="padding:16px;">
+        <div style="font-size:16px; font-weight:700; margin-bottom:4px;">📖 易混点</div>
+        <div class="muted" style="font-size:12.5px; margin-bottom:12px;">你在对话里问过的知识点——主动提问是最精准的薄弱信号，值得反复回看</div>
+        ${qa.map((x, i) => `
+        <details style="margin-bottom:8px;">
+          <summary style="cursor:pointer; font-size:14px; font-weight:600; padding:8px 10px; border:1px solid var(--border); border-radius:8px;">❓ ${x.q} <span style="font-size:11px; color:var(--muted); font-weight:400;">${x.date}</span></summary>
+          <div style="padding:10px 12px; font-size:13px; line-height:1.7; color:var(--ink); border:1px dashed var(--grid); border-radius:8px; margin-top:6px; white-space:pre-line;">${x.a}</div>
+        </details>`).join("")}
+      </div>`;
+  }
+
   /* ================= ERRORS ================= */
   let errStatus = "all", errCat = "all";
   function renderErrors() {
@@ -1561,7 +1580,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
 
   /* ---------- init ---------- */
   $("#updatedAt").textContent = D.updatedAt;
-  renderToday(); renderFlash(); renderQuick(); renderErrors(); renderNotes(); renderRecite(); renderStats();
+  renderToday(); renderFlash(); renderQuick(); renderQa(); renderErrors(); renderNotes(); renderRecite(); renderStats();
 })();
 
 // PWA Service Worker 注册

@@ -1985,6 +1985,20 @@ const PRACTICE_DATA = {
       ] }
   ],
 
+  // ============ 易混点（用户主动问过的知识点归档） ============
+  qaNotes: [
+    { id: "qa-possessive", date: "2026-11-24", q: "什么时候加 's？", a: "两种 s 别混：\n①动词三单只加 s 无撇号（she gets）\n②名词所有格带撇号：人/组织/时间用 's（today's practice、the client's team）；时间+时间直接叠加不加（Sunday night）；home 前不加物主代词（go home）" },
+    { id: "qa-been-gone", date: "2026-12-08", q: "been 和 gone 的区别？", a: "I've been outside = 去过且回来了（人在这里）\nI've gone outside = 去了还没回来（人不在）\nI haven't been home for a long time = 很久没回家了" },
+    { id: "qa-back-family", date: "2026-12-12", q: "go back / come back / get back 怎么分？", a: "go back = 现场视角离开返回（叙述默认）\ncome back = 视角锚在返回地（我们早回来了）——两可，非对错\nget back to + 地点 = 回到；get back into + 状态 = 重新投入（into my routine）\nget back + 物 = 取回（got my book back）\nhome 特例：裸奔不加 to（got back home）" },
+    { id: "qa-verb-types", date: "2026-12-08", q: "为什么项目能 wraps up 餐厅不能 was maintaining？", a: "动词分两类：\n变化类（end/wrap up/drop/open/heal/disappear/close）→ 无灵主语可主动：The project ends / The temperature dropped\n动作类（maintain/repair/clean/fix）→ 必须被动或固定结构：was closed for maintenance / under maintenance\n自检：主语是在做事的人，还是在经历变化的东西？" },
+    { id: "qa-lonely-alone", date: "2026-11-28", q: "lonely 和 alone？", a: "lonely = 孤单感受（负面）：feel a little lonely\nalone / on my own = 独自状态（中性）：living on my own\n可以 alone 但不 lonely（享受独处）" },
+    { id: "qa-in-case", date: "2026-11-29", q: "in case 和 if？", a: "in case = 以防万一（提前准备，动作在先）：keep my phone on in case they need help\nif = 条件触发（发生了才做）：I'll help if they need help\nin case of + 名词：in case of emergency" },
+    { id: "qa-would-will", date: "2026-12-01", q: "什么时候用 would 什么时候 will？", a: "转述过去的话 → 回退：He said he would come（不是 will）；can→could\n直接陈述将来 → will\n另有：委婉请求（Would you...）、假设（If I had time, I would...）、过去习惯（I would play as a kid）" },
+    { id: "qa-little", date: "2026-11-28", q: "little / a little / a bit？", a: "a little = 有点（肯定）：felt a little sore\nlittle = 几乎不（否定，意思相反！）：felt little sore = 几乎不疼\na bit ≈ a little 更口语" },
+    { id: "qa-turn-out", date: "2026-12-01", q: "turn out 和 announce？", a: "结果公布 = are announced / are released（被动）\nturn out = 结果是/证明是（It turned out that he was right）——不及物，真相自己浮现，常带意外感" },
+    { id: "qa-call-that", date: "2026-12-01", q: "call 后面能接 that 从句吗？", a: "不能。call 是媒介动词不是言语动词，后面要用目的不定式：\ncalled (me) to say that... / to ask / to report\n想一个动词搞定用 tell：He told me that...\n公式：call (sb) + to + 通信动词" }
+  ],
+
   notes: [
     { scene: "健身与恢复", items: [
       { en: "I've been working overtime for several days.", zh: "我连续加班好几天了。" },
