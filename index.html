@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-14c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-14d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -996,14 +996,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const userAns = (rec.answers || [])[i] || "";
     const analysis = analyzeAnswer(userAns, it.a, it.notes, it.fix);
 
-    // 如果未选评价，默认应用推荐评价
-    if (!rec.grades[i]) {
-      progress[p.date] = progress[p.date] || { answers: [], grades: [] };
-      progress[p.date].grades[i] = analysis.recommend;
-      bumpActivity();
-      store.set("ep_progress", progress);
-    }
-    const currentGrade = progress[p.date].grades[i];
+    // 默认评级不再在翻答案时立即落——切走不算已答，点"下一题"时才提交
+    const currentGrade = rec.grades[i] || analysis.recommend;
 
     zone.innerHTML = `
       <div class="answer">
@@ -1025,6 +1019,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       };
     });
     $("#nextQ").onclick = () => {
+      if (!progress[p.date].grades[i]) {
+        progress[p.date].grades[i] = analysis.recommend;  // 点下一题时才落默认评级
+        bumpActivity();
+        store.set("ep_progress", progress);
+      }
       revealed = false;
       if (i + 1 < p.items.length) { qi = i + 1; renderToday(); }
       else { renderToday(); }
