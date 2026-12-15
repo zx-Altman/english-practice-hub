@@ -1643,7 +1643,16 @@ const PRACTICE_DATA = {
           notes: ["主谓一致"] },
         { q: "选出更地道的表达：<br>A. I want to get back to learning.<br>B. I want to get back learning.",
           a: "A. I want to get back to learning.",
-          notes: ["get back TO + 活动"] }
+          notes: ["get back TO + 活动"] },
+        { q: "⏰昨日错题：选出正确表达：<br>A. I need to return them back before I leave.<br>B. I need to return them before I leave.",
+          a: "B. I need to return them before I leave.",
+          notes: ["return 已含回义，不加 back——12-15 漏检"] },
+        { q: "⏰昨日错题：选出正确表达：<br>A. I feel a little headache this morning.<br>B. I have a slight headache this morning.",
+          a: "B. I have a slight headache this morning.",
+          notes: ["症状用 have——12-15 修错了方向（felt）"] },
+        { q: "⏰昨日错题：选出正确表达：<br>A. There are some items that need to confirm.<br>B. There are some items that need to be confirmed.",
+          a: "B. There are some items that need to be confirmed.",
+          notes: ["挂空修复：that need to BE confirmed（被动）——12-15 只修了一半"] }
       ]
     },
     {
@@ -2141,6 +2150,16 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-15", errors: [
+        { orig: "I need to return them back before I leave.（判为正确句）", fix: "I need to return them before I leave.", note: "return 已含回义，back 冗余——漏检" },
+        { orig: "I feel a little headache this morning.（修成 felt）", fix: "I have a slight headache this morning.", note: "症状用 have；改成过去式没修到点上" },
+        { orig: "items that need to confirm（只加了 that）", fix: "items that need to be confirmed", note: "挂空修一半：need to BE confirmed（被动）" },
+        { orig: "have been/gone home（两个都写）", fix: "I've been home twice", note: "不确定感的体现——been=去过且回来，唯一正确项" }
+      ], expressions: [
+        { en: "get back to her workplace", zh: "✅ 修正命中" },
+        { en: "symptoms are / She doesn't", zh: "✅ 主谓一致双修命中" },
+        { en: "worth it / 校准句", zh: "✅ 校准连续通过" }
+      ] },
     { date: "2026-12-12", errors: [
         { orig: "I have went outside twice today.", fix: "I've been outside twice today.", note: "been 修对了！双重复发后首次修正——今天周赛毕业抽检验证" },
         { orig: "This software need to...（修正写了 in）", fix: "This software needs to turn my speech into text.", note: "错点是三单 needs + speech-to-text，in 没修到点上" },
