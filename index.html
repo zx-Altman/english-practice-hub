@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-14d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-15"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -631,7 +631,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
               <span><i class="grade-dot" style="background:var(--serious)"></i>有错 <b>${bad}</b></span>
             </div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
-              <button class="btn" id="pushGithubBtn" ${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "disabled style='opacity:.55; cursor:default;'" : ""}>${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "✅ 已推送 GitHub" : "🚀 推送记录至 GitHub"}</button>
+              <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
               <button class="btn ghost" id="extraPracticeBtn">🔥 开启额外强化练习</button>
               <button class="btn ghost" id="redo">重做一遍</button>
@@ -651,11 +651,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           ${answerHtml(it)}`;
         rl.appendChild(box);
       });
-      $("#pushGithubBtn").onclick = () => {
-        const fl = store.get("ep_pushed", {});
-        if (fl[p.date]) return; // 已推送或推送中，防重复
-        syncToGitHub(p, rec);
-      };
+      $("#pushGithubBtn").onclick = () => { syncToGitHub(p, rec); };  // 手动推送始终可用（自动推送才有防重闸门）
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
       $("#redo").onclick = () => {
