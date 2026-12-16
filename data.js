@@ -1637,7 +1637,8 @@ const PRACTICE_DATA = {
           notes: ["worth it"] },
         { q: "选出更地道的表达：<br>A. The weather in northeast China is cold.<br>B. The weather in the northeast of china is cold.",
           a: "A. The weather in northeast China is cold.",
-          notes: ["northeast China 简洁"] },
+          polish: true,
+          notes: ["【本题作废】B 的结构 in the northeast of China 也正确，小写 china 是出题笔误——两种说法都对，A 更简洁"] },
         { q: "选出正确表达：<br>A. The symptoms is getting better.<br>B. The symptoms are getting better.",
           a: "B. The symptoms are getting better.",
           notes: ["主谓一致"] },
@@ -2150,6 +2151,12 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-16", errors: [
+        { orig: "A. I'm feeling much tired.（辨析选了 A）", fix: "I'm feeling very tired.", note: "much 不修饰原级形容词——识别层也复发了，重点围剿" }
+      ], expressions: [
+        { en: "⏰昨日错题三连全中", zh: "return them / have a headache / be confirmed 全部修正 ✅" },
+        { en: "Q10 东北题", zh: "作废：两种说法都对（B 小写是我笔误），你判都正确成立" }
+      ] },
     { date: "2026-12-15", errors: [
         { orig: "I need to return them back before I leave.（判为正确句）", fix: "I need to return them before I leave.", note: "return 已含回义，back 冗余——漏检" },
         { orig: "I feel a little headache this morning.（修成 felt）", fix: "I have a slight headache this morning.", note: "症状用 have；改成过去式没修到点上" },
