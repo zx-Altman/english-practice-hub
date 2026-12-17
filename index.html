@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-17b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-17c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -722,14 +722,19 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           <div class="done-summary">
             <div class="muted">🔥 额外强化练习完成！</div>
             <div class="big en">${ok} / ${extraItems.length} 全对</div>
-            <div style="display:flex; gap:10px; justify-content:center; margin-top:16px;">
+            <div style="display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap;">
               <button class="btn" id="anotherExtraBtn">🔥 再练 5 题</button>
+              <button class="btn ghost" id="copyExtraBtn">📋 复制本轮报告</button>
               <button class="btn ghost" id="exitExtraBtn">⬅️ 返回今日练习</button>
             </div>
           </div>
         </div>`;
       $("#anotherExtraBtn").onclick = () => { initExtraMode(); renderToday(); };
       $("#exitExtraBtn").onclick = () => { extraMode = false; renderToday(); };
+      $("#copyExtraBtn").onclick = () => {
+        const md = `## 🔥 额外强化练习报告\n\n${extraItems.map((it, i) => `#### 第 ${i + 1} 题 (${extraGrades[i] || "未评"})\n- 题目: ${it.q.replace(/<[^>]+>/g, "")}\n- 我的作答: ${extraAnswers[i] || "（未输入）"}\n- 参考答案: ${it.a}`).join("\n\n")}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(md).then(() => alert("已复制，粘贴给 Claude 判定即可"));
+      };
       return;
     }
 
