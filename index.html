@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-17e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-17f"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1499,6 +1499,47 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   function renderStats() {
     const el = $("#tab-stats");
 
+    // ===== 复习进度总览 =====
+    const errs = (D.errorBank || []);
+    const active = errs.filter(e => e.status !== "graduated");
+    const grad = errs.filter(e => e.status === "graduated");
+    const now = Date.now(), D3 = 3 * 86400000, D7 = 7 * 86400000, D14 = 14 * 86400000;
+    const ageOf = e => now - new Date(e.lastWrong).getTime();
+    const a3 = active.filter(e => ageOf(e) <= D3).length;
+    const a7 = active.filter(e => ageOf(e) > D3 && ageOf(e) <= D7).length;
+    const a14 = active.filter(e => ageOf(e) > D7 && ageOf(e) <= D14).length;
+    const aOld = active.filter(e => ageOf(e) > D14).length;
+    const stubborn = active.slice().sort((x, y) => (y.wrongCount || 0) - (x.wrongCount || 0)).slice(0, 3);
+    const reciteTotal = (D.recite || []).reduce((n, g) => n + g.items.length, 0);
+    const reciteDoneCnt = Object.keys(reciteDone).length;
+    const flashPool = (D.phrases || []).filter(p => !((flashStore[p.id] || {}).streak >= 2)).length;
+    const flashGrad = (D.phrases || []).length - flashPool;
+    const reviewHtml = `
+      <div class="card" style="padding:16px; margin-bottom:14px;">
+        <div style="font-size:15px; font-weight:700; margin-bottom:10px;">📊 复习进度</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+            <div style="font-weight:600;">错题本</div>
+            <div>活跃 <b style="color:var(--serious)">${active.length}</b> · 毕业 <b style="color:var(--good-text)">${grad.length}</b>（${Math.round(grad.length / Math.max(errs.length, 1) * 100)}%）</div>
+          </div>
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+            <div style="font-weight:600;">活跃错题账龄</div>
+            <div style="line-height:1.6;">3天内 ${a3} · 本周 ${a7}<br>1-2周 ${a14} · <span style="color:${aOld > 10 ? "var(--serious)" : "var(--muted)"};">超2周 ${aOld}（积压）</span></div>
+          </div>
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+            <div style="font-weight:600;">必背句</div>
+            <div>池中 <b>${reciteTotal - reciteDoneCnt}</b> · 已背熟 <b style="color:var(--good-text)">${reciteDoneCnt}</b></div>
+          </div>
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+            <div style="font-weight:600;">闪卡</div>
+            <div>池中 <b>${flashPool}</b> · 毕业 <b style="color:var(--good-text)">${flashGrad}</b></div>
+          </div>
+        </div>
+        <div style="margin-top:10px; padding:8px 10px; border:1px dashed var(--grid); border-radius:8px; font-size:12.5px;">
+          🔥 顽固户 Top3：${stubborn.map(e => `${e.wrong}（${e.wrongCount}次）`).join("、") || "无"}
+        </div>
+      </div>`;
+
     // 连续打卡
     let streak = 0;
     { const d = new Date();
@@ -1563,6 +1604,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     barsSvg += "</svg>";
 
     el.innerHTML = `
+      ${reviewHtml}
       <div class="tiles">
         <div class="tile"><div class="v en">${streak}</div><div class="k">连续打卡（天）</div></div>
         <div class="tile"><div class="v en">${activeDays}</div><div class="k">累计练习天数</div></div>
