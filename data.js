@@ -1898,6 +1898,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "won-beat", category: "词汇", sc: "打麻将输给了朋友", wrong: "They won me", right: "They beat me / I lost", note: "赢某人用 beat（win 接比赛/奖品不接人）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "index-results", category: "词汇", sc: "化验报告指标", wrong: "the index of the checking report was almost normal", right: "my test results were almost normal", note: "化验指标说 results / indicators；index 是索引", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "吃药 take medicine（不说 eat）；喝水 drink", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "prescribe", category: "词汇", sc: "医生开的药", wrong: "the medicines that doctor dealt for me", right: "the medicine the doctor prescribed", note: "开药用 prescribe；deal 是处理", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "wait-recovering", category: "语法", sc: "等身体完全恢复", wrong: "wait for my body recover completely", right: "wait for my body to recover completely", note: "wait for sb to do——for 后接 to 不定式", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形 return window：12-07/12-10 两次错 → 12-12 正确产出（didn't fit + return window 双修正闭环）——毕业观察中", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
     { id: "miss-out-on", category: "介词", sc: "错过聚会不遗憾", wrong: "It's nothing to miss out the party", right: "Missing the party is no big deal", note: "miss out 后必须带 on：miss out on the party；It's nothing to... 是中式结构，用 no big deal", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
     { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对用 for；tiny 是极小（夸张），small 即可", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
@@ -1909,7 +1914,7 @@ const PRACTICE_DATA = {
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转用 clears up / goes away；heal 用于伤口愈合；症状拖着用 lingers / hangs on", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（名词）；feel 后不接咳嗽名词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "at-pace", category: "介词", sc: "厚书按自己节奏读", wrong: "I need to read it on my own pace", right: "I'll read it at my own pace", note: "按自己节奏用 at my own pace", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
@@ -1935,7 +1940,7 @@ const PRACTICE_DATA = {
     { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "seems-that", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team seems that they can't take over", right: "It seems that the client's IT team might not be able to take over", note: "seems that 的主语必须是 it：It seems that... 或改用 might not be able to 直接说", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "postpone-passive", category: "语法", sc: "新项目被推迟了", wrong: "the new project which has been negotiating will delay", right: "the new project we've been negotiating with the clients has been postponed", note: "①项目被推迟用被动 has been postponed（will delay 是主动）②项目不会自己谈判，主语要换人：we've been negotiating；搁置也可说 has been put on hold", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
-    { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with；accompany 不加 with 且偏正式（12-09 口语复发：accompany with my parents）", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
+    { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with / keep her company（GPT 也给了这个建议）；accompany 不加 with 且偏正式——第三次复发", wrongCount: 3, lastWrong: "2026-12-17", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "reflect-stuff", category: "词汇", sc: "同事跟我提到房间热", wrong: "my colleague also reflect this stuff with me", right: "my colleague also mentioned this to me", note: "提到某事用 mention sth to sb；reflect 是反射/反思", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单+主谓一致：she don't/think、who live、He live、cities which is（12-04 一晚四处；12-05 混合训练 uses 已对——识别固化中）", wrongCount: 6, lastWrong: "2026-12-05", status: "active" },
@@ -1944,7 +1949,7 @@ const PRACTICE_DATA = {
     { id: "fun-fan", category: "词汇", sc: "房间太热找前台要风扇", wrong: "i ask the front desk for a fun", right: "I asked the front desk for a fan", note: "11-30 正确产出 asked the front desk for a fan（修正生效），毕业观察中", wrongCount: 1, lastWrong: "2026-11-28", status: "active" },
     { id: "broke-out", category: "词汇", sc: "同事系统崩溃打来电话", wrong: "my colleague's system broke out", right: "My colleague's system crashed", note: "break out 是（战争/疫情）爆发；系统崩溃用 crashed / broke down", wrongCount: 1, lastWrong: "2026-11-27", status: "active" },
     { id: "a-little-little", category: "语法", sc: "描述嗓子有点疼", wrong: "my throat felt little sore", right: "my throat felt a little sore", note: "毕业🎓：a little 三连确认（11-30 自由产出 + 12-01 改错 + 12-02 辨析），little=几乎不 的反转已根治", wrongCount: 2, lastWrong: "2026-11-28", status: "graduated" },
-    { id: "pick-them-up", category: "语法", sc: "文件落前台让人去取", wrong: "you can pick it up when it's convenient", right: "you can pick them up when it's convenient", note: "documents→them：四连漏检后 12-02 辨析识别 + 12-06 周赛修正正确——修复完成，毕业观察中", wrongCount: 4, lastWrong: "2026-12-01", status: "active" },
+    { id: "pick-them-up", category: "语法", sc: "文件落前台让人去取", wrong: "you can pick it up when it's convenient", right: "you can pick them up when it's convenient", note: "代词跟复数：documents→them、chicken wings→stew THEM（12-17 口语又现 stew it 指 wings）", wrongCount: 4, lastWrong: "2026-12-01", status: "active" },
     { id: "firstly-right-away", category: "词汇", sc: "同事第一时间求助", wrong: "he asked me for help firstly", right: "he asked me for help right away", note: "firstly 是列举第一点；第一时间/立刻 = right away / immediately（12-01 漏修 firstly）", wrongCount: 2, lastWrong: "2026-12-01", status: "active" },
     { id: "phone-call", category: "词汇缺口", sc: "用户/同事来电向你求助或通知事情", wrong: "（不会说）他来电话了", right: "I got a call from him. / He called me. / My phone rang.", note: "毕业🎓：11-28 与 12-03 两次正确产出 got a call from；残留小点：首次提及用 a call 不是 the call", wrongCount: 1, lastWrong: "2026-11-26", status: "graduated" },
     { id: "advice-advise", category: "词汇", wrong: "My fitness coach advice me to have a cheat meal", right: "My coach advised me to have a cheat meal a week", note: "advice 是名词，动词是 advise（过去式 advised）", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
@@ -2133,6 +2138,11 @@ const PRACTICE_DATA = {
     { id: "per-diem-ph", zh: "出差日补贴", en: "per diem", tip: "Friday's per diem 周五的补贴（拉丁语借词，职场常用）", tags: "工作" },
     { id: "time-to-time-ph", zh: "时不时", en: "from time to time", tip: "It still happens from time to time", tags: "通用" },
     { id: "dry-heaving-ph", zh: "干呕", en: "dry heaving", tip: "retching 同义；症状描述用", tags: "认识级", mode: "rec" },
+    { id: "reimburse-ph", zh: "报销", en: "reimbursement", tip: "submit my reimbursement for approval 提交报销审批；submission window 截止窗口", tags: "工作" },
+    { id: "keep-company-ph", zh: "陪伴某人", en: "keep her company", tip: "比 accompany 自然日常：I'll keep her company this afternoon", tags: "生活" },
+    { id: "ventilate-ph", zh: "开窗通风", en: "ventilate", tip: "open the window to ventilate the room", tags: "生活" },
+    { id: "phlegm-ph", zh: "痰（咳嗽出的）", en: "phlegm", tip: "mucus 是统称（鼻/喉黏液）；phlegm 特指咳出的稠痰", tags: "认识级", mode: "rec" },
+    { id: "stew-ph", zh: "炖", en: "stew", tip: "stewed beef 炖牛肉；stew them（复数代词）", tags: "生活" },
   ],
 
   // ============ 随手记判定历史（Claude 处理 Issue 后同步） ============
@@ -2151,6 +2161,19 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-17", errors: [
+        { orig: "They won me.", fix: "They beat me.", note: "🗣口语：赢某人用 beat，win 接比赛不接人" },
+        { orig: "the index of the checking report was almost normal", fix: "my test results were almost normal", note: "🗣口语：化验指标 = results / indicators" },
+        { orig: "I can just eat some medicines and get more water", fix: "I'll take the medicine and drink more water", note: "🗣口语：吃药 take；喝水 drink" },
+        { orig: "the medicines that doctor dealt for me", fix: "the medicine the doctor prescribed", note: "🗣口语：开药 = prescribe" },
+        { orig: "wait for my body recover completely", fix: "wait for my body to recover completely", note: "🗣口语：wait for sb TO do" },
+        { orig: "I'm still a little cough with phlegm.", fix: "I still have a slight cough with phlegm.", note: "🗣口语：have a cough 复发——症状用 have" }
+      ], expressions: [
+        { en: "keep her company", zh: "陪伴（比 accompany 日常）" },
+        { en: "reimbursement / submission window", zh: "报销 / 截止窗口" },
+        { en: "ventilate", zh: "开窗通风" },
+        { en: "spend time with vs accompany", zh: "你自己问的——易混点直觉在生效 ✅" }
+      ] },
     { date: "2026-12-16", errors: [
         { orig: "A. I'm feeling much tired.（辨析选了 A）", fix: "I'm feeling very tired.", note: "much 不修饰原级形容词——识别层也复发了，重点围剿" }
       ], expressions: [
