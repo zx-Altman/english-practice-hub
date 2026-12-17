@@ -2168,18 +2168,27 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
-    { date: "2026-12-17", errors: [
-        { orig: "They won me.", fix: "They beat me.", note: "🗣口语：赢某人用 beat，win 接比赛不接人" },
-        { orig: "the index of the checking report was almost normal", fix: "my test results were almost normal", note: "🗣口语：化验指标 = results / indicators" },
-        { orig: "I can just eat some medicines and get more water", fix: "I'll take the medicine and drink more water", note: "🗣口语：吃药 take；喝水 drink" },
+    { date: "2026-12-17", correct: [
+        { en: "I borrowed the book and need to return it before leaving", note: "return 不加 back——修正生效，完美复刻 ✅" },
+        { en: "it's worth it to spend time with family", note: "worth it 稳定输出 ✅" },
+        { en: "I have a slight headache", note: "昨日错题修正保持 ✅" },
+        { en: "My mom is available this Saturday", note: "available 地道 ✅" },
+        { en: "I can't wait to get back into my workout routine", note: "🗣口语：GPT 点名表扬 used perfectly ✅" },
+        { en: "I use the AI as my fitness coach", note: "🗣口语：自然准确 ✅" }
+      ], errors: [
+        { orig: "spend time with families / Our families have hotpot", fix: "with my family / The whole family", note: "family 泛指家人不加 s——两题连犯" },
+        { orig: "we can gone back home", fix: "we can go back home", note: "can + 原形" },
+        { orig: "I throw a farewell party to the colleague", fix: "I threw a farewell party for the colleague", note: "时态 threw + party FOR 复发" },
+        { orig: "the cold haven't healed completely", fix: "I haven't fully recovered from the cold", note: "感冒痊愈说 recover / clear up" },
+        { orig: "it's not affordable to deal with a membership", fix: "a membership isn't worth it", note: "affordable=买得起；划算=worth it；办卡=get a membership" },
+        { orig: "in case for the accidents", fix: "in case of accidents", note: "🗣口语：in case OF + 名词" },
+        { orig: "I can always access to the gym", fix: "I can always access the gym", note: "🗣口语：access 及物不加 to" },
         { orig: "the medicines that doctor dealt for me", fix: "the medicine the doctor prescribed", note: "🗣口语：开药 = prescribe" },
-        { orig: "wait for my body recover completely", fix: "wait for my body to recover completely", note: "🗣口语：wait for sb TO do" },
-        { orig: "I'm still a little cough with phlegm.", fix: "I still have a slight cough with phlegm.", note: "🗣口语：have a cough 复发——症状用 have" }
+        { orig: "They won me.", fix: "They beat me.", note: "🗣口语：赢某人用 beat" }
       ], expressions: [
-        { en: "keep her company", zh: "陪伴（比 accompany 日常）" },
-        { en: "reimbursement / submission window", zh: "报销 / 截止窗口" },
-        { en: "ventilate", zh: "开窗通风" },
-        { en: "spend time with vs accompany", zh: "你自己问的——易混点直觉在生效 ✅" }
+        { en: "dwell on it", zh: "纠结（won't dwell on it）" },
+        { en: "day pass / weekly pass", zh: "次卡/周卡" },
+        { en: "make sense vs worth it", zh: "合理 vs 划算（你问的：语境里都对）" }
       ] },
     { date: "2026-12-16", errors: [
         { orig: "A. I'm feeling much tired.（辨析选了 A）", fix: "I'm feeling very tired.", note: "much 不修饰原级形容词——识别层也复发了，重点围剿" }
