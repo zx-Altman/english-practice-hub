@@ -2387,6 +2387,26 @@ const PRACTICE_DATA = {
       { zh: "他向我求助。", wrong: "he ask help for me", right: "He asked me for help." },
       { zh: "我们现在只能等着看。", wrong: "all we can do is to see and wait", right: "All we can do is wait and see." }
     ]},
+    { group: "健康与就医（12月中）", items: [
+      { zh: "医生开的药我吃完了，还喝了很多水。", wrong: "I have eaten the medicines that doctor dealt for me", right: "I've taken the medicine the doctor prescribed and drunk plenty of water." },
+      { zh: "化验指标基本正常。", wrong: "the index of the checking report was almost normal", right: "My test results were almost normal." },
+      { zh: "他们打麻将赢了我。", wrong: "They won me", right: "They beat me at mahjong." },
+      { zh: "咳嗽多久能完全好？", wrong: "when my cough can heal completely", right: "How long until my cough clears up?" },
+      { zh: "我得等身体完全恢复再去。", wrong: "wait for my body recover completely", right: "I have to wait for my body to recover completely." },
+      { zh: "餐厅下午维护关闭了。", wrong: "the hotel canteen was maintaining", right: "The hotel canteen was closed for maintenance this afternoon." },
+      { zh: "我还在恢复中。", wrong: "I'm still in 恢复过程", right: "I'm still recovering." },
+      { zh: "喉咙疼但是不想马上吃药。", wrong: "I feel a little headache and don't have the medicine first", right: "I have a slight headache, but I'd rather not take any medicine for now." }
+    ]},
+    { group: "工作与表达（12月中）", items: [
+      { zh: "以防出问题我们得随时待命。", wrong: "in case problem happen", right: "We need to be on call in case problems happen." },
+      { zh: "同事休假，我要独自处理这些工作。", wrong: "I need to handle with my work", right: "I need to handle my work on my own." },
+      { zh: "我要盯着系统的业务需求。", wrong: "keep an eye with our business requirements", right: "I need to keep an eye on the system's business requirements." },
+      { zh: "不确定待多久，办卡不划算。", wrong: "it's not affordable to deal with a membership", right: "A membership isn't worth it since I'm not sure how long I'll stay." },
+      { zh: "错过就错过，不纠结了。", wrong: "Missing out just miss out", right: "If I missed out, I missed out — I won't dwell on it." },
+      { zh: "感冒没好透，先不剧烈运动。", wrong: "the cold haven't healed completely", right: "I haven't fully recovered from the cold, so no intense exercise for now." },
+      { zh: "开窗通风一下。", wrong: "I hope all the window", right: "I'll open the window to ventilate the room." },
+      { zh: "身体不舒服，点了外卖。", wrong: "watch the record video to supply", right: "I'm feeling under the weather, so I ordered takeout." }
+    ]},
     { group: "错题重铸·工作篇（12月）", items: [
       { zh: "同事的系统崩了，他马上向我求助。", wrong: "my colleague's system broke out and ask me for help firstly", right: "My colleague's system crashed, and he asked me for help right away." },
       { zh: "他来电话了。", wrong: "（不会说）", right: "I got a call from him." },
