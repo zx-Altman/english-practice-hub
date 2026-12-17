@@ -1687,7 +1687,7 @@ const PRACTICE_DATA = {
           a: "I have a slight headache, but I'd rather not take any medicine for now.",
           notes: ["have a headache"] },
         { q: "造句：这次错过就错过了，不纠结。",
-          a: "I missed out on it this time — I'll just let it go.",
+          a: "I missed out on it this time — it's gone, and I won't dwell on it.",
           notes: ["miss out on", "let it go"] },
         { q: "造句：不确定待多久，办卡不划算。",
           a: "I'm not sure how long I'll stay, so a membership doesn't make sense.",
@@ -1898,6 +1898,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "family-s", category: "语法", sc: "和家人吃火锅/陪家人", wrong: "spend time with families / Our families have hotpot", right: "spend time with my family / The whole family will have hotpot", note: "family 集合名词泛指家人不加 s（families = 多个家庭）——12-17 造句两题连犯", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "can-gone", category: "语法", sc: "方案敲定可以回家了", wrong: "we can gone back home", right: "we can go back home", note: "情态动词 can 后接动词原形 go（gone 是过去分词）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "in-case-for", category: "介词", sc: "以防意外再休一天", wrong: "in case for the accidents", right: "in case of accidents", note: "in case OF + 名词（易混点卡片规则的应用失误）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "access-to", category: "语法", sc: "随时随地能用健身房", wrong: "I can always access to the gym", right: "I always have access to a gym / I can always access the gym", note: "access 及物直接跟宾语（access the gym）；名词才用 have access TO", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "arise-comeback", category: "词汇", sc: "症状时不时出现", wrong: "the symptom arise at times", right: "the symptoms come back from time to time", note: "症状反复用 come back / show up；arise 是问题/机会浮现（A problem arose）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "won-beat", category: "词汇", sc: "打麻将输给了朋友", wrong: "They won me", right: "They beat me / I lost", note: "赢某人用 beat（win 接比赛/奖品不接人）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "index-results", category: "词汇", sc: "化验报告指标", wrong: "the index of the checking report was almost normal", right: "my test results were almost normal", note: "化验指标说 results / indicators；index 是索引", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "吃药 take medicine（不说 eat）；喝水 drink", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
@@ -1905,7 +1910,7 @@ const PRACTICE_DATA = {
     { id: "wait-recovering", category: "语法", sc: "等身体完全恢复", wrong: "wait for my body recover completely", right: "wait for my body to recover completely", note: "wait for sb to do——for 后接 to 不定式", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形 return window：12-07/12-10 两次错 → 12-12 正确产出（didn't fit + return window 双修正闭环）——毕业观察中", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
     { id: "miss-out-on", category: "介词", sc: "错过聚会不遗憾", wrong: "It's nothing to miss out the party", right: "Missing the party is no big deal", note: "miss out 后必须带 on：miss out on the party；It's nothing to... 是中式结构，用 no big deal", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
-    { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对用 for；tiny 是极小（夸张），small 即可", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
+    { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对 throw a party FOR sb（12-10 入库、12-17 造句又写 to）", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
     { id: "appoint-doctor", category: "词汇", sc: "症状在好转不用看医生", wrong: "I don't need to appoint a doctor to visit it", right: "I don't need to see a doctor", note: "appoint 是任命；看医生 see a doctor / make a doctor's appointment", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
     { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须接 it 或名词：worth it / worth the trouble", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
@@ -1913,7 +1918,7 @@ const PRACTICE_DATA = {
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转用 clears up / goes away；heal 用于伤口愈合；症状拖着用 lingers / hangs on", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up / goes away；heal 用于伤口（the cold hasn't healed 不地道）", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
@@ -1927,7 +1932,7 @@ const PRACTICE_DATA = {
     { id: "travel-to", category: "介词", sc: "假期先去泰国旅行", wrong: "I think I can travel Thailand at first", right: "I think I can travel to Thailand first", note: "travel to + 地点（to 不能省）；at first → first（先做A再做B用 first）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "think-through", category: "搭配", sc: "问对方是否想清楚了", wrong: "have you thought it very carefully", right: "have you thought it through carefully", note: "想清楚/想透用 think it through；at first → first", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "let-feel", category: "中式直译", sc: "泰国总让人很放松", wrong: "this country can always let me feel very easy and relaxed", right: "this country always makes me feel relaxed and at ease", note: "让某人感到…用 make sb feel（不用 let）；at ease 轻松自在——与 make me get/have 同族拼积木问题", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
-    { id: "near-nearby", category: "介词", sc: "朋友住在芭提雅附近", wrong: "He live in a country side, nearby the Pattaya", right: "He lives in the countryside near Pattaya", note: "near + 地点（介词）；nearby 作介词时不加 the；countryside 要加 the——三单 lives 同时注意", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
+    { id: "near-nearby", category: "介词", sc: "朋友住在芭提雅附近", wrong: "He live in a country side, nearby the Pattaya", right: "He lives in the countryside near Pattaya", note: "near + 地点；nearby 不说 nearby my location（near where I am）——口语复发", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "smooth-soothe", category: "词汇", sc: "喝水缓解嗓子不适", wrong: "I hope the water can smooth my throat well", right: "I hope it helps soothe my throat", note: "缓解（喉咙）用 soothe；smooth 是光滑", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
     { id: "ate-full", category: "中式直译", sc: "午饭吃得很饱", wrong: "I ate a little full", right: "I'm quite full / I ate a lot and I'm full", note: "饱是状态 be full / feel full：I ate a little full ✗、help me get full → help me feel full", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
     { id: "might-not-able", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team might not able to take over", right: "The client's IT team might not be able to take over", note: "might not 后必须带 be：might not be able to（able 是形容词）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
@@ -2143,6 +2148,8 @@ const PRACTICE_DATA = {
     { id: "ventilate-ph", zh: "开窗通风", en: "ventilate", tip: "open the window to ventilate the room", tags: "生活" },
     { id: "phlegm-ph", zh: "痰（咳嗽出的）", en: "phlegm", tip: "mucus 是统称（鼻/喉黏液）；phlegm 特指咳出的稠痰", tags: "认识级", mode: "rec" },
     { id: "stew-ph", zh: "炖", en: "stew", tip: "stewed beef 炖牛肉；stew them（复数代词）", tags: "生活" },
+    { id: "day-pass-ph", zh: "次卡/周卡", en: "a day pass / a weekly pass", tip: "pass = 使用券；gym day pass 健身房次卡", tags: "生活" },
+    { id: "dwell-on-ph", zh: "纠结/念念不忘", en: "dwell on it", right: "", note: "", tags: "通用", tip: "I won't dwell on it 不纠结了——错过就错过" },
   ],
 
   // ============ 随手记判定历史（Claude 处理 Issue 后同步） ============

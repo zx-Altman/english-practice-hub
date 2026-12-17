@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-17"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-17b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -601,6 +601,9 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             <div style="color:var(--good-text); font-weight:600;">✅ ${e.fix}</div>
             <div style="color:var(--muted); font-size:11.5px;">💡 ${e.note}</div>
           </div>`).join("")}
+          ${digest.correct ? digest.correct.map(x => `<div style="padding:5px 10px; border:1px solid var(--good); border-radius:8px; margin-bottom:5px; font-size:12.5px; background:rgba(52,168,83,.06);">
+            ✅ <b>${x.en}</b> <span style="color:var(--muted); font-size:11.5px;">${x.note}</span>
+          </div>`).join("") : ""}
           ${digest.expressions.map(x => `<div style="padding:5px 10px; border:1px dashed var(--grid); border-radius:8px; margin-bottom:5px; font-size:12.5px;">
             <b>${x.en}</b> — ${x.zh}
           </div>`).join("")}
