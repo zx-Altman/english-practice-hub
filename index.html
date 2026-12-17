@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-17f"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-18"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -591,7 +591,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const allDone = answered === p.items.length;
 
     // 昨日判定速览（最新一天的判定结果，供当天随手翻看）
-    const digest = (D.dailyDigest || [])[D.dailyDigest ? D.dailyDigest.length - 1 : 0];
+    const digest = (D.dailyDigest || [])[0];  // 数组按新→旧排列，取第一个（最新）
     const digestHtml = digest ? `
       <details style="margin-bottom:14px;">
         <summary style="cursor:pointer; font-size:13.5px; font-weight:600;">📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</summary>
