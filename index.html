@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-18"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-18b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -575,6 +575,32 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       items: pool.map(e => mkItem(e, false)).concat(gradPicks.map(e => mkItem(e, true))) };
   }
 
+  // 错题重练：完成页自评 bad/half 的题目重新过一遍（重练不记录成绩，仅自查；精判以首次作答为准）
+  let redoQueue = [], redoIdx = 0;
+  function renderRedoWrong() {
+    const el = $("#tab-today");
+    if (redoIdx >= redoQueue.length) { redoQueue = []; renderToday(); return; }
+    const it = redoQueue[redoIdx].it;
+    el.innerHTML = `
+      <div class="card">
+        <div class="pack-head">
+          <div class="pack-title">🔄 错题重练 <span class="type-badge">第 ${redoIdx + 1} / ${redoQueue.length} 题</span></div>
+          <button class="btn ghost" id="exitRedo" style="padding:4px 10px; font-size:12px;">退出重练</button>
+        </div>
+        <div class="prompt">${it.q}</div>
+        <textarea id="redoAns" placeholder="重新作答（重练不记录成绩，仅自查巩固）"></textarea>
+        <div style="margin-top:12px"><button class="btn" id="redoRevealBtn">查看答案</button></div>
+        <div id="redoZone"></div>
+      </div>`;
+    $("#exitRedo").onclick = () => { redoQueue = []; renderToday(); };
+    $("#redoRevealBtn").onclick = () => {
+      $("#redoZone").innerHTML = `
+        <div class="answer">${answerHtml(it)}</div>
+        <div class="grade-row"><button class="btn" id="redoNext">${redoIdx + 1 < redoQueue.length ? "下一题 →" : "完成重练 🎉"}</button></div>`;
+      $("#redoNext").onclick = () => { redoIdx++; renderRedoWrong(); };
+    };
+  }
+
   function renderToday() {
     const el = $("#tab-today");
     if (extraMode) {
@@ -636,6 +662,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
               <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
+              <button class="btn ghost" id="redoWrongBtn">🔄 错题重练（${rec.grades.filter(g => g === "bad" || g === "half").length} 题）</button>
               <button class="btn ghost" id="extraPracticeBtn">🔥 开启额外强化练习</button>
               <button class="btn ghost" id="redo">重做一遍</button>
             </div>
@@ -657,6 +684,12 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       $("#pushGithubBtn").onclick = () => { syncToGitHub(p, rec); };  // 手动推送始终可用（自动推送才有防重闸门）
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
+      $("#redoWrongBtn").onclick = () => {
+        redoQueue = rec.grades.map((g, i) => ({ g, i })).filter(x => x.g === "bad" || x.g === "half").map(x => ({ it: p.items[x.i], n: x.i + 1 }));
+        if (!redoQueue.length) return;
+        redoIdx = 0;
+        renderRedoWrong();
+      };
       $("#redo").onclick = () => {
         delete progress[p.date]; store.set("ep_progress", progress);
         const pl = store.get("ep_pushed", {}); delete pl[p.date]; store.set("ep_pushed", pl); // 重做同时重置推送标记，完成后可重新推送
