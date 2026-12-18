@@ -1898,6 +1898,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "recommend-commend", category: "词汇", sc: "尝到好吃的推荐给朋友", wrong: "if I can commend it to my friends", right: "if it's great, I'll recommend it to my friends", note: "commend 是赞扬（人）；推荐东西用 recommend——经典混淆", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
+    { id: "even-position", category: "语法", sc: "还不知道烧烤店有什么菜", wrong: "I even don't know what dishes it has", right: "I don't even know what dishes they have", note: "even 位置：助动词后（don't EVEN know）；另外餐厅用 they 指代", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
+    { id: "depending-on", category: "语法", sc: "根据身体状态调整训练强度", wrong: "adjust the intensity depends on my state", right: "adjust the intensity depending on how I feel", note: "取决于用 depending on（分词），不说 depends on 挂在动词后", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
+    { id: "off-the-work", category: "冠词", sc: "休假不用上班", wrong: "I'm still off the work", right: "I'm still off work", note: "off work 固定短语不加 the（同理 at work / go to work）", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
+    { id: "virus-attack", category: "中式直译", sc: "因为病毒感染很久没练腿", wrong: "because of the virus attack", right: "after the virus / after I got sick", note: "病毒侵袭不说 virus attack；自然说法 after the virus / since I was sick", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
     { id: "family-s", category: "语法", sc: "和家人吃火锅/陪家人", wrong: "spend time with families / Our families have hotpot", right: "spend time with my family / The whole family will have hotpot", note: "family 集合名词泛指家人不加 s（families = 多个家庭）——12-17 造句两题连犯", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "can-gone", category: "语法", sc: "方案敲定可以回家了", wrong: "we can gone back home", right: "we can go back home", note: "情态动词 can 后接动词原形 go（gone 是过去分词）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "in-case-for", category: "介词", sc: "以防意外再休一天", wrong: "in case for the accidents", right: "in case of accidents", note: "in case OF + 名词（易混点卡片规则的应用失误）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
@@ -2148,6 +2153,11 @@ const PRACTICE_DATA = {
     { id: "ventilate-ph", zh: "开窗通风", en: "ventilate", tip: "open the window to ventilate the room", tags: "生活" },
     { id: "phlegm-ph", zh: "痰（咳嗽出的）", en: "phlegm", tip: "mucus 是统称（鼻/喉黏液）；phlegm 特指咳出的稠痰", tags: "认识级", mode: "rec" },
     { id: "stew-ph", zh: "炖", en: "stew", tip: "stewed beef 炖牛肉；stew them（复数代词）", tags: "生活" },
+    { id: "take-out-dinner-ph", zh: "带/请某人出去吃饭", en: "take sb out for dinner", tip: "I'm taking my mom out for dinner tonight 今晚带妈妈出去吃", tags: "生活" },
+    { id: "drift-off-ph", zh: "迷迷糊糊睡着", en: "drift off", tip: "I drifted off on the couch without an alarm 不设闹钟自然睡着", tags: "生活" },
+    { id: "get-off-work-ph", zh: "下班", en: "get off work", tip: "after she gets off work 她下班后", tags: "工作" },
+    { id: "freezing-ph", zh: "冷极了", en: "It's freezing outside", tip: "比 very cold 更口语生动", tags: "生活" },
+    { id: "on-menu-ph", zh: "菜单上有什么", en: "What's on the menu?", tip: "I'm not sure what's on the menu——问有什么菜", tags: "生活" },
     { id: "day-pass-ph", zh: "次卡/周卡", en: "a day pass / a weekly pass", tip: "pass = 使用券；gym day pass 健身房次卡", tags: "生活" },
     { id: "dwell-on-ph", zh: "纠结/念念不忘", en: "dwell on it", right: "", note: "", tags: "通用", tip: "I won't dwell on it 不纠结了——错过就错过" },
   ],
@@ -2168,6 +2178,27 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-18", correct: [
+        { en: "I have been home twice this week", note: "been 抽检通过——双重复发后首次完整正确产出 ✅" },
+        { en: "I threw a farewell party for my colleague", note: "时态+介词双修正命中 ✅" },
+        { en: "I will get back to my workplace tomorrow", note: "get back TO 稳定 ✅" },
+        { en: "it's worth it（lose some per diem...but it's worth it）", note: "完整结构复刻 ✅" }
+      ], errors: [
+        { orig: "It's no need to visit a doctor", fix: "There's no need to see a doctor", note: "It's no need ✗——There's no need to" },
+        { orig: "my former college...so I have to refund it", fix: "my former colleague...so I have to return it", note: "college=大学/colleague=同事；refund=退款/return=还东西" },
+        { orig: "It's too cold in the northeast China", fix: "It's too cold in northeast China", note: "northeast China 不加 the——qaNotes 规则" },
+        { orig: "My cough hasn't healed completely", fix: "My cough hasn't cleared up yet", note: "咳嗽好转 clears up——又复发，下周围剿" },
+        { orig: "if I can commend it to my friends", fix: "I'll recommend it to my friends", note: "🗣口语：commend=赞扬；推荐用 recommend" },
+        { orig: "I even don't know what dishes it has", fix: "I don't even know what dishes they have", note: "🗣口语：even 在助动词后；餐厅用 they" },
+        { orig: "adjust the intensity depends on my state", fix: "adjust the intensity depending on how I feel", note: "🗣口语：depending on 分词结构" },
+        { orig: "I'm still off the work", fix: "I'm still off work", note: "🗣口语：off work 不加 the" }
+      ], expressions: [
+        { en: "⬆️ I'm taking my mom out for dinner", zh: "带妈妈出去吃（比 eat out with 更地道）" },
+        { en: "⬆️ I don't feel completely back to normal yet", zh: "还没完全恢复（比 not healed completely 自然）" },
+        { en: "⬆️ My colleagues aren't so lucky—they have to work", zh: "对比别人的说法（比 not as fortunate as me 简洁）" },
+        { en: "⬆️ It's freezing outside", zh: "冷极了" },
+        { en: "drift off / get off work / what's on the menu", zh: "新增闪卡" }
+      ] },
     { date: "2026-12-17", correct: [
         { en: "I borrowed the book and need to return it before leaving", note: "return 不加 back——修正生效，完美复刻 ✅" },
         { en: "it's worth it to spend time with family", note: "worth it 稳定输出 ✅" },
