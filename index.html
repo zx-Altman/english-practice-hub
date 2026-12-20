@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-18c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-20"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -343,14 +343,12 @@
       const rec = (store.get("ep_progress", {}) || {})[pk.date];
       return !!(rec && rec.grades && pk.items.every((_, i) => rec.grades[i]));
     };
-    if (!cache.mix && day !== 1) cache.mix = buildWeekendMix() || null;       // 周一不新生成，只用缓存
-    if (day !== 6 && cache.mix && !cache.review && isDone(cache.mix)) {
-      cache.review = buildWeeklyReview() || null;                             // 周六的做完 → 周赛
-    }
+    if (!cache.mix && day === 6) cache.mix = buildWeekendMix() || null;         // 混合训练只在周六生成（其余天只用缓存）
+    if (day === 0 && !cache.review) cache.review = buildWeeklyReview() || null;  // 周日总是出周赛（混合是否完成不阻塞，未做的留在前一天导航）
     store.set("ep_dynpack", cache);
-    const wp = cache.review || cache.mix;
-    if (!wp || packs.find(p => p.date === wp.date)) return;
-    packs.push(wp);
+    [cache.mix, cache.review].forEach(wp => {
+      if (wp && !packs.find(p => p.date === wp.date)) packs.push(wp);
+    });
     packs.sort((a, b) => a.date < b.date ? -1 : 1);
   })();
 
