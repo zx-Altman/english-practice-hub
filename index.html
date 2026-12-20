@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-20"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-20b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -913,7 +913,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           if (matches) {
             matches.forEach(m => {
               const p = m.trim().toLowerCase();
-              if (p.length >= 2 && !["and", "the", "for", "you", "not", "with", "this", "or", "is", "are"].includes(p)) {
+              if (p.length >= 2 && !["and", "the", "for", "you", "not", "with", "this", "or", "is", "are", "even", "don", "doesn", "didn", "still", "yet", "just", "also", "very"].includes(p)) {
                 options.push(p);
               }
             });
