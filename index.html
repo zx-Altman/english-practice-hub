@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-21"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-21b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -660,7 +660,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
               <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
-              <button class="btn ghost" id="redoWrongBtn">🔄 错题重练（${rec.grades.filter(g => g === "bad" || g === "half").length} 题）</button>
+              <button class="btn ghost" id="redoWrongBtn">🔄 错题重练（${p.items.filter(it => it.jw).length || rec.grades.filter(g => g === "bad" || g === "half").length} 题）</button>
               <button class="btn ghost" id="extraPracticeBtn">🔥 开启额外强化练习</button>
               <button class="btn ghost" id="redo">重做一遍</button>
             </div>
@@ -683,7 +683,10 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
       $("#redoWrongBtn").onclick = () => {
-        redoQueue = rec.grades.map((g, i) => ({ g, i })).filter(x => x.g === "bad" || x.g === "half").map(x => ({ it: p.items[x.i], n: x.i + 1 }));
+        // 优先用 Claude 判定标记（jw），自评 bad/half 兜底
+        redoQueue = p.items.map((it, i) => ({ it, i }))
+          .filter(x => x.it.jw || (rec.grades[x.i] === "bad" || rec.grades[x.i] === "half"))
+          .map(x => ({ it: x.it, n: x.i + 1 }));
         if (!redoQueue.length) return;
         redoIdx = 0;
         renderRedoWrong();
