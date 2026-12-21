@@ -1730,18 +1730,18 @@ const PRACTICE_DATA = {
       date: "2026-12-21", weekday: "周一", type: "中译英",
       items: [
         { q: "回家和朋友们打了麻将，他们赢了我。", a: "I played mahjong with my friends back home, and they beat me.", notes: ["beat（赢某人）"] },
-        { q: "医生开的药我按时吃，还喝了很多水。", a: "I've been taking the medicine the doctor prescribed and drinking plenty of water.", notes: ["take medicine", "prescribe"] },
-        { q: "化验结果基本正常，只有几项指标偏高。", a: "My test results were almost normal — just a few indicators were slightly high.", notes: ["test results", "indicators"] },
-        { q: "医生说病毒已经进入收尾阶段了。", a: "The doctor said the virus is in its wrap-up stage.", notes: ["wrap-up stage"] },
-        { q: "我买了张次卡，因为不确定能待多久。", a: "I got a day pass because I'm not sure how long I'll stay.", notes: ["day pass", "not sure how long"] },
-        { q: "天太冷了，只能开一小会儿窗通风。", a: "It's freezing outside, so I can only open the window for a short time to ventilate the room.", notes: ["freezing", "ventilate"] },
-        { q: "下午带妈妈出去吃饭，她下班后。", a: "I'm taking my mom out for dinner after she gets off work.", notes: ["take sb out for dinner", "get off work"] },
-        { q: "吃了感冒药之后有点犯困，在沙发上迷迷糊糊睡着了。", a: "After taking the cold medicine, I felt drowsy and drifted off on the couch.", notes: ["drift off", "drowsy"] },
-        { q: "还不知道那家烧烤店菜单上有什么。", a: "I don't even know what's on the menu at that BBQ place.", notes: ["don't even", "on the menu"] },
-        { q: "尝到好吃的会推荐给朋友们。", a: "If something tastes great, I'll recommend it to my friends.", notes: ["recommend（不是 commend）"] },
-        { q: "休假不用上班，但同事们就没这么幸运了。", a: "I'm off work, but my colleagues aren't so lucky — they have to work today.", notes: ["off work（不加 the）", "aren't so lucky"] },
-        { q: "根据身体状态调整训练强度，不着急恢复。", a: "I'll adjust the intensity depending on how I feel — no need to rush my recovery.", notes: ["depending on", "rush my recovery"] },
-        { q: "系统崩溃了，同事向我求助。", a: "The system crashed, and my colleague asked me for help.", notes: ["ask + 人 + for + help（第9次围剿）"] }
+        { jw: true, q: "医生开的药我按时吃，还喝了很多水。", a: "I've been taking the medicine the doctor prescribed and drinking plenty of water.", notes: ["take medicine", "prescribe"] },
+        { jw: true, q: "化验结果基本正常，只有几项指标偏高。", a: "My test results were almost normal — just a few indicators were slightly high.", notes: ["test results", "indicators"] },
+        { jw: true, q: "医生说病毒已经进入收尾阶段了。", a: "The doctor said the virus is in its wrap-up stage.", notes: ["wrap-up stage"] },
+        { jw: true, q: "我买了张次卡，因为不确定能待多久。", a: "I got a day pass because I'm not sure how long I'll stay.", notes: ["day pass", "not sure how long"] },
+        { jw: true, q: "天太冷了，只能开一小会儿窗通风。", a: "It's freezing outside, so I can only open the window for a short time to ventilate the room.", notes: ["freezing", "ventilate"] },
+        { jw: true, q: "下午带妈妈出去吃饭，她下班后。", a: "I'm taking my mom out for dinner after she gets off work.", notes: ["take sb out for dinner", "get off work"] },
+        { jw: true, q: "吃了感冒药之后有点犯困，在沙发上迷迷糊糊睡着了。", a: "After taking the cold medicine, I felt drowsy and drifted off on the couch.", notes: ["drift off", "drowsy"] },
+        { jw: true, q: "还不知道那家烧烤店菜单上有什么。", a: "I don't even know what's on the menu at that BBQ place.", notes: ["don't even", "on the menu"] },
+        { jw: true, q: "尝到好吃的会推荐给朋友们。", a: "If something tastes great, I'll recommend it to my friends.", notes: ["recommend（不是 commend）"] },
+        { jw: true, q: "休假不用上班，但同事们就没这么幸运了。", a: "I'm off work, but my colleagues aren't so lucky — they have to work today.", notes: ["off work（不加 the）", "aren't so lucky"] },
+        { jw: true, q: "根据身体状态调整训练强度，不着急恢复。", a: "I'll adjust the intensity depending on how I feel — no need to rush my recovery.", notes: ["depending on", "rush my recovery"] },
+        { jw: true, q: "系统崩溃了，同事向我求助。", a: "The system crashed, and my colleague asked me for help.", notes: ["ask + 人 + for + help（第9次围剿）"] }
       ]
     },
     {
