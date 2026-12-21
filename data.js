@@ -2,7 +2,7 @@
 // 修改这里，网站刷新即可看到最新内容
 const PRACTICE_DATA = {
 
-  updatedAt: "2026-12-17",
+  updatedAt: "2026-12-21",
 
   // ============ 每日题包（按日期） ============
   packs: [
@@ -1724,6 +1724,106 @@ const PRACTICE_DATA = {
         { q: "回忆造句：明天回到工作岗位。",
           a: "I'll get back to work tomorrow.",
           notes: ["get back to"] }
+      ]
+    },
+    {
+      date: "2026-12-21", weekday: "周一", type: "中译英",
+      items: [
+        { q: "回家和朋友们打了麻将，他们赢了我。", a: "I played mahjong with my friends back home, and they beat me.", notes: ["beat（赢某人）"] },
+        { q: "医生开的药我按时吃，还喝了很多水。", a: "I've been taking the medicine the doctor prescribed and drinking plenty of water.", notes: ["take medicine", "prescribe"] },
+        { q: "化验结果基本正常，只有几项指标偏高。", a: "My test results were almost normal — just a few indicators were slightly high.", notes: ["test results", "indicators"] },
+        { q: "医生说病毒已经进入收尾阶段了。", a: "The doctor said the virus is in its wrap-up stage.", notes: ["wrap-up stage"] },
+        { q: "我买了张次卡，因为不确定能待多久。", a: "I got a day pass because I'm not sure how long I'll stay.", notes: ["day pass", "not sure how long"] },
+        { q: "天太冷了，只能开一小会儿窗通风。", a: "It's freezing outside, so I can only open the window for a short time to ventilate the room.", notes: ["freezing", "ventilate"] },
+        { q: "下午带妈妈出去吃饭，她下班后。", a: "I'm taking my mom out for dinner after she gets off work.", notes: ["take sb out for dinner", "get off work"] },
+        { q: "吃了感冒药之后有点犯困，在沙发上迷迷糊糊睡着了。", a: "After taking the cold medicine, I felt drowsy and drifted off on the couch.", notes: ["drift off", "drowsy"] },
+        { q: "还不知道那家烧烤店菜单上有什么。", a: "I don't even know what's on the menu at that BBQ place.", notes: ["don't even", "on the menu"] },
+        { q: "尝到好吃的会推荐给朋友们。", a: "If something tastes great, I'll recommend it to my friends.", notes: ["recommend（不是 commend）"] },
+        { q: "休假不用上班，但同事们就没这么幸运了。", a: "I'm off work, but my colleagues aren't so lucky — they have to work today.", notes: ["off work（不加 the）", "aren't so lucky"] },
+        { q: "根据身体状态调整训练强度，不着急恢复。", a: "I'll adjust the intensity depending on how I feel — no need to rush my recovery.", notes: ["depending on", "rush my recovery"] },
+        { q: "系统崩溃了，同事向我求助。", a: "The system crashed, and my colleague asked me for help.", notes: ["ask + 人 + for + help（第9次围剿）"] }
+      ]
+    },
+    {
+      date: "2026-12-22", weekday: "周二", type: "挑错改错",
+      items: [
+        { q: "找出错误并改正：<br>My colleague ran into a problem and ask help for me.", spots: [{ bad: "ask help for me", why: "asked ME FOR help——ask + 人 + for + help" }], fix: "My colleague ran into a problem and asked me for help.", a: "My colleague ran into a problem and asked me for help right away.", notes: ["ask-for-help 第9次围剿"] },
+        { q: "找出错误并改正：<br>My cough hasn't healed completely, so I can't work out.", spots: [{ bad: "hasn't healed", why: "咳嗽好转 clears up：hasn't cleared up yet" }], fix: "My cough hasn't cleared up yet, so I can't work out.", a: "My cough hasn't cleared up yet, so I can't work out.", notes: ["clears up 围剿"] },
+        { q: "找出错误并改正：<br>There are some remaining items need to confirm with the partners.", spots: [{ bad: "items need to confirm", why: "挂空：items TO confirm / that need to BE confirmed" }], fix: "There are some remaining items to confirm with the partners.", a: "There are still some remaining items to confirm with our partners.", notes: ["挂空结构独立围剿"] },
+        { q: "找出错误并改正：<br>It's too cold in the northeast China.", spots: [{ bad: "in the northeast China", why: "in northeast China（不加 the）" }], fix: "It's too cold in northeast China.", a: "It's freezing in northeast China right now.", notes: ["northeast China"] },
+        { q: "找出错误并改正：<br>I'm feeling much tired today.", spots: [{ bad: "much tired", why: "much 不修饰原级形容词：very/really tired" }], fix: "I'm feeling very tired today.", a: "I'm feeling really tired today.", notes: ["much + 原级（第4次）"] },
+        { q: "找出错误并改正：<br>I even don't know what dishes they have.", spots: [{ bad: "I even don't", why: "even 在助动词后：I don't even know" }], fix: "I don't even know what dishes they have.", a: "I don't even know what's on the menu.", notes: ["even 位置"] },
+        { q: "找出错误并改正：<br>She don't want me to travel abroad.", spots: [{ bad: "She don't", why: "三单：She doesn't" }], fix: "She doesn't want me to travel abroad.", a: "She doesn't want me to travel abroad.", notes: ["三单"] },
+        { q: "找出错误并改正：<br>I will spend time with my families this weekend.", spots: [{ bad: "with my families", why: "family 泛指家人不加 s" }], fix: "I will spend time with my family this weekend.", a: "I'll spend time with my family this weekend.", notes: ["family 集合名词"] },
+        { q: "找出错误并改正：<br>We can gone back home after the proposal is finalized.", spots: [{ bad: "can gone", why: "can + 原形：can go" }], fix: "We can go back home after the proposal is finalized.", a: "We can go back home once the proposal is finalized.", notes: ["情态 + 原形"] },
+        { q: "找出错误并改正：<br>I need to return them back before I leave.", spots: [{ bad: "return them back", why: "return 已含回义，去掉 back" }], fix: "I need to return them before I leave.", a: "I need to return them before I leave.", notes: ["return 冗余"] },
+        { q: "找出错误并改正：<br>The hotel canteen was maintaining this afternoon.", spots: [{ bad: "was maintaining", why: "closed for maintenance / under maintenance" }], fix: "The hotel canteen was closed for maintenance this afternoon.", a: "The hotel canteen was closed for maintenance this afternoon.", notes: ["动作类动词要被动"] },
+        { q: "找出错误并改正：<br>I ate some medicines and get more water.", spots: [{ bad: "ate some medicines", why: "take the medicine；drink water" }, { bad: "get more water", why: "drink more water" }], fix: "I took the medicine and drank more water.", a: "I've been taking the medicine and drinking plenty of water.", notes: ["take medicine"] },
+        { q: "找出错误并改正：<br>My symptoms has been disappeared completely.", spots: [{ bad: "has been disappeared", why: "have disappeared——不及物不加被动；复数 have" }], fix: "My symptoms have disappeared completely.", a: "My symptoms have disappeared completely.", notes: ["被动误加"] },
+        { q: "找出错误并改正：<br>I want to get back my workout routine next week.", spots: [{ bad: "get back my workout routine", why: "get back INTO my routine（或 to——routine 两可，但不能直接跟宾语）" }], fix: "I want to get back into my workout routine next week.", a: "I want to get back into my workout routine next week.", notes: ["back 家族"] },
+        { q: "找出错误并改正：<br>He is off the work today because of the virus attack.", spots: [{ bad: "off the work", why: "off work 不加 the" }, { bad: "virus attack", why: "after the virus / after I got sick" }], fix: "He is off work today after the virus.", a: "He's off work today because he's been sick.", notes: ["off work", "virus attack"] },
+        { q: "找出错误并改正：<br>If the food taste good, I will commend it to my friends.", spots: [{ bad: "taste good", why: "tastes good 三单" }, { bad: "commend it", why: "recommend——commend 是赞扬" }], fix: "If the food tastes good, I will recommend it to my friends.", a: "If the food tastes good, I'll recommend it to my friends.", notes: ["三单 + recommend"] },
+        { q: "找出错误并改正：<br>I borrowed these books from a former colleague, so I need to return them.", polish: true, spots: [], fix: "I borrowed these books from a former colleague, so I need to return them.", a: "I borrowed these books from a former colleague, so I need to return them.", notes: ["【完全正确句】此句完全正确，无需修改！用于校准置信度。"] }
+      ]
+    },
+    {
+      date: "2026-12-23", weekday: "周三", type: "辨析选择",
+      items: [
+        { q: "A. My colleague asked help for me. B. My colleague asked me for help.", a: "B", notes: ["ask + 人 + for + help"] },
+        { q: "A. My cough hasn't healed completely. B. My cough hasn't cleared up yet.", a: "B", notes: ["咳嗽 clears up"] },
+        { q: "A. some items need to confirm. B. some items to confirm.", a: "B", notes: ["挂空结构"] },
+        { q: "A. in the northeast China. B. in northeast China.", a: "B", notes: ["不加 the"] },
+        { q: "A. I'm feeling much tired. B. I'm feeling very tired.", a: "B", notes: ["much 不修饰原级"] },
+        { q: "A. I even don't know. B. I don't even know.", a: "B", notes: ["even 在助动词后"] },
+        { q: "A. She don't want. B. She doesn't want.", a: "B", notes: ["三单"] },
+        { q: "A. spend time with my families. B. spend time with my family.", a: "B", notes: ["family 不加 s"] },
+        { q: "A. We can gone back. B. We can go back.", a: "B", notes: ["can + 原形"] },
+        { q: "A. return them back. B. return them.", a: "B", notes: ["return 无 back"] },
+        { q: "A. was closed for maintenance. B. was maintaining.", a: "A", notes: ["动作类动词被动"] },
+        { q: "A. I ate some medicines. B. I took the medicine.", a: "B", notes: ["take medicine"] },
+        { q: "A. My symptoms has been disappeared. B. My symptoms have disappeared.", a: "B", notes: ["不及物无被动"] },
+        { q: "A. get back into my routine. B. get back my routine.", a: "A", notes: ["back 家族"] },
+        { q: "A. off the work. B. off work.", a: "B", notes: ["不加 the"] },
+        { q: "A. commend it to friends. B. recommend it to friends.", a: "B", notes: ["recommend 推荐"] },
+        { q: "A. They won me at mahjong. B. They beat me at mahjong.", a: "B", notes: ["beat 赢某人"] },
+        { q: "A. the index of the report. B. my test results.", a: "B", notes: ["化验指标 = results"] },
+        { q: "A. the medicine the doctor dealt. B. the medicine the doctor prescribed.", a: "B", notes: ["prescribe 开药"] },
+        { q: "A. wait for my body recover. B. wait for my body to recover.", a: "B", notes: ["wait for sb to do"] },
+        { q: "A. in case for accidents. B. in case of accidents.", a: "B", notes: ["in case OF"] },
+        { q: "A. I can always access to the gym. B. I can always access the gym.", a: "B", notes: ["access 及物"] },
+        { q: "A. adjust the intensity depends on. B. adjust the intensity depending on.", a: "B", notes: ["depending on"] },
+        { q: "A. I'm taking my mom out for dinner. B. I'm eating out with my mom.", a: "A", notes: ["take out 更地道（两者都对）"] },
+        { q: "A. I don't feel completely back to normal yet. B. I don't feel completely healed yet.", a: "A", notes: ["back to normal 状态"] }
+      ]
+    },
+    {
+      date: "2026-12-24", weekday: "周四", type: "句型造句",
+      items: [
+        { q: "造句：他们打麻将赢了我。", a: "They beat me at mahjong.", notes: ["beat"] },
+        { q: "造句：医生给我开了药，我按时吃。", a: "The doctor prescribed some medicine, and I've been taking it as directed.", notes: ["prescribe", "take"] },
+        { q: "造句：化验指标基本正常。", a: "My test results were almost normal.", notes: ["test results"] },
+        { q: "造句：办了张次卡，因为不确定待多久。", a: "I got a day pass because I'm not sure how long I'll stay.", notes: ["day pass"] },
+        { q: "造句：天冷，开窗通风一小会儿。", a: "It's cold, so I'll open the window for a short while to ventilate the room.", notes: ["ventilate"] },
+        { q: "造句：带妈妈出去吃晚饭（她下班后）。", a: "I'm taking my mom out for dinner after she gets off work.", notes: ["take out", "get off work"] },
+        { q: "造句：吃药后犯困，迷迷糊糊睡着了。", a: "After taking the medicine, I felt drowsy and drifted off.", notes: ["drift off"] },
+        { q: "造句：不知道那家店菜单上有什么。", a: "I don't even know what's on the menu there.", notes: ["don't even", "on the menu"] },
+        { q: "造句：好吃的话推荐给朋友。", a: "If it tastes good, I'll recommend it to my friends.", notes: ["recommend"] },
+        { q: "造句：我休假，同事们就没这么幸运。", a: "I'm off work, but my colleagues aren't so lucky.", notes: ["off work"] },
+        { q: "造句：根据身体状况调整强度，不着急。", a: "I'll adjust the intensity depending on how I feel — no need to rush.", notes: ["depending on"] },
+        { q: "造句：同事系统崩了向我求助，我帮了他。", a: "My colleague's system crashed, and he asked me for help — I helped him fix it.", notes: ["ask + 人 + for + help"] }
+      ]
+    },
+    {
+      date: "2026-12-25", weekday: "周五", type: "综合回忆",
+      items: [
+        { q: "回忆造句：朋友们打麻将赢了我。", a: "My friends beat me at mahjong.", notes: ["beat"] },
+        { q: "回忆造句：医生开的药我按时吃着。", a: "I've been taking the medicine the doctor prescribed.", notes: ["prescribe + take"] },
+        { q: "回忆造句：办了次卡因为不确定待多久。", a: "I got a day pass since I'm not sure how long I'll stay.", notes: ["day pass"] },
+        { q: "回忆造句：带妈妈出去吃饭，她下班后。", a: "I'm taking my mom out for dinner after she gets off work.", notes: ["take out"] },
+        { q: "回忆造句：犯困，在沙发上迷糊睡着了。", a: "I felt drowsy and drifted off on the couch.", notes: ["drift off"] },
+        { q: "回忆造句：不知道菜单上有什么。", a: "I don't even know what's on the menu.", notes: ["don't even"] },
+        { q: "回忆造句：根据状态调整强度，不着急恢复。", a: "I'll adjust the intensity depending on how I feel — no rush.", notes: ["depending on"] },
+        { q: "回忆造句：同事系统崩了向我求助。", a: "My colleague's system crashed, and he asked me for help.", notes: ["ask + 人 + for + help（毕业验证）"] }
       ]
     },
     {
