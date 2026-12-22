@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-21b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-22c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -728,6 +728,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             第 ${qi + 1} / ${p.items.length} 题
             <div class="bar"><i style="width:${qi / p.items.length * 100}%"></i></div>
           </div>
+          ${p.items.some(x => x.jw) ? `<button class="btn ghost" id="redoWrongBtn2" style="padding:4px 12px; font-size:12px; margin-bottom:10px;">🔄 重练错题（${p.items.filter(x => x.jw).length} 题已判定）</button>` : ""}
           <div class="prompt">${it.q}${it.hint ? `<div style="margin-top:10px; font-size:13px; color:var(--series); background:var(--surface-1); border:1px dashed var(--grid); border-radius:8px; padding:8px 12px; display:inline-block;">🆕 新考点提示：${it.hint}</div>` : ""}</div>
           <textarea id="ansBox" placeholder="写下你的答案（练习记忆效果：先自己写，再对照）">${(rec.answers || [])[qi] || ""}</textarea>
           <div style="margin-top:12px">
@@ -742,6 +743,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date] = progress[p.date] || { answers: [], grades: [] };
         progress[p.date].answers[qi] = e.target.value;
         store.set("ep_progress", progress);
+      };
+      const rw2 = $("#redoWrongBtn2");
+      if (rw2) rw2.onclick = () => {
+        redoQueue = p.items.map((it2, i2) => ({ it: it2, i: i2 })).filter(x => x.it.jw).map(x => ({ it: x.it, n: x.i + 1 }));
+        if (redoQueue.length) { redoIdx = 0; renderRedoWrong(); }
       };
       $("#revealBtn").onclick = () => { revealed = true; renderAnswer(p, it, qi); };
       if (revealed) renderAnswer(p, it, qi);
