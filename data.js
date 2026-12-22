@@ -2011,7 +2011,7 @@ const PRACTICE_DATA = {
     { id: "arise-comeback", category: "词汇", sc: "症状时不时出现", wrong: "the symptom arise at times", right: "the symptoms come back from time to time", note: "症状反复用 come back / show up；arise 是问题/机会浮现（A problem arose）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "won-beat", category: "词汇", sc: "打麻将输给了朋友", wrong: "They won me", right: "They beat me / I lost", note: "赢某人用 beat（win 接比赛/奖品不接人）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "index-results", category: "词汇", sc: "化验报告指标", wrong: "the index of the checking report was almost normal", right: "my test results were almost normal", note: "化验指标说 results / indicators；index 是索引", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
-    { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "吃药 take medicine（不说 eat）；喝水 drink", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "take the medicine（had some medicines 也不行，固定 take）", wrongCount: 2, lastWrong: "2026-12-22", status: "active" },
     { id: "prescribe", category: "词汇", sc: "医生开的药", wrong: "the medicines that doctor dealt for me", right: "the medicine the doctor prescribed", note: "开药用 prescribe；deal 是处理", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "wait-recovering", category: "语法", sc: "等身体完全恢复", wrong: "wait for my body recover completely", right: "wait for my body to recover completely", note: "wait for sb to do——for 后接 to 不定式", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形 return window：12-07/12-10 两次错 → 12-12 正确产出（didn't fit + return window 双修正闭环）——毕业观察中", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
@@ -2032,7 +2032,7 @@ const PRACTICE_DATA = {
     { id: "need-to-do", category: "语法", sc: "增肌期需要摄入更多营养", wrong: "I m in the muscle growth stage and need get more nutritions", right: "I'm trying to build muscle, so I need to get more nutrition", note: "need 后接 to do（need get ✗）；nutrition 不可数不加 s；增肌说 trying to build muscle 不堆名词", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
     { id: "handle-with", category: "介词", sc: "同事休假后独自处理工作", wrong: "I need to handle with my work", right: "I need to handle my work on my own", note: "handle 是及物动词直接跟宾语，不加 with", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "keep-eye-on", category: "介词", sc: "盯住业务需求和系统问题", wrong: "keep an eye with our business requirements", right: "keep an eye on our business requirements", note: "keep an eye ON sth 盯着/留意某事", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
-    { id: "maintain-maintenance", category: "词汇", sc: "酒店餐厅下午维护关闭", wrong: "the hotel canteen was maintaining this afternoon", right: "the hotel canteen was closed for maintenance this afternoon", note: "维护关闭 = closed for maintenance / under maintenance。规则：动词分两类——变化类（end/wrap up/drop/open/heal/disappear）可无灵主语主动（The project ends ✓）；动作类（maintain/repair/clean/fix）必须被动或固定结构（餐厅 was maintaining ✗，餐厅不会自己维护自己）", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "maintain-maintenance", category: "词汇", sc: "酒店餐厅下午维护关闭", wrong: "the hotel canteen was maintaining this afternoon", right: "the hotel canteen was closed for maintenance this afternoon", note: "closed for maintenance（名词），maintaining 动名词不行", wrongCount: 2, lastWrong: "2026-12-22", status: "active" },
     { id: "watch-it-until", category: "中式直译", sc: "咳嗽观察到明天再说", wrong: "I will watch it until tomorrow", right: "I'll see how it goes tomorrow / I'll keep an eye on it", note: "观察病情进展 = see how it goes / keep an eye on it——watch it 单独说有「当心」的意思", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "called-that", category: "语法", sc: "用户来电说系统遇到问题", wrong: "the user called me that they ran into some system problem", right: "the user called to say that they had run into a problem with the system", note: "call 不能直接接 that 从句：called (me) to say that...；转述时 ran→had run；a system problem 与 a problem with the system 都对", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "travel-to", category: "介词", sc: "假期先去泰国旅行", wrong: "I think I can travel Thailand at first", right: "I think I can travel to Thailand first", note: "travel to + 地点（to 不能省）；at first → first（先做A再做B用 first）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
@@ -2054,7 +2054,7 @@ const PRACTICE_DATA = {
     { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with / keep her company（GPT 也给了这个建议）；accompany 不加 with 且偏正式——第三次复发", wrongCount: 3, lastWrong: "2026-12-17", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "reflect-stuff", category: "词汇", sc: "同事跟我提到房间热", wrong: "my colleague also reflect this stuff with me", right: "my colleague also mentioned this to me", note: "提到某事用 mention sth to sb；reflect 是反射/反思", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
-    { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单+主谓一致：she don't/think、who live、He live、cities which is（12-04 一晚四处；12-05 混合训练 uses 已对——识别固化中）", wrongCount: 6, lastWrong: "2026-12-05", status: "active" },
+    { id: "third-person-s", category: "语法", sc: "描述书/项目等第三人称的行为", wrong: "The book use different examples and walk through the process", right: "The book uses different examples and walks through the process", note: "三单 s（taste 缺 s）", wrongCount: 7, lastWrong: "2026-12-22", status: "active" },
     { id: "lonely-alone", category: "词汇", sc: "她走后的感受", wrong: "she feels little alone", right: "I felt a little lonely after she left", note: "lonely=孤单感受；alone=独自状态（周赛把 lonely 拼成了 longly——拼写注意）", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "used-to-doing", category: "语法", sc: "习惯独自生活", wrong: "i have been used to live along", right: "I'm used to living on my own", note: "be used to + doing（11-28 讲过，11-30 又写 used to live）；along ≠ alone 拼写注意", wrongCount: 2, lastWrong: "2026-11-30", status: "active" },
     { id: "fun-fan", category: "词汇", sc: "房间太热找前台要风扇", wrong: "i ask the front desk for a fun", right: "I asked the front desk for a fan", note: "11-30 正确产出 asked the front desk for a fan（修正生效），毕业观察中", wrongCount: 1, lastWrong: "2026-11-28", status: "active" },
@@ -2279,6 +2279,33 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-22", correct: [
+        { en: "asked me for help", note: "八连错宿敌完全攻克——结构+时态双正确，毕业" },
+        { en: "I don't even know / She doesn't want / in northeast China", note: "even位置+三单+冠词三项围剿修正" },
+        { en: "return them before I leave", note: "return 冗余修正保持" },
+        { en: "My symptoms have disappeared completely", note: "完美复刻" }
+      ], errors: [
+        { orig: "was close for maintaining", fix: "was closed for maintenance", note: "maintenance 名词 + closed" },
+        { orig: "I had some medicines and drank more water", fix: "I took the medicine and drank more water", note: "吃药固定 take" },
+        { orig: "Taste delicious（缺s）", fix: "tastes delicious", note: "三单 tastes" },
+        { orig: "My cough hasn't healed（判为正确）", fix: "hasn't cleared up yet", note: "漏检：咳嗽 clears up" },
+        { orig: "off the work + virus attack（判为正确）", fix: "off work + after the virus", note: "漏检两处" }
+      ], expressions: [
+        { en: "get back to my routine（你的Q14）", zh: "成立——routine 类词 to/into 皆可" }
+      ] },
+    { date: "2026-12-21", correct: [
+        { en: "They defeated me at mahjong", note: "beat 同义词也掌握" },
+        { en: "my colleague ask me FOR help", note: "结构首次正确（第9次围剿转折点）" },
+        { en: "don't rush to recover", note: "rush to do 用对" }
+      ], errors: [
+        { orig: "the medicine that the doctor described", fix: "the medicine the doctor prescribed", note: "describe=描述 / prescribe=开药" },
+        { orig: "slept on the coach", fix: "drifted off on the couch", note: "couch 沙发 / coach 教练" },
+        { orig: "the food that I feel delicious", fix: "tastes delicious", note: "食物尝起来 tastes" },
+        { orig: "for short time", fix: "for a short time", note: "形容词+time 戴 a" },
+        { orig: "the exercise intense", fix: "the exercise intensity", note: "intense 形容词 / intensity 名词" }
+      ], expressions: [
+        { en: "drift off on the couch", zh: "在沙发上迷糊睡着" }
+      ] },
     { date: "2026-12-18", correct: [
         { en: "I have been home twice this week", note: "been 抽检通过——双重复发后首次完整正确产出 ✅" },
         { en: "I threw a farewell party for my colleague", note: "时态+介词双修正命中 ✅" },
