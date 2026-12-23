@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-24"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-24b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -682,6 +682,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
               <span><i class="grade-dot" style="background:var(--serious)"></i>有错 <b>${bad}</b></span>
             </div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
+              ${backlogCount() > 0 ? `<button class="btn" id="sprintBtnDone" style="background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
               <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
               <button class="btn ghost" id="redoWrongBtn">🔄 错题重练（${p.items.filter(it => it.jw).length || rec.grades.filter(g => g === "bad" || g === "half").length} 题）</button>
@@ -703,6 +704,16 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           ${answerHtml(it)}`;
         rl.appendChild(box);
       });
+      const sbDone = $("#sprintBtnDone");
+      if (sbDone) sbDone.onclick = () => {
+        const sp = buildSprintPack();
+        if (!sp) return;
+        packs.push(sp);
+        packs.sort((a, b) => a.date < b.date ? -1 : 1);
+        packIdx = packs.findIndex(p => p.date === sp.date);
+        qi = 0; revealed = false;
+        renderToday();
+      };
       $("#pushGithubBtn").onclick = () => { syncToGitHub(p, rec); };  // 手动推送始终可用（自动推送才有防重闸门）
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
@@ -1609,7 +1620,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
           </div>
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
             <div style="font-weight:600;">📖 复习覆盖（7天）</div>
-            <div><b style="color:var(--series);">${active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length}</b> / ${active.length}</div>
+            <div><b style="color:var(--series);">${active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length}</b> / ${active.length}（${Math.round(active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length / Math.max(active.length, 1) * 100)}%）</div>
             <div style="font-size:11px; color:var(--muted);">本周已触达 / 活跃错题</div>
           </div>
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
