@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-23c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-23d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -638,11 +638,18 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const answered = (rec.grades || []).filter(g => g).length;
     const allDone = answered === p.items.length;
 
-    // 昨日判定速览（最新一天的判定结果，供当天随手翻看）
-    const digest = (D.dailyDigest || [])[0];  // 数组按新→旧排列，取第一个（最新）
+    // 判定速览（可翻页查看历史）
+    let digestIdx = window.__digestIdx || 0;
+    const digest = (D.dailyDigest || [])[digestIdx];  // 数组按新→旧排列，取第一个（最新）
     const digestHtml = digest ? `
       <details style="margin-bottom:14px;">
-        <summary style="cursor:pointer; font-size:13.5px; font-weight:600;">📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</summary>
+        <summary style="cursor:pointer; font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px;">
+          <span>📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</span>
+          <span style="margin-left:auto; display:flex; gap:4px;">
+            <button class="btn ghost" id="digestPrev" ${digestIdx >= (D.dailyDigest || []).length - 1 ? "disabled" : ""} style="padding:1px 8px; font-size:11px;">← 前一天</button>
+            <button class="btn ghost" id="digestNext" ${digestIdx <= 0 ? "disabled" : ""} style="padding:1px 8px; font-size:11px;">后一天 →</button>
+          </span>
+        </summary>
         <div style="margin-top:8px; max-height:260px; overflow-y:auto;">
           ${digest.errors.map(e => `<div style="padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:12.5px; line-height:1.5;">
             <div style="color:var(--serious);">❌ ${e.orig}</div>
@@ -734,6 +741,9 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       };
       $("#navPrev").onclick = () => { if (packIdx > 0) { packIdx--; revealed = false; renderToday(); } };
       $("#navNext").onclick = () => { if (packIdx < packs.length - 1) { packIdx++; revealed = false; renderToday(); } };
+      const dp = $("#digestPrev"), dn = $("#digestNext");
+      if (dp) dp.onclick = (e) => { e.preventDefault(); window.__digestIdx = Math.min((window.__digestIdx || 0) + 1, (D.dailyDigest || []).length - 1); renderToday(); };
+      if (dn) dn.onclick = (e) => { e.preventDefault(); window.__digestIdx = Math.max((window.__digestIdx || 0) - 1, 0); renderToday(); };
       // 完成后自动推送打卡（同步占位防并发重入；失败回滚标记，下次进入自动重试）
       if (localStorage.getItem("ep_github_token") && !pushedLog[p.date]) {
         pushedLog[p.date] = "pending";
