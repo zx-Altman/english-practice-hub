@@ -2480,6 +2480,7 @@ const PRACTICE_DATA = {
     { id: "qa-would-will", date: "2026-12-01", q: "什么时候用 would 什么时候 will？", a: "转述过去的话 → 回退：He said he would come（不是 will）；can→could\n直接陈述将来 → will\n另有：委婉请求（Would you...）、假设（If I had time, I would...）、过去习惯（I would play as a kid）" },
     { id: "qa-little", date: "2026-11-28", q: "little / a little / a bit？", a: "a little = 有点（肯定）：felt a little sore\nlittle = 几乎不（否定，意思相反！）：felt little sore = 几乎不疼\na bit ≈ a little 更口语" },
     { id: "qa-turn-out", date: "2026-12-01", q: "turn out 和 announce？", a: "结果公布 = are announced / are released（被动）\nturn out = 结果是/证明是（It turned out that he was right）——不及物，真相自己浮现，常带意外感" },
+    { id: "qa-nearby-verb", date: "2026-12-23", q: "nearby places 对但 lives Pattaya nearby 为什么不对？", a: "问题不在 nearby，在 lives：动词后面需要介词连接地点。\nlives NEAR Pattaya ✓（near 介词 + 地点）\nlives IN nearby Pattaya ✓（in + 形容词 + 地点，前置更自然）\nlives Pattaya nearby ✗（lives 和 Pattaya 之间缺介词）\nlives nearby ✓（独立副词，住在这附近）\n口诀：动词 → 介词 → 地点" },
     { id: "qa-back-roles", date: "2026-12-18", q: "feel back to normal 是什么结构？", a: "记住模式不用记术语：feel 像 be/look/seem 一样是【状态系动词】，后面接状态描述——I feel tired / I feel sick / I feel back to normal（我感觉回到正常了）。对照记忆：went back to work（动作：回去）vs I'm back to work（状态：人已经在了）。haven't been home 的 been 也是这个家族——be + 状态。" },
     { id: "qa-call-that", date: "2026-12-01", q: "call 后面能接 that 从句吗？", a: "不能。call 是媒介动词不是言语动词，后面要用目的不定式：\ncalled (me) to say that... / to ask / to report\n想一个动词搞定用 tell：He told me that...\n公式：call (sb) + to + 通信动词" }
   ],
