@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-24c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-24d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -706,6 +706,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       });
       const sbDone = $("#sprintBtnDone");
       if (sbDone) sbDone.onclick = () => {
+        if (!confirm("开始假日冲刺？将从最老的积压错题中抽 15 题。")) return;
         const sp = buildSprintPack();
         if (!sp) return;
         packs.push(sp);
@@ -782,6 +783,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       };
       const sb = $("#sprintBtn");
       if (sb) sb.onclick = () => {
+        if (!confirm("开始假日冲刺？将从最老的积压错题中抽 15 题。")) return;
         const sp = buildSprintPack();
         if (!sp) return;
         packs.push(sp);
