@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-23f"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-24e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1660,6 +1660,14 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
         <div style="margin-top:10px; padding:8px 10px; border:1px dashed var(--grid); border-radius:8px; font-size:12.5px;">
           🔥 顽固户 Top3：${stubborn.map(e => `${e.wrong}（${e.wrongCount}次）`).join("、") || "无"}
         </div>
+      </div>
+      <div class="card" style="padding:12px; margin-top:10px;">
+        <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔄 跨设备同步</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn ghost" id="exportProgressBtn" style="font-size:12px;">📤 导出进度到剪贴板</button>
+          <button class="btn ghost" id="importProgressBtn" style="font-size:12px;">📥 从剪贴板导入</button>
+        </div>
+        <div id="syncStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">在设备A点导出 → 在设备B点导入，手动同步做题进度</div>
       </div>`;
 
     // 连续打卡
@@ -1755,6 +1763,33 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   /* ---------- init ---------- */
   $("#updatedAt").textContent = D.updatedAt;
   renderToday(); renderFlash(); renderQuick(); renderQa(); renderErrors(); renderNotes(); renderRecite(); renderStats();
+
+  // 跨设备同步：导出/导入 localStorage
+  const epb = $("#exportProgressBtn");
+  if (epb) epb.onclick = () => {
+    const data = {};
+    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent"].forEach(k => {
+      const v = localStorage.getItem(k);
+      if (v) data[k] = v;
+    });
+    const json = JSON.stringify(data);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(json).then(() => alert("✅ 进度已复制到剪贴板（" + json.length + " 字符）。在另一台设备打开统计页点导入。"));
+    }
+  };
+  const ipb = $("#importProgressBtn");
+  if (ipb) ipb.onclick = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      const data = JSON.parse(text);
+      let count = 0;
+      Object.keys(data).forEach(k => { localStorage.setItem(k, data[k]); count++; });
+      alert("✅ 已导入 " + count + " 项数据，刷新页面生效。");
+      location.reload();
+    } catch (e) {
+      alert("❌ 导入失败：请确保剪贴板里有导出的数据。" + e.message);
+    }
+  };
 })();
 
 // PWA Service Worker 注册
