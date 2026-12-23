@@ -1998,6 +1998,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "can-healed-modal", category: "语法", sc: "咳嗽多久能完全好", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely", note: "情态动词后必须动词原形（can heal 不是 can healed）；疑问句要倒装——How long until...? / How long will it take...?", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "bother-vs-bored", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little", note: "被打扰的烦 = bother（it's bothering me / annoyed）；bored = 无聊（人感受）——同族第5次混淆", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "see-how-it-goes", category: "句式", sc: "咳嗽观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow", note: "观察病情/事态走向 = see how it goes（万能口语）；同族 let's wait and see；keep an eye on it = 留意", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "symptoms-tense", category: "语法", sc: "感冒症状几乎消失", wrong: "My cold almost clears up", right: "My cold has almost cleared up", note: "描述症状已消失到某程度用现在完成时（has almost cleared up / is almost gone）；clear up 选词正确但时态错", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "at-my-own-pace", category: "搭配", sc: "厚书按自己节奏读", wrong: "I will read the thick book as my rhythm", right: "I'll read it at my own pace", note: "按自己节奏 = at my own pace（固定搭配）；as my rhythm 是中式直译", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "date-meetup", category: "词汇", sc: "约老同学吃晚饭", wrong: "I also date one of my classmates to have dinner together", right: "I'm also meeting up with a classmate for dinner", note: "date = 恋爱约会！朋友见面用 meet up with / have dinner with", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
     { id: "too-much-my", category: "语法", sc: "白天还没消耗多少精力", wrong: "I haven't spent too much my energy in the daylight", right: "I haven't spent much energy during the day", note: "too much 后不能直接跟 my（too much OF my energy）；否定句里 much 单独用=没多少；in the daylight → during the day", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "he-married", category: "语法", sc: "老同学刚结婚了", wrong: "he just married", right: "he just got married", note: "married 是形容词，结婚用 get married；大病死灾 fell seriously ill / got very sick（不说 got a big disease）", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
@@ -2018,29 +2023,29 @@ const PRACTICE_DATA = {
     { id: "arise-comeback", category: "词汇", sc: "症状时不时出现", wrong: "the symptom arise at times", right: "the symptoms come back from time to time", note: "症状反复用 come back / show up；arise 是问题/机会浮现（A problem arose）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "won-beat", category: "词汇", sc: "打麻将输给了朋友", wrong: "They won me", right: "They beat me / I lost", note: "赢某人用 beat（win 接比赛/奖品不接人）", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "index-results", category: "词汇", sc: "化验报告指标", wrong: "the index of the checking report was almost normal", right: "my test results were almost normal", note: "化验指标说 results / indicators；index 是索引", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
-    { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "take the medicine（had some medicines 也不行，固定 take）", wrongCount: 2, lastWrong: "2026-12-22", status: "active" },
-    { id: "prescribe", category: "词汇", sc: "医生开的药", wrong: "the medicines that doctor dealt for me", right: "the medicine the doctor prescribed", note: "开药用 prescribe；deal 是处理", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
+    { id: "eat-medicine", category: "搭配", sc: "吃药多喝水", wrong: "I can just eat some medicines and get more water", right: "I'll take the medicine and drink more water", note: "take the medicine（had some medicines 也不行，固定 take）", wrongCount: 2, lastWrong: "2026-12-24", status: "active" },
+    { id: "prescribe", category: "词汇", sc: "医生开的药", wrong: "the medicines that doctor dealt for me", right: "the medicine the doctor prescribed", note: "开药用 prescribe；deal 是处理", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "wait-recovering", category: "语法", sc: "等身体完全恢复", wrong: "wait for my body recover completely", right: "wait for my body to recover completely", note: "wait for sb to do——for 后接 to 不定式", wrongCount: 1, lastWrong: "2026-12-17", status: "active" },
     { id: "return-window-ing", category: "语法", sc: "网购退货期限快到", wrong: "the returning window is almost closed", right: "the return window is almost closed", note: "名词修饰用原形 return window：12-07/12-10 两次错 → 12-12 正确产出（didn't fit + return window 双修正闭环）——毕业观察中", wrongCount: 2, lastWrong: "2026-12-10", status: "active" },
     { id: "miss-out-on", category: "介词", sc: "错过聚会不遗憾", wrong: "It's nothing to miss out the party", right: "Missing the party is no big deal", note: "miss out 后必须带 on：miss out on the party；It's nothing to... 是中式结构，用 no big deal", wrongCount: 1, lastWrong: "2026-12-10", status: "active" },
     { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对 throw a party FOR sb（12-10 入库、12-17 造句又写 to）", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
-    { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
+    { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "appoint-doctor", category: "词汇", sc: "症状在好转不用看医生", wrong: "I don't need to appoint a doctor to visit it", right: "I don't need to see a doctor", note: "appoint 是任命；看医生 see a doctor / make a doctor's appointment", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
     { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须接 it 或名词：worth it / worth the trouble", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
     { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up / goes away；heal 用于伤口（the cold hasn't healed 不地道）", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
+    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up / goes away；heal 用于伤口（the cold hasn't healed 不地道）", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "at-pace", category: "介词", sc: "厚书按自己节奏读", wrong: "I need to read it on my own pace", right: "I'll read it at my own pace", note: "按自己节奏用 at my own pace", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "need-to-do", category: "语法", sc: "增肌期需要摄入更多营养", wrong: "I m in the muscle growth stage and need get more nutritions", right: "I'm trying to build muscle, so I need to get more nutrition", note: "need 后接 to do（need get ✗）；nutrition 不可数不加 s；增肌说 trying to build muscle 不堆名词", wrongCount: 2, lastWrong: "2026-12-07", status: "active" },
+    { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
+    { id: "at-pace", category: "介词", sc: "厚书按自己节奏读", wrong: "I need to read it on my own pace", right: "I'll read it at my own pace", note: "按自己节奏用 at my own pace", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
+    { id: "need-to-do", category: "语法", sc: "增肌期需要摄入更多营养", wrong: "I m in the muscle growth stage and need get more nutritions", right: "I'm trying to build muscle, so I need to get more nutrition", note: "need 后接 to do（need get ✗）；nutrition 不可数不加 s；增肌说 trying to build muscle 不堆名词", wrongCount: 2, lastWrong: "2026-12-24", status: "active" },
     { id: "handle-with", category: "介词", sc: "同事休假后独自处理工作", wrong: "I need to handle with my work", right: "I need to handle my work on my own", note: "handle 是及物动词直接跟宾语，不加 with", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
-    { id: "keep-eye-on", category: "介词", sc: "盯住业务需求和系统问题", wrong: "keep an eye with our business requirements", right: "keep an eye on our business requirements", note: "keep an eye ON sth 盯着/留意某事", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "keep-eye-on", category: "介词", sc: "盯住业务需求和系统问题", wrong: "keep an eye with our business requirements", right: "keep an eye on our business requirements", note: "keep an eye ON sth 盯着/留意某事", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "maintain-maintenance", category: "词汇", sc: "酒店餐厅下午维护关闭", wrong: "the hotel canteen was maintaining this afternoon", right: "the hotel canteen was closed for maintenance this afternoon", note: "closed for maintenance（名词），maintaining 动名词不行", wrongCount: 2, lastWrong: "2026-12-22", status: "active" },
-    { id: "watch-it-until", category: "中式直译", sc: "咳嗽观察到明天再说", wrong: "I will watch it until tomorrow", right: "I'll see how it goes tomorrow / I'll keep an eye on it", note: "观察病情进展 = see how it goes / keep an eye on it——watch it 单独说有「当心」的意思", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
+    { id: "watch-it-until", category: "中式直译", sc: "咳嗽观察到明天再说", wrong: "I will watch it until tomorrow", right: "I'll see how it goes tomorrow / I'll keep an eye on it", note: "观察病情进展 = see how it goes / keep an eye on it——watch it 单独说有「当心」的意思", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "called-that", category: "语法", sc: "用户来电说系统遇到问题", wrong: "the user called me that they ran into some system problem", right: "the user called to say that they had run into a problem with the system", note: "call 不能直接接 that 从句：called (me) to say that...；转述时 ran→had run；a system problem 与 a problem with the system 都对", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
     { id: "travel-to", category: "介词", sc: "假期先去泰国旅行", wrong: "I think I can travel Thailand at first", right: "I think I can travel to Thailand first", note: "travel to + 地点（to 不能省）；at first → first（先做A再做B用 first）", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "think-through", category: "搭配", sc: "问对方是否想清楚了", wrong: "have you thought it very carefully", right: "have you thought it through carefully", note: "想清楚/想透用 think it through；at first → first", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
@@ -2286,6 +2291,24 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-24", correct: [
+        { en: "return the book that I borrowed from a former colleague", note: "return 不加 back + former colleague 双正确" },
+        { en: "handle the work on my own after my colleague is on leave", note: "handle 及物 + on my own + on leave 三连全对" },
+        { en: "the temperature will drop tomorrow", note: "绕圈句修正成功——直接说 drop" },
+        { en: "whether it's lunch or dinner time", note: "whether...or... 结构使用正确（你问的）" }
+      ], errors: [
+        { orig: "I had a little headache and marvelous while working out", fix: "I had a slight headache and felt nauseous while working out", note: "marvelous = 精彩的！恶心是 nauseous——完全跑偏" },
+        { orig: "My cold almost clears up", fix: "My cold has almost cleared up", note: "现在完成时：从过去到现在的进展" },
+        { orig: "How long the cough can healed completely", fix: "How long until the cough clears up?", note: "can 后不接过去分词；自然问法 how long until" },
+        { orig: "i feel a little bored with the noise", fix: "the noise is bothering me", note: "bored=无聊 / bothered=烦——完全不同的词" },
+        { orig: "read the thick book as my rhythm", fix: "read it at my own pace", note: "按自己节奏 at my own pace" },
+        { orig: "I need more nutritions in muscle growth period", fix: "I need more nutrition because I'm trying to build muscle", note: "nutrition 不可数；增肌不堆名词" },
+        { orig: "I keep the cough observing for tomorrow", fix: "I'll see how it goes tomorrow", note: "see how it goes = 观察看情况" }
+      ], expressions: [
+        { en: "marvelous ≠ nauseous", zh: "精彩的 ≠ 恶心的（重大混淆！）" },
+        { en: "How long until...?", zh: "多久才能...？（自然问法）" },
+        { en: "see how it goes", zh: "观察看情况" }
+      ] },
     { date: "2026-12-23", correct: [
         { en: "I might go to the gym in the morning, then see the doctor in the afternoon", note: "🗣GPT 自己都说 flows naturally" },
         { en: "I haven't bought my ticket yet / We haven't decided the destination yet", note: "🗣GPT 建议版你直接复述掌握" },
@@ -2565,6 +2588,10 @@ const PRACTICE_DATA = {
 
   // ============ 必背 20 句 ============
   recite: [
+    { zh: "咳嗽多久能完全好？", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely?" },
+    { zh: "隔壁的噪音有点烦到我", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little." },
+    { zh: "（咳嗽/病情）观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow." },
+    { zh: "我感冒差不多好了", wrong: "My cold almost clears up", right: "My cold has almost cleared up." },
     { group: "工作与待命（新）", items: [
       { zh: "他系统遇到问题了，向我求助。", wrong: "he might up with one problem", right: "He had run into a problem with the system and asked me for help." },
       { zh: "今天我必须把系统问题修好。", wrong: "correct our system", right: "I need to fix the system today." },
