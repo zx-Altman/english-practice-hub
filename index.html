@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-24e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-24f"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -544,6 +544,27 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     return { date: todayStr(), weekday: "周六", type: "🎯 周末混合训练", items: items.slice(0, 10) };
   }
 
+  // 开始冲刺：生成题包 + 清除旧进度 + 跳转
+  function startSprint() {
+    if (!confirm("开始假日冲刺？将从积压错题中抽 15 题。")) return;
+    const sp = buildSprintPack();
+    if (!sp) return;
+    // 清除同日期的旧冲刺进度（让新一轮从第一题开始）
+    delete progress[sp.date];
+    store.set("ep_progress", progress);
+    const pl = store.get("ep_pushed", {});
+    delete pl[sp.date];
+    store.set("ep_pushed", pl);
+    // 如果已有同日期的冲刺包先移除（防止重复添加）
+    const existIdx = packs.findIndex(p => p.date === sp.date);
+    if (existIdx >= 0) packs.splice(existIdx, 1);
+    packs.push(sp);
+    packs.sort((a, b) => a.date < b.date ? -1 : 1);
+    packIdx = packs.findIndex(p => p.date === sp.date);
+    qi = 0; revealed = false;
+    renderToday();
+  }
+
   // 假日冲刺题包：从超2周积压区优先抽题，15题改错+翻译混合，可重复
   function buildSprintPack() {
     const now = Date.now(), D14 = 14 * 86400000;
@@ -721,16 +742,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         rl.appendChild(box);
       });
       const sbDone = $("#sprintBtnDone");
-      if (sbDone) sbDone.onclick = () => {
-        if (!confirm("开始假日冲刺？将从最老的积压错题中抽 15 题。")) return;
-        const sp = buildSprintPack();
-        if (!sp) return;
-        packs.push(sp);
-        packs.sort((a, b) => a.date < b.date ? -1 : 1);
-        packIdx = packs.findIndex(p => p.date === sp.date);
-        qi = 0; revealed = false;
-        renderToday();
-      };
+      if (sbDone) sbDone.onclick = () => startSprint();
       $("#pushGithubBtn").onclick = () => { syncToGitHub(p, rec); };  // 手动推送始终可用（自动推送才有防重闸门）
       $("#copyReportBtn").onclick = () => copyReport(p, rec);
       $("#extraPracticeBtn").onclick = () => { initExtraMode(); renderToday(); };
@@ -801,16 +813,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         store.set("ep_progress", progress);
       };
       const sb = $("#sprintBtn");
-      if (sb) sb.onclick = () => {
-        if (!confirm("开始假日冲刺？将从最老的积压错题中抽 15 题。")) return;
-        const sp = buildSprintPack();
-        if (!sp) return;
-        packs.push(sp);
-        packs.sort((a, b) => a.date < b.date ? -1 : 1);
-        packIdx = packs.findIndex(p => p.date === sp.date);
-        qi = 0; revealed = false;
-        renderToday();
-      };
+      if (sb) sb.onclick = () => startSprint();
       const rw2 = $("#redoWrongBtn2");
       if (rw2) rw2.onclick = () => {
         redoQueue = p.items.map((it2, i2) => ({ it: it2, i: i2 })).filter(x => x.it.jw).map(x => ({ it: x.it, n: x.i + 1 }));
