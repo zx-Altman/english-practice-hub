@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-23e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-23f"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -547,11 +547,21 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   // 假日冲刺题包：从超2周积压区优先抽题，15题改错+翻译混合，可重复
   function buildSprintPack() {
     const now = Date.now(), D14 = 14 * 86400000;
-    const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
+    // 排除最近1小时内做过的冲刺题（防止连续两轮重复）
+    const recentSprint = store.get("ep_sprint_recent", []);
+    const recentCutoff = now - 3600000;
+    const recentSet = new Set(recentSprint.filter(r => r.t > recentCutoff).map(r => r.id));
+    const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong && !recentSet.has(e.id));
     const backlog = errs.filter(e => now - new Date(e.lastWrong).getTime() > D14);
     const rest = errs.filter(e => now - new Date(e.lastWrong).getTime() <= D14);
-    const pool = backlog.concat(rest.sort((a, b) => (a.wrongCount || 1) - (b.wrongCount || 1)));
+    // 积压区随机打乱（不再固定取最老的15条）
+    backlog.sort(() => Math.random() - 0.5);
+    rest.sort(() => Math.random() - 0.5);
+    const pool = backlog.concat(rest);
     if (pool.length < 5) return null;
+    // 记录本轮出的题
+    const served = pool.slice(0, 15).map(e => ({ id: e.id, t: now }));
+    store.set("ep_sprint_recent", recentSprint.filter(r => r.t > recentCutoff).concat(served));
     const items = pool.slice(0, 15).map((e, i) => {
       const useFix = i % 2 === 0;
       return useFix
