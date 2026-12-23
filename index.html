@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-23b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-24"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -544,6 +544,25 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     return { date: todayStr(), weekday: "周六", type: "🎯 周末混合训练", items: items.slice(0, 10) };
   }
 
+  // 假日冲刺题包：从超2周积压区优先抽题，15题改错+翻译混合，可重复
+  function buildSprintPack() {
+    const now = Date.now(), D14 = 14 * 86400000;
+    const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
+    const backlog = errs.filter(e => now - new Date(e.lastWrong).getTime() > D14);
+    const rest = errs.filter(e => now - new Date(e.lastWrong).getTime() <= D14);
+    const pool = backlog.concat(rest.sort((a, b) => (a.wrongCount || 1) - (b.wrongCount || 1)));
+    if (pool.length < 5) return null;
+    const items = pool.slice(0, 15).map((e, i) => {
+      const useFix = i % 2 === 0;
+      return useFix
+        ? { q: `冲刺·改错：❌ <span style="color:var(--serious)">${e.wrong}</span><br>📌 ${e.sc || ""}`,
+            a: `⭐ ${e.right}`, notes: [e.note] }
+        : { q: `冲刺·翻译：用英文表达<br><b>${e.sc || e.wrong}</b>`,
+            a: `⭐ ${e.right}`, notes: [e.note] };
+    });
+    return { date: todayStr() + "-sprint", weekday: "冲刺", type: "🏃 假日冲刺", items };
+  }
+
   // 周赛题包：本周出错的条目（按频次降序取前6）+ 顽固户补足至8 + 随机2条毕业抽检
   function buildWeeklyReview() {
     const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
@@ -597,6 +616,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         <div class="grade-row"><button class="btn" id="redoNext">${redoIdx + 1 < redoQueue.length ? "下一题 →" : "完成重练 🎉"}</button></div>`;
       $("#redoNext").onclick = () => { redoIdx++; renderRedoWrong(); };
     };
+  }
+
+  function backlogCount() {
+    const now = Date.now(), D14 = 14 * 86400000;
+    return (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong && now - new Date(e.lastWrong).getTime() > D14).length;
   }
 
   function renderToday() {
@@ -728,6 +752,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             第 ${qi + 1} / ${p.items.length} 题
             <div class="bar"><i style="width:${qi / p.items.length * 100}%"></i></div>
           </div>
+          ${backlogCount() > 0 ? `<button class="btn" id="sprintBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
           ${p.items.some(x => x.jw) ? `<button class="btn ghost" id="redoWrongBtn2" style="padding:4px 12px; font-size:12px; margin-bottom:10px;">🔄 重练错题（${p.items.filter(x => x.jw).length} 题已判定）</button>` : ""}
           <div class="prompt">${it.q}${it.hint ? `<div style="margin-top:10px; font-size:13px; color:var(--series); background:var(--surface-1); border:1px dashed var(--grid); border-radius:8px; padding:8px 12px; display:inline-block;">🆕 新考点提示：${it.hint}</div>` : ""}</div>
           <textarea id="ansBox" placeholder="写下你的答案（练习记忆效果：先自己写，再对照）">${(rec.answers || [])[qi] || ""}</textarea>
@@ -743,6 +768,16 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date] = progress[p.date] || { answers: [], grades: [] };
         progress[p.date].answers[qi] = e.target.value;
         store.set("ep_progress", progress);
+      };
+      const sb = $("#sprintBtn");
+      if (sb) sb.onclick = () => {
+        const sp = buildSprintPack();
+        if (!sp) return;
+        packs.push(sp);
+        packs.sort((a, b) => a.date < b.date ? -1 : 1);
+        packIdx = packs.findIndex(p => p.date === sp.date);
+        qi = 0; revealed = false;
+        renderToday();
       };
       const rw2 = $("#redoWrongBtn2");
       if (rw2) rw2.onclick = () => {
@@ -1566,10 +1601,16 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     const reviewHtml = `
       <div class="card" style="padding:16px; margin-bottom:14px;">
         <div style="font-size:15px; font-weight:700; margin-bottom:10px;">📊 复习进度</div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px;">
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; font-size:13px;">
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
-            <div style="font-weight:600;">错题本</div>
-            <div>活跃 <b style="color:var(--serious)">${active.length}</b> · 毕业 <b style="color:var(--good-text)">${grad.length}</b>（${Math.round(grad.length / Math.max(errs.length, 1) * 100)}%）</div>
+            <div style="font-weight:600;">🎓 毕业进度</div>
+            <div><b style="color:var(--good-text)">${grad.length}</b> / ${errs.length}（${Math.round(grad.length / Math.max(errs.length, 1) * 100)}%）</div>
+            <div style="font-size:11px; color:var(--muted);">已掌握 / 全部累计错题</div>
+          </div>
+          <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
+            <div style="font-weight:600;">📖 复习覆盖（7天）</div>
+            <div><b style="color:var(--series);">${active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length}</b> / ${active.length}</div>
+            <div style="font-size:11px; color:var(--muted);">本周已触达 / 活跃错题</div>
           </div>
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
             <div style="font-weight:600;">活跃错题账龄</div>
