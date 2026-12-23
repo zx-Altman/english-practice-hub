@@ -2581,10 +2581,12 @@ const PRACTICE_DATA = {
 
   // ============ 必背 20 句 ============
   recite: [
-    { zh: "咳嗽多久能完全好？", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely?" },
-    { zh: "隔壁的噪音有点烦到我", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little." },
-    { zh: "（咳嗽/病情）观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow." },
-    { zh: "我感冒差不多好了", wrong: "My cold almost clears up", right: "My cold has almost cleared up." },
+    { group: "冲刺补录（12-23）", items: [
+      { zh: "咳嗽多久能完全好？", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely?" },
+      { zh: "隔壁的噪音有点烦到我", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little." },
+      { zh: "（咳嗽/病情）观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow." },
+      { zh: "我感冒差不多好了", wrong: "My cold almost clears up", right: "My cold has almost cleared up." }
+    ]},
     { group: "工作与待命（新）", items: [
       { zh: "他系统遇到问题了，向我求助。", wrong: "he might up with one problem", right: "He had run into a problem with the system and asked me for help." },
       { zh: "今天我必须把系统问题修好。", wrong: "correct our system", right: "I need to fix the system today." },
