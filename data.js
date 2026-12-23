@@ -1998,6 +1998,13 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "date-meetup", category: "词汇", sc: "约老同学吃晚饭", wrong: "I also date one of my classmates to have dinner together", right: "I'm also meeting up with a classmate for dinner", note: "date = 恋爱约会！朋友见面用 meet up with / have dinner with", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
+    { id: "too-much-my", category: "语法", sc: "白天还没消耗多少精力", wrong: "I haven't spent too much my energy in the daylight", right: "I haven't spent much energy during the day", note: "too much 后不能直接跟 my（too much OF my energy）；否定句里 much 单独用=没多少；in the daylight → during the day", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "he-married", category: "语法", sc: "老同学刚结婚了", wrong: "he just married", right: "he just got married", note: "married 是形容词，结婚用 get married；大病死灾 fell seriously ill / got very sick（不说 got a big disease）", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
+    { id: "while-since", category: "句式", sc: "好久没见了", wrong: "It's been a while that we met up last time", right: "It's been a while since we last met up", note: "It's been + 时间 + SINCE + 过去式（不说 that）", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
+    { id: "getting-boring", category: "语法", sc: "在家待得有点无聊", wrong: "I'm getting boring with the stay that I'm at home", right: "I'm getting bored staying at home", note: "bored 描述人的感受（boring 修饰事物——复发第4次）；staying at home 替换中式从句", wrongCount: 4, lastWrong: "2026-12-23", status: "active" },
+    { id: "stay-hospital", category: "搭配", sc: "奶奶需要留院观察", wrong: "she also need to leave in the hospital to observe her state", right: "she needs to stay in the hospital for observation", note: "留院观察 stay for observation；leave in 是矛盾的（离开 vs 留下）；need 三单", wrongCount: 1, lastWrong: "2026-12-22", status: "active" },
+    { id: "make-braised", category: "搭配", sc: "下午自己做卤牛肉", wrong: "I'm going to braise the beef", right: "I'm going to make braised beef", note: "菜名用 make + 菜名（make braised beef）；braise the beef 听起来像命令牛肉", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
 { id: "hollow-relative", category: "句式", sc: "项目收尾还有遗留事项要确认", wrong: "some remaining items need to confirm", right: "some remaining items to confirm / that need to be confirmed", note: "挂空结构：名词后要接 to do 或 that 从句，不能直接挂 need to do——items TO confirm / items THAT NEED TO BE confirmed", wrongCount: 6, lastWrong: "2026-12-17", status: "active" },
     { id: "recommend-commend", category: "词汇", sc: "尝到好吃的推荐给朋友", wrong: "if I can commend it to my friends", right: "if it's great, I'll recommend it to my friends", note: "commend 是赞扬（人）；推荐东西用 recommend——经典混淆", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
     { id: "even-position", category: "语法", sc: "还不知道烧烤店有什么菜", wrong: "I even don't know what dishes it has", right: "I don't even know what dishes they have", note: "even 位置：助动词后（don't EVEN know）；另外餐厅用 they 指代", wrongCount: 1, lastWrong: "2026-12-18", status: "active" },
@@ -2279,6 +2286,26 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-23", correct: [
+        { en: "I might go to the gym in the morning, then see the doctor in the afternoon", note: "🗣GPT 自己都说 flows naturally" },
+        { en: "I haven't bought my ticket yet / We haven't decided the destination yet", note: "🗣GPT 建议版你直接复述掌握" },
+        { en: "go straight there / I'm gonna sip it right after", note: "🗣自然口语感已经出来" }
+      ], errors: [
+        { orig: "I also date one of my classmates to have dinner together", fix: "I'm also meeting up with a classmate for dinner", note: "🗣date = 恋爱约会！朋友见面 meet up with" },
+        { orig: "I haven't spent too much my energy in the daylight", fix: "I haven't spent much energy during the day", note: "🗣too much 后不接 my；否定句 much = 没多少；during the day" },
+        { orig: "he just married / got a big disease", fix: "he just got married / fell seriously ill", note: "🗣get married；生病不说 got a big disease" },
+        { orig: "It's been a while that we met up last time", fix: "It's been a while since we last met up", note: "🗣It's been...SINCE..." },
+        { orig: "I'm getting boring with the stay that I'm at home", fix: "I'm getting bored staying at home", note: "🗣bored 人的感受（第4次）+ 从句中式" },
+        { orig: "she also need to leave in the hospital to observe her state", fix: "she needs to stay in the hospital for observation", note: "🗣留院观察 stay for observation" },
+        { orig: "I'm going to braise the beef", fix: "I'm going to make braised beef", note: "🗣菜名 make + 菜名" },
+        { orig: "I also need to feedback the function type thing result", fix: "I need to share the function test results with my colleague", note: "🗣feedback 不是动词；type thing result 三连名词堆" },
+        { orig: "what's mean for the nailed it", fix: "What does nailed it mean?", note: "🗣what's mean for 复发——What does X mean" },
+        { orig: "let's end up the conversation temporarily", fix: "Let's pause the conversation for now", note: "🗣end up 是意外结果；暂停 pause" }
+      ], expressions: [
+        { en: "been through vs went through", zh: "经历 vs 处理（你专门问了）" },
+        { en: "braised beef / drive-thru", zh: "卤牛肉 / 得来速" },
+        { en: "nailed it", zh: "搞定了/干得漂亮" }
+      ] },
     { date: "2026-12-22", correct: [
         { en: "asked me for help", note: "八连错宿敌完全攻克——结构+时态双正确，毕业" },
         { en: "I don't even know / She doesn't want / in northeast China", note: "even位置+三单+冠词三项围剿修正" },
