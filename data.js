@@ -1771,7 +1771,7 @@ const PRACTICE_DATA = {
       items: [
         { q: "A. My colleague asked help for me. B. My colleague asked me for help.", a: "B", notes: ["ask + 人 + for + help"] },
         { q: "A. My cough hasn't healed completely. B. My cough hasn't cleared up yet.", a: "B", notes: ["咳嗽 clears up"] },
-        { q: "A. some items need to confirm. B. some items to confirm.", a: "B", notes: ["挂空结构"] },
+        { jw: true, q: "A. some items need to confirm. B. some items to confirm.", a: "B", notes: ["挂空结构"] },
         { q: "A. in the northeast China. B. in northeast China.", a: "B", notes: ["不加 the"] },
         { q: "A. I'm feeling much tired. B. I'm feeling very tired.", a: "B", notes: ["much 不修饰原级"] },
         { q: "A. I even don't know. B. I don't even know.", a: "B", notes: ["even 在助动词后"] },
@@ -1790,7 +1790,7 @@ const PRACTICE_DATA = {
         { q: "A. the medicine the doctor dealt. B. the medicine the doctor prescribed.", a: "B", notes: ["prescribe 开药"] },
         { q: "A. wait for my body recover. B. wait for my body to recover.", a: "B", notes: ["wait for sb to do"] },
         { q: "A. in case for accidents. B. in case of accidents.", a: "B", notes: ["in case OF"] },
-        { q: "A. I can always access to the gym. B. I can always access the gym.", a: "B", notes: ["access 及物"] },
+        { jw: true, q: "A. I can always access to the gym. B. I can always access the gym.", a: "B", notes: ["access 及物"] },
         { q: "A. adjust the intensity depends on. B. adjust the intensity depending on.", a: "B", notes: ["depending on"] },
         { q: "A. I'm taking my mom out for dinner. B. I'm eating out with my mom.", a: "A", notes: ["take out 更地道（两者都对）"] },
         { q: "A. I don't feel completely back to normal yet. B. I don't feel completely healed yet.", a: "A", notes: ["back to normal 状态"] }
