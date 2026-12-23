@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-23d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-23e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -643,13 +643,12 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const digest = (D.dailyDigest || [])[digestIdx];  // 数组按新→旧排列，取第一个（最新）
     const digestHtml = digest ? `
       <details style="margin-bottom:14px;">
-        <summary style="cursor:pointer; font-size:13.5px; font-weight:600; display:flex; align-items:center; gap:8px;">
-          <span>📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</span>
-          <span style="margin-left:auto; display:flex; gap:4px;">
-            <button class="btn ghost" id="digestPrev" ${digestIdx >= (D.dailyDigest || []).length - 1 ? "disabled" : ""} style="padding:1px 8px; font-size:11px;">← 前一天</button>
-            <button class="btn ghost" id="digestNext" ${digestIdx <= 0 ? "disabled" : ""} style="padding:1px 8px; font-size:11px;">后一天 →</button>
-          </span>
-        </summary>
+        <summary style="cursor:pointer; font-size:13.5px; font-weight:600;">📖 ${digest.date} 判定速览（${digest.errors.length} 错 + ${digest.expressions.length} 表达）</summary>
+        <div style="margin-top:6px; margin-bottom:6px; display:flex; gap:6px; align-items:center;">
+          <button class="btn ghost" id="digestPrev" ${digestIdx >= (D.dailyDigest || []).length - 1 ? "disabled" : ""} style="padding:2px 10px; font-size:11px;">← 前一天</button>
+          <span style="font-size:11px; color:var(--muted);">${digest.date}</span>
+          <button class="btn ghost" id="digestNext" ${digestIdx <= 0 ? "disabled" : ""} style="padding:2px 10px; font-size:11px;">后一天 →</button>
+        </div>
         <div style="margin-top:8px; max-height:260px; overflow-y:auto;">
           ${digest.errors.map(e => `<div style="padding:6px 10px; border:1px solid var(--border); border-radius:8px; margin-bottom:6px; font-size:12.5px; line-height:1.5;">
             <div style="color:var(--serious);">❌ ${e.orig}</div>
@@ -742,8 +741,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       $("#navPrev").onclick = () => { if (packIdx > 0) { packIdx--; revealed = false; renderToday(); } };
       $("#navNext").onclick = () => { if (packIdx < packs.length - 1) { packIdx++; revealed = false; renderToday(); } };
       const dp = $("#digestPrev"), dn = $("#digestNext");
-      if (dp) dp.onclick = (e) => { e.preventDefault(); window.__digestIdx = Math.min((window.__digestIdx || 0) + 1, (D.dailyDigest || []).length - 1); renderToday(); };
-      if (dn) dn.onclick = (e) => { e.preventDefault(); window.__digestIdx = Math.max((window.__digestIdx || 0) - 1, 0); renderToday(); };
+      if (dp) dp.onclick = () => { window.__digestIdx = Math.min((window.__digestIdx || 0) + 1, (D.dailyDigest || []).length - 1); renderToday(); const det = $("#tab-today details"); if (det) det.open = true; };
+      if (dn) dn.onclick = () => { window.__digestIdx = Math.max((window.__digestIdx || 0) - 1, 0); renderToday(); const det = $("#tab-today details"); if (det) det.open = true; };
       // 完成后自动推送打卡（同步占位防并发重入；失败回滚标记，下次进入自动重试）
       if (localStorage.getItem("ep_github_token") && !pushedLog[p.date]) {
         pushedLog[p.date] = "pending";
