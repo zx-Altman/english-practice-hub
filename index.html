@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-22c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-23"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1458,7 +1458,16 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   function renderRecite() {
     const el = $("#tab-recite");
     const poolCount = (D.recite || []).reduce((n, g, gi) => n + g.items.filter((_, ii) => !reciteDone[gi + "|" + ii]).length, 0);
-    const todayItems = todayReciteItems();
+    // 当日句组固定：勾选一句只移除该句，其余四句保持不变（避免整组轮换导致误以为全部标记）
+    let dayCache = store.get("ep_recite_day", null);
+    if (!dayCache || dayCache.date !== todayStr()) {
+      dayCache = { date: todayStr(), keys: todayReciteItems().map(x => x.gi + "|" + x.ii) };
+      store.set("ep_recite_day", dayCache);
+    }
+    const todayItems = dayCache.keys.map(k => {
+      const [gi, ii] = k.split("|").map(Number);
+      return { gi, ii, it: D.recite[gi].items[ii], group: D.recite[gi].group };
+    }).filter(x => !reciteDone[x.gi + "|" + x.ii]);
 
     const itemHtml = entry => {
       const key = entry.gi + "|" + entry.ii;
