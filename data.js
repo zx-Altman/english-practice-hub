@@ -2291,29 +2291,21 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
-    { date: "2026-12-24", correct: [
-        { en: "return the book that I borrowed from a former colleague", note: "return 不加 back + former colleague 双正确" },
-        { en: "handle the work on my own after my colleague is on leave", note: "handle 及物 + on my own + on leave 三连全对" },
-        { en: "the temperature will drop tomorrow", note: "绕圈句修正成功——直接说 drop" },
-        { en: "whether it's lunch or dinner time", note: "whether...or... 结构使用正确（你问的）" }
-      ], errors: [
-        { orig: "I had a little headache and marvelous while working out", fix: "I had a slight headache and felt nauseous while working out", note: "marvelous = 精彩的！恶心是 nauseous——完全跑偏" },
-        { orig: "My cold almost clears up", fix: "My cold has almost cleared up", note: "现在完成时：从过去到现在的进展" },
-        { orig: "How long the cough can healed completely", fix: "How long until the cough clears up?", note: "can 后不接过去分词；自然问法 how long until" },
-        { orig: "i feel a little bored with the noise", fix: "the noise is bothering me", note: "bored=无聊 / bothered=烦——完全不同的词" },
-        { orig: "read the thick book as my rhythm", fix: "read it at my own pace", note: "按自己节奏 at my own pace" },
-        { orig: "I need more nutritions in muscle growth period", fix: "I need more nutrition because I'm trying to build muscle", note: "nutrition 不可数；增肌不堆名词" },
-        { orig: "I keep the cough observing for tomorrow", fix: "I'll see how it goes tomorrow", note: "see how it goes = 观察看情况" }
-      ], expressions: [
-        { en: "marvelous ≠ nauseous", zh: "精彩的 ≠ 恶心的（重大混淆！）" },
-        { en: "How long until...?", zh: "多久才能...？（自然问法）" },
-        { en: "see how it goes", zh: "观察看情况" }
-      ] },
     { date: "2026-12-23", correct: [
+        { en: "return the book that I borrowed from a former colleague", note: "🏃冲刺：return 不加 back ✓" },
+        { en: "handle the work on my own after my colleague is on leave", note: "🏃冲刺：三连全对" },
+        { en: "the temperature will drop tomorrow", note: "🏃冲刺：绕圈句修正" },
+        { en: "whether it's lunch or dinner time", note: "🏃冲刺：whether...or 结构正确" },
         { en: "I might go to the gym in the morning, then see the doctor in the afternoon", note: "🗣GPT 自己都说 flows naturally" },
         { en: "I haven't bought my ticket yet / We haven't decided the destination yet", note: "🗣GPT 建议版你直接复述掌握" },
         { en: "go straight there / I'm gonna sip it right after", note: "🗣自然口语感已经出来" }
       ], errors: [
+        { orig: "I had a little headache and marvelous while working out", fix: "I had a slight headache and felt nauseous while working out", note: "🏃冲刺：marvelous = 精彩的！恶心是 nauseous" },
+        { orig: "My cold almost clears up", fix: "My cold has almost cleared up", note: "🏃冲刺：现在完成时" },
+        { orig: "How long the cough can healed completely", fix: "How long until the cough clears up?", note: "🏃冲刺：can 后不接过去分词" },
+        { orig: "i feel a little bored with the next room's noise", fix: "the noise is bothering me", note: "🏃冲刺：bored=无聊 / bothering=烦" },
+        { orig: "read the thick book as my rhythm", fix: "read it at my own pace", note: "🏃冲刺：at my own pace" },
+        { orig: "I keep the cough observing for tomorrow", fix: "I'll see how it goes tomorrow", note: "🏃冲刺：see how it goes" },
         { orig: "I also date one of my classmates to have dinner together", fix: "I'm also meeting up with a classmate for dinner", note: "🗣date = 恋爱约会！朋友见面 meet up with" },
         { orig: "I haven't spent too much my energy in the daylight", fix: "I haven't spent much energy during the day", note: "🗣too much 后不接 my；否定句 much = 没多少；during the day" },
         { orig: "he just married / got a big disease", fix: "he just got married / fell seriously ill", note: "🗣get married；生病不说 got a big disease" },
