@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-24g"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-28"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -352,7 +352,20 @@
     packs.sort((a, b) => a.date < b.date ? -1 : 1);
   })();
 
+  // 恢复未完成的冲刺题包（刷新/退出后仍可继续）
+  let pendingSprintDate = null;
+  (function restoreSprintPack() {
+    const sp = store.get("ep_sprint_pack", null);
+    if (!sp || !sp.date || !Array.isArray(sp.items)) return;
+    const rec = (store.get("ep_progress", {}) || {})[sp.date];
+    const allDone = rec && rec.grades && sp.items.every((_, i) => rec.grades[i]);
+    if (allDone) return;
+    if (!packs.find(p => p.date === sp.date)) { packs.push(sp); packs.sort((a, b) => a.date < b.date ? -1 : 1); }
+    pendingSprintDate = sp.date;
+  })();
+
   let packIdx = packs.findIndex(p => p.date === todayStr());
+  if (pendingSprintDate) { const si = packs.findIndex(p => p.date === pendingSprintDate); if (si >= 0) packIdx = si; }
   // 无今日题包 → 显示最近一期"已到日期"的题包（不提前放出未来的题包）
   if (packIdx < 0) {
     packIdx = packs.length - 1;
@@ -549,6 +562,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     if (!confirm("开始假日冲刺？将从积压错题中抽 15 题。")) return;
     const sp = buildSprintPack();
     if (!sp) return;
+    store.set("ep_sprint_pack", sp);   // 持久化本轮冲刺题包（退出重进可继续）
     // 清除同日期的旧冲刺进度（让新一轮从第一题开始）
     delete progress[sp.date];
     store.set("ep_progress", progress);
@@ -568,21 +582,27 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   // 假日冲刺题包：从超2周积压区优先抽题，15题改错+翻译混合，可重复
   function buildSprintPack() {
     const now = Date.now(), D14 = 14 * 86400000;
-    // 排除最近1小时内做过的冲刺题（防止连续两轮重复）
+    // 去重：优先排除 72 小时内冲刺出现过的条目；若剩余不足 15 条再逐步放宽窗口
     const recentSprint = store.get("ep_sprint_recent", []);
-    const recentCutoff = now - 3600000;
-    const recentSet = new Set(recentSprint.filter(r => r.t > recentCutoff).map(r => r.id));
-    const errs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong && !recentSet.has(e.id));
+    const allErrs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
+    const poolFor = hours => {
+      const cutoff = now - hours * 3600000;
+      const rs = new Set(recentSprint.filter(r => r.t > cutoff).map(r => r.id));
+      return allErrs.filter(e => !rs.has(e.id));
+    };
+    let errs = poolFor(72);
+    if (errs.length < 15) errs = poolFor(24);
+    if (errs.length < 15) errs = allErrs;
     const backlog = errs.filter(e => now - new Date(e.lastWrong).getTime() > D14);
     const rest = errs.filter(e => now - new Date(e.lastWrong).getTime() <= D14);
-    // 积压区随机打乱（不再固定取最老的15条）
+    // 积压区随机打乱
     backlog.sort(() => Math.random() - 0.5);
     rest.sort(() => Math.random() - 0.5);
     const pool = backlog.concat(rest);
     if (pool.length < 5) return null;
-    // 记录本轮出的题
+    // 记录本轮出的题（保留 72 小时记录）
     const served = pool.slice(0, 15).map(e => ({ id: e.id, t: now }));
-    store.set("ep_sprint_recent", recentSprint.filter(r => r.t > recentCutoff).concat(served));
+    store.set("ep_sprint_recent", recentSprint.filter(r => r.t > now - 72 * 3600000).concat(served));
     const items = pool.slice(0, 15).map((e, i) => {
       const useFix = i % 2 === 0;
       return useFix
@@ -1149,6 +1169,17 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   const flashStore = store.get("ep_flash", {}); // { [id]: { streak, wrong } }，连续 2 次认识即毕业
   const saveFlash = () => store.set("ep_flash", flashStore);
 
+  // 该短语是否已在日常题包/错题本出现过（出现过则闪卡不按"首见新卡"处理）
+  function phraseSeenInPractice(card) {
+    const norm = t => (t || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    const words = norm(card.en).split(" ").filter(w => w.length > 2);
+    if (words.length < 2) return false;
+    const key = words.slice(0, 3).join(" ");
+    try { if (typeof packCorpus === "string" && packCorpus.includes(key)) return true; } catch (e) {}
+    const bank = (D.errorBank || []).map(e => norm((e.wrong || "") + " " + (e.right || "") + " " + (e.note || ""))).join(" ");
+    return bank.includes(key);
+  }
+
   function flashPool() {
     return (D.phrases || []).filter(p => !((flashStore[p.id] || {}).streak >= 2));
   }
@@ -1173,7 +1204,20 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     return out;
   }
   function startFlashRound() {
-    flashState = { queue: sampleFlash(10), revealed: false, right: 0, relearned: 0, fail: 0, failedIds: {} };
+    const last = store.get("ep_flash_recent", []);
+    const pool = flashPool();
+    const fresh = pool.filter(p => !last.includes(p.id));
+    const usePool = fresh.length >= Math.min(10, pool.length) ? fresh : pool;
+    const weighted = [];
+    usePool.forEach(p => { const w = 1 + (((flashStore[p.id] || {}).wrong) || 0) * 2; for (let i = 0; i < w; i++) weighted.push(p.id); });
+    const out = [];
+    while (out.length < Math.min(10, usePool.length) && weighted.length) {
+      const pick = weighted[Math.floor(Math.random() * weighted.length)];
+      if (!out.includes(pick)) out.push(pick);
+      else for (let i = weighted.length - 1; i >= 0; i--) if (weighted[i] === pick) weighted.splice(i, 1);
+    }
+    store.set("ep_flash_recent", out);
+    flashState = { queue: out, revealed: false, right: 0, relearned: 0, fail: 0, failedIds: {} };
     renderFlash();
   }
 
@@ -1229,7 +1273,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     // 答题页（新卡 = 首次见到的卡：翻面认识，不算测试；下一轮起正常盲测）
     const card = (D.phrases || []).find(p => p.id === flashState.queue[0]);
     if (!card) { flashState.queue.shift(); renderFlash(); return; }
-    const isNew = !flashStore[card.id];
+    const isNew = !flashStore[card.id] && !phraseSeenInPractice(card);
     const done = flashState.right + flashState.relearned + flashState.fail;
     el.innerHTML = `
       <div class="card" style="text-align:center; padding:22px 18px;">
@@ -1563,7 +1607,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
           <div class="muted" style="font-size:12.5px; margin-bottom:10px">出声背，带语调。勾选 = 这句已经能脱口而出（真实对话中自然用出 2 次即毕业）。</div>
           ${todayItems.map(itemHtml).join("")}
         </div>
-        ${poolCount > todayItems.length ? `<div class="muted" style="text-align:center; margin:10px 0; font-size:13px;">今天还想多背？还有 ${poolCount - todayItems.length} 句未毕业 —— <a href="#" id="gotoAllRecite" style="color:var(--series); font-weight:600;">查看全部句子</a></div>` : ""}`
+        ${poolCount > todayItems.length ? `<div class="muted" style="text-align:center; margin:10px 0; font-size:13px;">今天还想多背？还有 ${poolCount - todayItems.length} 句未毕业<br><button class="btn ghost" id="moreReciteBtn" style="margin:8px 0; font-size:13px;">🔄 再抽 5 句继续背</button> · <a href="#" id="gotoAllRecite" style="color:var(--series); font-weight:600;">查看全部句子</a></div>` : ""}`
         : `<div class="card empty">🎉 必背句全部毕业了！<br>练习产生新的高频错误后，Claude 会补充新的必背句。</div>`;
     } else {
       body = `<div class="muted" style="margin-bottom:12px; font-size:13px">全部必背句浏览（勾选 = 已能脱口而出）</div>` +
@@ -1596,6 +1640,18 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     if (teb) teb.onclick = () => {
       reciteHideEn = !reciteHideEn; reciteRevealed = {};
       store.set("ep_recite_hide", reciteHideEn); renderRecite();
+    };
+    const mrb = $("#moreReciteBtn", el);
+    if (mrb) mrb.onclick = () => {
+      const used = new Set(dayCache.keys || []);
+      const pool = [];
+      (D.recite || []).forEach((g, gi) => g.items.forEach((it, ii) => { const k = gi + "|" + ii; if (!reciteDone[k] && !used.has(k)) pool.push(k); }));
+      if (!pool.length) return;
+      pool.sort(() => Math.random() - 0.5);
+      dayCache.keys = pool.slice(0, 5);
+      store.set("ep_recite_day", dayCache);
+      reciteRevealed = {};
+      renderRecite();
     };
     const ga = $("#gotoAllRecite", el);
     if (ga) ga.onclick = e => {
@@ -1666,11 +1722,12 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
       </div>
       <div class="card" style="padding:12px; margin-top:10px;">
         <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔄 跨设备同步</div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn ghost" id="exportProgressBtn" style="font-size:12px;">📤 导出进度到剪贴板</button>
-          <button class="btn ghost" id="importProgressBtn" style="font-size:12px;">📥 从剪贴板导入</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <button class="btn ghost" id="exportProgressBtn" style="font-size:12px;">📤 生成进度数据</button>
+          <button class="btn ghost" id="importProgressBtn" style="font-size:12px;">📥 导入下方数据</button>
         </div>
-        <div id="syncStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">在设备A点导出 → 在设备B点导入，手动同步做题进度</div>
+        <textarea id="syncBox" placeholder="点「生成进度数据」→ 复制下面这段文字（用微信等发给自己）→ 在另一台设备粘贴到这里 → 点「导入」" style="width:100%; min-height:80px; font-size:11px; font-family:monospace; padding:8px; border:1px solid var(--border); border-radius:8px; background:var(--surface-1); color:var(--ink); box-sizing:border-box;"></textarea>
+        <div id="syncStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">通过文本框传递（剪贴板不会跨设备同步）</div>
       </div>`;
 
     // 连续打卡
@@ -1771,26 +1828,30 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   const epb = $("#exportProgressBtn");
   if (epb) epb.onclick = () => {
     const data = {};
-    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent"].forEach(k => {
+    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack"].forEach(k => {
       const v = localStorage.getItem(k);
       if (v) data[k] = v;
     });
     const json = JSON.stringify(data);
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(json).then(() => alert("✅ 进度已复制到剪贴板（" + json.length + " 字符）。在另一台设备打开统计页点导入。"));
-    }
+    const box = $("#syncBox");
+    if (box) { box.value = json; box.focus(); box.select(); }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json); } catch (e) {}
+    const st = $("#syncStatus");
+    if (st) st.textContent = "✅ 已生成（" + json.length + " 字符）并尝试复制。把这段文字发到另一台设备，粘贴后在那边点导入。";
   };
   const ipb = $("#importProgressBtn");
-  if (ipb) ipb.onclick = async () => {
+  if (ipb) ipb.onclick = () => {
     try {
-      const text = await navigator.clipboard.readText();
+      const box = $("#syncBox");
+      const text = ((box && box.value) || "").trim();
+      if (!text) { alert("请先把导出的数据粘贴到文本框里"); return; }
       const data = JSON.parse(text);
       let count = 0;
       Object.keys(data).forEach(k => { localStorage.setItem(k, data[k]); count++; });
       alert("✅ 已导入 " + count + " 项数据，刷新页面生效。");
       location.reload();
     } catch (e) {
-      alert("❌ 导入失败：请确保剪贴板里有导出的数据。" + e.message);
+      alert("❌ 导入失败：" + e.message);
     }
   };
 })();

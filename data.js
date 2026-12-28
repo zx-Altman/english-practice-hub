@@ -2,7 +2,7 @@
 // 修改这里，网站刷新即可看到最新内容
 const PRACTICE_DATA = {
 
-  updatedAt: "2026-12-24",
+  updatedAt: "2026-12-28",
 
   // ============ 每日题包（按日期） ============
   packs: [
@@ -1827,6 +1827,105 @@ const PRACTICE_DATA = {
       ]
     },
     {
+      date: "2026-12-28", weekday: "周一", type: "中译英",
+      items: [
+        { q: "我在脚趾上涂了药膏。", a: "I put some cream on my toe.", notes: ["put some cream on", "cream 不是 scream"] },
+        { q: "外套落在健身房了，我向前台打听有没有人捡到交上去。", a: "I left my jacket at the gym, so I asked the front desk if someone had turned it in.", notes: ["turn it in", "front desk"] },
+        { q: "我们正在聊出差安排。", a: "We're talking about the business trip arrangements.", notes: ["talk about"] },
+        { q: "泰国总能让人放松。", a: "Thailand always makes people feel relaxed.", notes: ["make sb do（不带 to）"] },
+        { q: "实际业务并不总跟理论一致。", a: "In practice, actual business doesn't always match the theory.", notes: ["doesn't always（不是 always doesn't）"] },
+        { q: "这钱花得值。", a: "It's worth it.", notes: ["worth it"] },
+        { q: "退货期限快到了。", a: "The return window is almost closed.", notes: ["return window（不是 refund window）"] },
+        { q: "干呕不分午饭晚饭时段。", a: "Dry heaving happens whether it's for lunch or dinner.", notes: ["dry heaving"] },
+        { q: "睡前读几页书。", a: "I like reading a few pages of a book before bed.", notes: ["like doing", "pages of a book"] },
+        { q: "主管告诉我可以休几天假。", a: "My supervisor told me I could take a few days off.", notes: ["转述回退 could", "take days off"] },
+        { q: "我得随时待命以防出问题。", a: "I need to be on call in case problems happen.", notes: ["be on call（不是 on the call）"] },
+        { q: "我朋友住在芭提雅附近。", a: "My friend lives near Pattaya.", notes: ["near + 地点"] }
+      ]
+    },
+    {
+      date: "2026-12-29", weekday: "周二", type: "挑错改错",
+      items: [
+        { q: "找出错误并改正：<br>My friend live near the pattiya.", spots: [{ bad: "live", why: "三单 lives" }, { bad: "pattiya", why: "Pattaya 拼写" }], fix: "My friend lives near Pattaya.", a: "My friend lives near Pattaya.", notes: ["near Pattaya"] },
+        { q: "找出错误并改正：<br>I put scream on my toe.", spots: [{ bad: "scream", why: "cream 药膏；scream 尖叫" }], fix: "I put some cream on my toe.", a: "I put some cream on my toe.", notes: ["cream"] },
+        { q: "找出错误并改正：<br>I turned it to the front desk.", spots: [{ bad: "turned it to", why: "上交 turn it IN" }], fix: "I turned it in to the front desk.", a: "I turned it in to the front desk.", notes: ["turn in"] },
+        { q: "找出错误并改正：<br>We are talking the business trip arrangements.", spots: [{ bad: "talking the", why: "talk ABOUT sth" }], fix: "We are talking about the business trip arrangements.", a: "We're talking about the business trip arrangements.", notes: ["talk about"] },
+        { q: "找出错误并改正：<br>Thailand can always make people to be relaxed.", spots: [{ bad: "make people to be relaxed", why: "make sb do：make people feel relaxed（不带 to）" }], fix: "Thailand always makes people feel relaxed.", a: "Thailand always makes people feel relaxed.", notes: ["make sb do"] },
+        { q: "找出错误并改正：<br>The actual business always doesn't match the theory.", spots: [{ bad: "always doesn't", why: "doesn't always match（否定词序）" }], fix: "The actual business doesn't always match the theory.", a: "Actual business doesn't always match the theory.", notes: ["doesn't always"] },
+        { q: "找出错误并改正：<br>I think it worth it.", spots: [{ bad: "it worth it", why: "缺 is：it's worth it" }], fix: "I think it's worth it.", a: "I think it's worth it.", notes: ["worth it"] },
+        { q: "找出错误并改正：<br>The refund window is almost closed.", spots: [{ bad: "refund window", why: "return window 退货期限" }], fix: "The return window is almost closed.", a: "The return window is almost closed.", notes: ["return window"] },
+        { q: "找出错误并改正：<br>Dry dreaming happens whether it's for lunch or dinner.", spots: [{ bad: "Dry dreaming", why: "干呕 dry heaving" }], fix: "Dry heaving happens whether it's for lunch or dinner.", a: "Dry heaving happens whether it's for lunch or dinner.", notes: ["dry heaving"] },
+        { q: "找出错误并改正：<br>I like read several pages of book before bed.", spots: [{ bad: "like read", why: "like reading" }, { bad: "pages of book", why: "pages of a book" }], fix: "I like reading several pages of a book before bed.", a: "I like reading a few pages of a book before bed.", notes: ["like doing"] },
+        { q: "找出错误并改正：<br>The host came to tell me that I can take off.", spots: [{ bad: "host", why: "主管 supervisor" }, { bad: "can", why: "转述回退 could：told me I could take time off" }], fix: "The supervisor told me I could take a few days off.", a: "My supervisor told me I could take a few days off.", notes: ["转述回退"] },
+        { q: "找出错误并改正：<br>I need to be on the call in case problems happen.", spots: [{ bad: "on the call", why: "be on call 随时待命（不加 the）" }], fix: "I need to be on call in case problems happen.", a: "I need to be on call in case problems happen.", notes: ["be on call"] },
+        { q: "找出错误并改正：<br>I left my stuff at the hotel and asked my colleague to take it back.", spots: [{ bad: "take it back", why: "稍后取回 pick it up later" }], fix: "I left my stuff at the hotel and asked my colleague to pick it up later.", a: "I left my stuff at the hotel and asked my colleague to pick it up later.", notes: ["pick up"] },
+        { q: "找出错误并改正：<br>I feedback the front desk about the tissues.", spots: [{ bad: "feedback the front desk", why: "feedback 不是动词：let the front desk know" }], fix: "I let the front desk know about the tissues.", a: "I let the front desk know about the tissues.", notes: ["let sb know"] },
+        { q: "找出错误并改正：<br>Studies show that taking several days off will not lose strings.", spots: [{ bad: "lose strings", why: "掉力量是 lose strength" }], fix: "Studies show that taking several days off won't make you lose strength.", a: "Studies show that taking several days off won't make you lose strength.", notes: ["strength"] },
+        { q: "找出错误并改正：<br>I am planning the schedule to travel abroad.", spots: [{ bad: "the schedule to travel abroad", why: "trip abroad 旅行；plans for my trip abroad" }], fix: "I am planning my trip abroad.", a: "I'm planning my trip abroad.", notes: ["trip abroad"] },
+        { q: "找出错误并改正：<br>I missed the livestream, so I watched the replay to make up for it.", polish: true, spots: [], fix: "I missed the livestream, so I watched the replay to make up for it.", a: "I missed the livestream, so I watched the replay to make up for it.", notes: ["【完全正确句】此句完全正确，无需修改！用于校准置信度。"] }
+      ]
+    },
+    {
+      date: "2026-12-30", weekday: "周三", type: "辨析选择",
+      items: [
+        { q: "A. put scream on my toe. B. put some cream on my toe.", a: "B", notes: ["cream"] },
+        { q: "A. turn it in to the front desk. B. turn it to the front desk.", a: "A", notes: ["turn in"] },
+        { q: "A. talk about the arrangements. B. talk the arrangements.", a: "A", notes: ["talk about"] },
+        { q: "A. make people see relaxed. B. make people feel relaxed.", a: "B", notes: ["make sb do"] },
+        { q: "A. does not always match. B. always doesn't match.", a: "A", notes: ["否定词序"] },
+        { q: "A. It's worth it. B. It worth it.", a: "A", notes: ["值得"] },
+        { q: "A. refund window. B. return window.", a: "B", notes: ["退货期限"] },
+        { q: "A. dry heaving. B. dry dreaming.", a: "A", notes: ["干呕"] },
+        { q: "A. like read. B. like reading.", a: "B", notes: ["like doing"] },
+        { q: "A. told me I could take days off. B. told me I can take days off.", a: "A", notes: ["转述回退 could"] },
+        { q: "A. be on the call. B. be on call.", a: "B", notes: ["on call"] },
+        { q: "A. pick it up later. B. take it back later.", a: "A", notes: ["稍后取回 pick up"] },
+        { q: "A. feedback the front desk. B. let the front desk know.", a: "B", notes: ["告知前台"] },
+        { q: "A. lose strength. B. lose strings.", a: "A", notes: ["strength"] },
+        { q: "A. my trip abroad. B. the schedule to travel abroad.", a: "A", notes: ["trip abroad"] },
+        { q: "A. hit a new PR. B. hit a new pr record.", a: "A", notes: ["PR = personal record"] },
+        { q: "A. I've been very busy recently. B. I have been very busying recently.", a: "A", notes: ["busy 形容词"] },
+        { q: "A. get ready for bed. B. get prepared before bed.", a: "A", notes: ["get ready for bed"] },
+        { q: "A. I'm used to living on my own. B. I have been used to living on my own.", a: "A", notes: ["be used to doing 用一般现在即可"] },
+        { q: "A. He asked me for help. B. He asked me to help him for help.", a: "A", notes: ["ask 人 for help"] },
+        { q: "A. who lives in Thailand. B. who is living in Thailand.", a: "A", notes: ["长期居住用一般现在"] },
+        { q: "A. I'm a little bored at home. B. I'm a little boring at home.", a: "A", notes: ["人 bored"] },
+        { q: "A. The hotel restaurant will close for maintenance. B. The hotel restaurant will be closed for maintenance.", a: "B", notes: ["动作类动词被动"] },
+        { q: "A. I'm building muscle, so I need more nutrition. B. I'm building my muscle, so I need get more nutritions.", a: "A", notes: ["nutrition 不可数"] },
+        { q: "A. What have you been up to recently? B. What have you been busy recently?", a: "A", notes: ["what have you been up to"] }
+      ]
+    },
+    {
+      date: "2026-12-31", weekday: "周四", type: "句型造句",
+      items: [
+        { q: "造句：今天练肩冲了新 PR。", a: "I hit a new PR on my shoulder press today.", notes: ["hit a new PR"] },
+        { q: "造句：她走后我感到有点孤独，但也尽力了。", a: "I felt a little lonely after she left, but I tried my best.", notes: ["lonely"] },
+        { q: "造句：我在酒店落了一些东西，请同事之后帮我取回。", a: "I left some stuff at the hotel and asked my colleague to pick it up later.", notes: ["pick it up later"] },
+        { q: "造句：退货期限快到了。", a: "The return window is almost closed.", notes: ["return window"] },
+        { q: "造句：我刚刚把药膏涂在脚趾上。", a: "I just put some cream on my toe.", notes: ["cream on"] },
+        { q: "造句：我们正在讨论出差安排的细节。", a: "We're talking about the details of the business trip arrangements.", notes: ["talk about"] },
+        { q: "造句：泰国总能让我放松。", a: "Thailand always makes me feel relaxed.", notes: ["make sb feel relaxed"] },
+        { q: "造句：实际业务并不总跟理论一致。", a: "Actual business doesn't always match the theory.", notes: ["doesn't always"] },
+        { q: "造句：主管告诉我可以休几天假。", a: "My supervisor told me I could take a few days off.", notes: ["转述回退"] },
+        { q: "造句：这双鞋不太合脚，退货窗口快关了。", a: "These shoes don't fit well, and the return window is almost closed.", notes: ["return window"] },
+        { q: "造句：我晚餐吃了很多，现在很饱。", a: "I ate a lot for dinner, and I'm very full now.", notes: ["be full"] },
+        { q: "造句：我把借的书还给了前同事。", a: "I returned the books I borrowed from my former colleague.", notes: ["return 不加 back"] }
+      ]
+    },
+    {
+      date: "2027-01-02", weekday: "周五", type: "综合回忆",
+      items: [
+        { q: "回忆造句：我在脚趾上涂了药膏。", a: "I put some cream on my toe.", notes: ["cream"] },
+        { q: "回忆造句：我把外套落在健身房了，前台说没人交上来。", a: "I left my jacket at the gym, and the front desk said no one had turned it in.", notes: ["turn in"] },
+        { q: "回忆造句：我们正在聊出差安排。", a: "We're talking about the business trip arrangements.", notes: ["talk about"] },
+        { q: "回忆造句：泰国总能让我放松。", a: "Thailand always makes me feel relaxed.", notes: ["make sb do"] },
+        { q: "回忆造句：实际业务并不总跟理论一致。", a: "Actual business doesn't always match the theory.", notes: ["doesn't always"] },
+        { q: "回忆造句：这钱花得值。", a: "It's worth it.", notes: ["worth it"] },
+        { q: "回忆造句：退货期限快到了。", a: "The return window is almost closed.", notes: ["return window"] },
+        { q: "回忆造句：我得随时待命以防出问题。", a: "I need to be on call in case problems happen.", notes: ["be on call"] }
+      ]
+    },
+    {
       date: "2026-10-30", weekday: "周五", type: "综合回忆",
       items: [
         { q: "回忆造句：打篮球比去健身房更能锻炼我的腿部力量。",
@@ -1998,6 +2097,10 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "scream-cream", category: "词汇", sc: "在脚趾上涂药膏", wrong: "I put scream on my toe", right: "I put some cream on my toe", note: "cream 药膏/乳霜；scream 是尖叫——拼写差一个字母", wrongCount: 1, lastWrong: "2026-12-27", status: "active" },
+    { id: "feedback-verb", category: "语法", sc: "把纸巾的事告知前台", wrong: "I feedback the front desk about the tissue", right: "I let the front desk know about the tissues", note: "feedback 不是动词；告知用 let sb know / tell sb", wrongCount: 1, lastWrong: "2026-12-26", status: "active" },
+    { id: "make-relaxed", category: "语法", sc: "泰国总让人放松", wrong: "Thailand can always make people to be relaxed", right: "Thailand always makes people feel relaxed", note: "make sb do 不加 to（make people feel relaxed）；三单 makes", wrongCount: 1, lastWrong: "2026-12-25", status: "active" },
+    { id: "talk-about", category: "介词", sc: "聊出差安排", wrong: "We are talking the business trip arrangements", right: "We are talking about the business trip arrangements", note: "talk 后接宾语必须带 about（talk about sth）", wrongCount: 1, lastWrong: "2026-12-27", status: "active" },
     { id: "can-healed-modal", category: "语法", sc: "咳嗽多久能完全好", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely", note: "情态动词后必须动词原形（can heal 不是 can healed）；疑问句要倒装——How long until...? / How long will it take...?", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "bother-vs-bored", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little", note: "被打扰的烦 = bother（it's bothering me / annoyed）；bored = 无聊（人感受）——同族第5次混淆", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "see-how-it-goes", category: "句式", sc: "咳嗽观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow", note: "观察病情/事态走向 = see how it goes（万能口语）；同族 let's wait and see；keep an eye on it = 留意", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
@@ -2031,12 +2134,12 @@ const PRACTICE_DATA = {
     { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对 throw a party FOR sb（12-10 入库、12-17 造句又写 to）", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "appoint-doctor", category: "词汇", sc: "症状在好转不用看医生", wrong: "I don't need to appoint a doctor to visit it", right: "I don't need to see a doctor", note: "appoint 是任命；看医生 see a doctor / make a doctor's appointment", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
-    { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须接 it 或名词：worth it / worth the trouble", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
+    { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须有 it：it's worth it（12-24~27 冲刺多次写 it worth it 漏 is）", wrongCount: 2, lastWrong: "2026-12-27", status: "active" },
     { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up / goes away；heal 用于伤口（the cold hasn't healed 不地道）", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
+    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up；dry heaving 干呕（12-26 冲刺写成 dry dreaming——中文直译乱造）", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
@@ -2057,7 +2160,7 @@ const PRACTICE_DATA = {
     { id: "traveling-plan", category: "中式直译", sc: "和泰国朋友商量旅行计划", wrong: "discussing the traveling plan with my friend", right: "discussing the plans with my friends", note: "旅行计划 = travel plans / the plans（travel 不加 ing）；朋友泛指复数 friends", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "交通工具用 on：on THE subway（定冠词 the 别丢，12-05 写成 on subway）；小汽车 in the car", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
     { id: "busying-with", category: "中式直译", sc: "问对方最近在忙什么", wrong: "what are you busying with recently", right: "What have you been up to lately? / What's keeping you busy?", note: "busy 是形容词不能加 ing 变动词；最近在忙什么 = what have you been up to", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
-    { id: "always-dont", category: "语法", sc: "理论和实际不总一致", wrong: "the actual business always don't match the theory", right: "actual business doesn't always match the theory", note: "12-03 犯 always don't、12-04 当天修正为 don't always match——一天内纠错生效，毕业观察中", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
+    { id: "always-dont", category: "语法", sc: "理论和实际不总一致", wrong: "the actual business always don't match the theory", right: "actual business doesn't always match the theory", note: "否定词序：doesn't always match（12-27 又写 always doesn't）", wrongCount: 2, lastWrong: "2026-12-27", status: "active" },
     { id: "backshift-could", category: "语法", sc: "主管今天来告诉我可以休假", wrong: "he told me I can take some days off", right: "he told me I could take a few days off", note: "转述时态回退 can→could：12-04 口语复发、12-06 周赛修正正确（识别固化，产出观察中）", wrongCount: 2, lastWrong: "2026-12-04", status: "active" },
     { id: "discuss-communicate", category: "搭配", sc: "和在泰国定居的朋友商量行程", wrong: "I'm still communicating the schedule with my friends", right: "I'm still discussing the plans with my friends", note: "商量某事用 discuss sth with sb（直接及物）；communicate 偏传达信息（communicate sth to sb）；另外长期居住状态用 who live 而非 who have been living", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
@@ -2076,7 +2179,7 @@ const PRACTICE_DATA = {
     { id: "firstly-right-away", category: "词汇", sc: "同事第一时间求助", wrong: "he asked me for help firstly", right: "he asked me for help right away", note: "firstly 是列举第一点；第一时间/立刻 = right away / immediately（12-01 漏修 firstly）", wrongCount: 2, lastWrong: "2026-12-01", status: "active" },
     { id: "phone-call", category: "词汇缺口", sc: "用户/同事来电向你求助或通知事情", wrong: "（不会说）他来电话了", right: "I got a call from him. / He called me. / My phone rang.", note: "毕业🎓：11-28 与 12-03 两次正确产出 got a call from；残留小点：首次提及用 a call 不是 the call", wrongCount: 1, lastWrong: "2026-11-26", status: "graduated" },
     { id: "advice-advise", category: "词汇", wrong: "My fitness coach advice me to have a cheat meal", right: "My coach advised me to have a cheat meal a week", note: "advice 是名词，动词是 advise（过去式 advised）", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
-    { id: "listen-to", category: "介词", wrong: "I listen the half of the podcast", right: "I was listening to half of the podcast", note: "listen 后必须 to（listening the podcast → listening to）——回潮第 3 次", wrongCount: 3, lastWrong: "2026-12-04", status: "active" },
+    { id: "listen-to", category: "介词", wrong: "I listen the half of the podcast", right: "I was listening to half of the podcast", note: "listen 后必须 to（12-26 冲刺又写 listening the podcast）", wrongCount: 4, lastWrong: "2026-12-27", status: "active" },
     { id: "judgement-review", category: "词汇", wrong: "Before the judgement result showed", right: "Before the review results are announced", note: "评审/结果公布用被动 are announced / are released；turn out 是'结果是/证明是'（It turned out that...）不及物，不能作'公布'用", wrongCount: 1, lastWrong: "2026-11-26", status: "active" },
     { id: "its-been-since", sc: "两周没练英语，重新开始", category: "句式", wrong: "It's almost about 2 weeks that we haven't practice English", right: "It's been almost two weeks since we last practiced English", note: "自从…已经…用 It's been + 时间 + since + 过去式；since 后用过去时", wrongCount: 1, lastWrong: "2026-11-24", status: "active" },
     { id: "perfect-continuous", sc: "项目做了很久，团队都累了", category: "语法", wrong: "We have went through this project for a long time", right: "We've been working on this project for a long time", note: "been/gone：12-08 双重复发降级 → 12-12 混合训练修正成功（been outside）——首次修正，今日周赛重点验证", wrongCount: 2, lastWrong: "2026-11-28", status: "active" },
@@ -2291,6 +2394,23 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-28", correct: [
+        { en: "asked me for help / threw a farewell party for", note: "冲刺多轮稳定" },
+        { en: "My cold has almost cleared up", note: "现在完成时修正" },
+        { en: "return window / worth it", note: "稳定" }
+      ], errors: [
+        { orig: "put scream on my toe", fix: "put some cream on my toe", note: "cream=药膏 / scream=尖叫" },
+        { orig: "make people to be relaxed", fix: "makes people feel relaxed", note: "make sb do 不带 to" },
+        { orig: "talking the business trip arrangements", fix: "talking about...", note: "talk about" },
+        { orig: "feedback the front desk", fix: "let the front desk know", note: "feedback 不是动词" },
+        { orig: "always doesn't match", fix: "doesn't always match", note: "否定词序复发" },
+        { orig: "dry dreaming", fix: "dry heaving", note: "干呕" },
+        { orig: "it worth it", fix: "it's worth it", note: "漏 is" },
+        { orig: "refund window", fix: "return window", note: "退货期限" }
+      ], expressions: [
+        { en: "hit a new PR on shoulder press", zh: "练肩冲 PR" },
+        { en: "dry heaving", zh: "干呕" }
+      ] },
     { date: "2026-12-23-sprint3", correct: [
         { en: "today is chest day", note: "简洁地道" },
         { en: "spend time with my family / have hot pot with my family", note: "双通道正确" },
