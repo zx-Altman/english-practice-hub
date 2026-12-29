@@ -2097,10 +2097,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
-    { id: "scream-cream", category: "词汇", sc: "在脚趾上涂药膏", wrong: "I put scream on my toe", right: "I put some cream on my toe", note: "cream 药膏/乳霜；scream 是尖叫——拼写差一个字母", wrongCount: 1, lastWrong: "2026-12-27", status: "active" },
+    { id: "worry-worried", category: "语法", sc: "担心胜任不了新项目", wrong: "i m worry about that i couldn't handle the new project", right: "I'm worried that I might not handle the new project well", note: "worried 形容词（worry 是动词但一般说 I worry 或 I'm worried）；about that → that", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
+    { id: "scream-cream", category: "词汇", sc: "在脚趾上涂药膏", wrong: "I put scream on my toe", right: "I put some cream on my toe", note: "cream 药膏/乳霜；scream 是尖叫——拼写差一个字母", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "feedback-verb", category: "语法", sc: "把纸巾的事告知前台", wrong: "I feedback the front desk about the tissue", right: "I let the front desk know about the tissues", note: "feedback 不是动词；告知用 let sb know / tell sb", wrongCount: 1, lastWrong: "2026-12-26", status: "active" },
-    { id: "make-relaxed", category: "语法", sc: "泰国总让人放松", wrong: "Thailand can always make people to be relaxed", right: "Thailand always makes people feel relaxed", note: "make sb do 不加 to（make people feel relaxed）；三单 makes", wrongCount: 1, lastWrong: "2026-12-25", status: "active" },
-    { id: "talk-about", category: "介词", sc: "聊出差安排", wrong: "We are talking the business trip arrangements", right: "We are talking about the business trip arrangements", note: "talk 后接宾语必须带 about（talk about sth）", wrongCount: 1, lastWrong: "2026-12-27", status: "active" },
+    { id: "make-relaxed", category: "语法", sc: "泰国总让人放松", wrong: "Thailand can always make people to be relaxed", right: "Thailand always makes people feel relaxed", note: "make sb do 不加 to（make people feel relaxed）；三单 makes", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
+    { id: "talk-about", category: "介词", sc: "聊出差安排", wrong: "We are talking the business trip arrangements", right: "We are talking about the business trip arrangements", note: "talk 后接宾语必须带 about（talk about sth）", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "can-healed-modal", category: "语法", sc: "咳嗽多久能完全好", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely", note: "情态动词后必须动词原形（can heal 不是 can healed）；疑问句要倒装——How long until...? / How long will it take...?", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "bother-vs-bored", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little", note: "被打扰的烦 = bother（it's bothering me / annoyed）；bored = 无聊（人感受）——同族第5次混淆", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "see-how-it-goes", category: "句式", sc: "咳嗽观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow", note: "观察病情/事态走向 = see how it goes（万能口语）；同族 let's wait and see；keep an eye on it = 留意", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
@@ -2134,12 +2135,12 @@ const PRACTICE_DATA = {
     { id: "party-for", category: "介词", sc: "给女朋友办生日派对", wrong: "throw a tiny birthday party to my girlfriend", right: "throw a small birthday party for my girlfriend", note: "为某人办派对 throw a party FOR sb（12-10 入库、12-17 造句又写 to）", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "return-them-back", category: "词汇", sc: "还从同事借的书", wrong: "I need to return them back", right: "I need to return them", note: "return 已含「回」义，不加 back——同族：repeat again / revert back 都是冗余", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "appoint-doctor", category: "词汇", sc: "症状在好转不用看医生", wrong: "I don't need to appoint a doctor to visit it", right: "I don't need to see a doctor", note: "appoint 是任命；看医生 see a doctor / make a doctor's appointment", wrongCount: 1, lastWrong: "2026-12-09", status: "active" },
-    { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须有 it：it's worth it（12-24~27 冲刺多次写 it worth it 漏 is）", wrongCount: 2, lastWrong: "2026-12-28", status: "active" },
+    { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须有 it：it's worth it（12-24~27 冲刺多次写 it worth it 漏 is）", wrongCount: 2, lastWrong: "2026-12-29", status: "active" },
     { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up；dry heaving 干呕（12-26 冲刺写成 dry dreaming——中文直译乱造）", wrongCount: 1, lastWrong: "2026-12-28", status: "active" },
+    { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up；dry heaving 干呕（12-26 冲刺写成 dry dreaming——中文直译乱造）", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
@@ -2160,7 +2161,7 @@ const PRACTICE_DATA = {
     { id: "traveling-plan", category: "中式直译", sc: "和泰国朋友商量旅行计划", wrong: "discussing the traveling plan with my friend", right: "discussing the plans with my friends", note: "旅行计划 = travel plans / the plans（travel 不加 ing）；朋友泛指复数 friends", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "交通工具用 on：on THE subway（定冠词 the 别丢，12-05 写成 on subway）；小汽车 in the car", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
     { id: "busying-with", category: "中式直译", sc: "问对方最近在忙什么", wrong: "what are you busying with recently", right: "What have you been up to lately? / What's keeping you busy?", note: "busy 是形容词不能加 ing 变动词；最近在忙什么 = what have you been up to", wrongCount: 1, lastWrong: "2026-12-03", status: "active" },
-    { id: "always-dont", category: "语法", sc: "理论和实际不总一致", wrong: "the actual business always don't match the theory", right: "actual business doesn't always match the theory", note: "否定词序：doesn't always match（12-27 又写 always doesn't）", wrongCount: 2, lastWrong: "2026-12-27", status: "active" },
+    { id: "always-dont", category: "语法", sc: "理论和实际不总一致", wrong: "the actual business always don't match the theory", right: "actual business doesn't always match the theory", note: "否定词序：doesn't always match（12-27 又写 always doesn't）", wrongCount: 2, lastWrong: "2026-12-29", status: "active" },
     { id: "backshift-could", category: "语法", sc: "主管今天来告诉我可以休假", wrong: "he told me I can take some days off", right: "he told me I could take a few days off", note: "转述时态回退 can→could：12-04 口语复发、12-06 周赛修正正确（识别固化，产出观察中）", wrongCount: 2, lastWrong: "2026-12-04", status: "active" },
     { id: "discuss-communicate", category: "搭配", sc: "和在泰国定居的朋友商量行程", wrong: "I'm still communicating the schedule with my friends", right: "I'm still discussing the plans with my friends", note: "商量某事用 discuss sth with sb（直接及物）；communicate 偏传达信息（communicate sth to sb）；另外长期居住状态用 who live 而非 who have been living", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
@@ -2219,7 +2220,7 @@ const PRACTICE_DATA = {
     { id: "reps-in-reserve", sc: "卧推冲 PR 时预留余力", category: "搭配", wrong: "reserve 3 times strength", right: "keeping three reps in reserve", note: "健身预留次数用 reps in reserve (RIR)", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "pile-of-laundry", sc: "攒了一大堆衣服要洗", category: "语法", wrong: "a big pile dirty clothes", right: "a big pile of laundry", note: "a pile OF + 名词；待洗衣物统称 laundry", wrongCount: 1, lastWrong: "2026-11-09", status: "active" },
     { id: "pick-to-dryer", sc: "洗完后把衣物放进烘干机", category: "搭配", wrong: "pick them to the dryer", right: "put them in the dryer", note: "放进烘干机用 put ... in the dryer，pick 是\"捡/挑\"", wrongCount: 1, lastWrong: "2026-11-09", status: "active" },
-    { id: "turn-it-in", sc: "外套落在健身房，问前台有没有人捡到上交", category: "搭配", wrong: "gived it to the counter", right: "in case someone turned it in", note: "捡到上交用 turn in；pick up 只是\"捡起\"", wrongCount: 3, lastWrong: "2026-12-28", status: "active" },
+    { id: "turn-it-in", sc: "外套落在健身房，问前台有没有人捡到上交", category: "搭配", wrong: "gived it to the counter", right: "in case someone turned it in", note: "捡到上交用 turn in；pick up 只是\"捡起\"", wrongCount: 3, lastWrong: "2026-12-29", status: "active" },
     { id: "energy-not-good", sc: "女朋友体力不好，行程要轻松", category: "中式直译", wrong: "her energy is not good and easy to get tired", right: "she gets tired easily", note: "毕业：gets tired easily 于 11-19/11-25/11-26/11-27 连续正确产出", wrongCount: 1, lastWrong: "2026-11-09", status: "graduated" },
     { id: "dropped-subject", category: "句式", sc: "同事的系统崩了，他向我求助", wrong: "My colleague's system crashed and asked me for help", right: "My colleague's system crashed, and he asked me for help.", note: "英文每个分句都要有主语：and 后面不能省 he（中文可以说'崩了然后向我求助'，英文第二个分句的 he 不能丢）", wrongCount: 6, lastWrong: "2026-12-20", status: "active" },
     { id: "notice-lightly", sc: "想礼貌地知会前台一声", category: "中式直译", wrong: "I just want to notice the front desk lightly", right: "I just wanted to let the front desk know", note: "礼貌告知用 let someone know；\"通知\"不是 notice，\"轻声地\"不是 lightly", wrongCount: 1, lastWrong: "2026-11-08", status: "active" },
@@ -2395,28 +2396,19 @@ const PRACTICE_DATA = {
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
     { date: "2026-12-29", correct: [
-        { en: "the foreign guest asked me where the breakfast restaurant was", note: "间接疑问句稳定" },
-        { en: "My colleague ran into a problem and asked me for help", note: "ask + 人 + for help 稳定" },
-        { en: "The actual business doesn't always match the theory", note: "否定词序修正保持" },
-        { en: "we have been working on this project for a long time", note: "完成进行时稳定" },
-        { en: "It's freezing outside / the temperature will drop a lot tomorrow", note: "温度表达稳定" }
+        { en: "the return window is almost closed", note: "挑错漏检但冲刺产出正确" },
+        { en: "i like reading several pages of a book before bed", note: "同上：挑错漏检、冲刺对了" },
+        { en: "my cold has almost cleared up", note: "现在完成时+cleared up 稳定" },
+        { en: "it's been two weeks since i last practiced english", note: "since 句型稳定" }
       ], errors: [
-        { orig: "i put the creme on my toe", fix: "I put some cream on my toe", note: "cream 拼写又错（不是 creme/scream）" },
-        { orig: "asked the front desk if some on turn it up", fix: "asked the front desk if someone had turned it in", note: "someone 分开写；turn it IN 不是 turn it up" },
-        { orig: "make people at ease", fix: "makes people feel relaxed", note: "make sb feel relaxed（at ease 是状态不是动作）" },
-        { orig: "the money is worth it to spend", fix: "it's worth it", note: "worth it 后面不接 to spend" },
-        { orig: "the dry heave happens", fix: "dry heaving happens", note: "dry heaving 不可数/动名词形式" },
-        { orig: "i like read", fix: "I like reading", note: "like + doing 复发" },
-        { orig: "told me that i can take", fix: "told me that I could take", note: "转述回退 can→could 复发" },
-        { orig: "be on standby", fix: "be on call", note: "待命 on call（standby 偏设备待机）" },
-        { orig: "i felt so full for my lunch", fix: "I was very full after lunch", note: "be full + after（feel full 也可以）" },
-        { orig: "It's not pity to miss out on the party", fix: "It's fine that I missed the party", note: "中式：不遗憾 = no big deal" },
-        { orig: "i admit myself to have", fix: "I allow myself to have", note: "admit=承认；allow=允许" },
-        { orig: "My colleague asked help right first", fix: "asked me for help right away", note: "ask+人+for+help 结构又掉了" },
-        { orig: "My throat sore", fix: "My throat feels sore / is sore", note: "缺系动词 feels/is" }
+        { orig: "asked my colleague to take it back", fix: "asked my colleague to pick it up later", note: "take=拿走（远离你）pick up=去取（方向反了）" },
+        { orig: "i m worry about that", fix: "I'm worried that", note: "worried 形容词；about that→that" },
+        { orig: "give the feedback to the front desk", fix: "let them know about the tissues", note: "feedback 不加 the" },
+        { orig: "make people relaxed", fix: "make people feel relaxed", note: "make sb do 接动词原形 feel" },
+        { orig: "4 题漏检（return window / dry heaving / like reading / take it back）", fix: "—", note: "识别层是当前弱项" }
       ], expressions: [
-        { en: "ep_sprint_correct 机制", zh: "冲刺答对 48h 冷却，不再重复出现" },
-        { en: "闪卡近期错题加权 ×3", zh: "近期练习错误的短语优先出现" }
+        { en: "pick up vs take back", zh: "去取 vs 拿走（方向相反）" },
+        { en: "worried（形容词）", zh: "不是 worry" }
       ] },
     { date: "2026-12-28", correct: [
         { en: "asked me for help / threw a farewell party for", note: "冲刺多轮稳定" },
