@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-29b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-29c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -586,7 +586,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const recentSprint = store.get("ep_sprint_recent", []);
     const sprintCorrect = store.get("ep_sprint_correct", {});
     const allErrs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
-    const correctCutoff = now - 48 * 3600000;
+    const correctCutoff = now - 7 * 86400000;  // 答对的条目 7 天冷却
     const recentCutoff = now - 72 * 3600000;
     const recentCorrectSet = new Set(
       Object.entries(sprintCorrect)
@@ -1165,6 +1165,12 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date] = progress[p.date] || { answers: [], grades: [] };
         progress[p.date].grades[i] = btn.dataset.g;
         store.set("ep_progress", progress);
+        // 冲刺题：即时记录答对/答错（不等完成，中途退出也保留）
+        if (p.date.includes("-sprint") && it.eid) {
+          const sc = store.get("ep_sprint_correct", {});
+          sc[it.eid] = { t: Date.now(), ok: btn.dataset.g === "ok" };
+          store.set("ep_sprint_correct", sc);
+        }
         $$(".grade-btn", zone).forEach(b => b.classList.toggle("picked", b === btn));
       };
     });
