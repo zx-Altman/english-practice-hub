@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-29c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-29d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -558,6 +558,17 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   }
 
   // 开始冲刺：生成题包 + 清除旧进度 + 跳转
+  // 冲刺错题重练：从 localStorage 读取持久化的冲刺错题，进入重练流程
+  function startSprintWrongRedo() {
+    const sw = store.get("ep_sprint_wrong", {});
+    const entries = Object.values(sw || {});
+    if (!entries.length) return;
+    entries.sort((a, b) => (a.t || 0) - (b.t || 0));
+    redoQueue = entries.map((data, idx) => ({ it: data, n: idx + 1 }));
+    redoIdx = 0;
+    renderRedoWrong();
+  }
+
   function startSprint() {
     if (!confirm("开始假日冲刺？将从积压错题中抽 15 题。")) return;
     const sp = buildSprintPack();
@@ -655,7 +666,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   let redoQueue = [], redoIdx = 0;
   function renderRedoWrong() {
     const el = $("#tab-today");
-    if (redoIdx >= redoQueue.length) { redoQueue = []; renderToday(); return; }
+    if (redoIdx >= redoQueue.length) {
+      // 冲刺错题重练完成：清空持久化列表
+      store.set("ep_sprint_wrong", {});
+      redoQueue = []; renderToday(); return;
+    }
     const it = redoQueue[redoIdx].it;
     el.innerHTML = `
       <div class="card">
@@ -747,6 +762,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
               <span><i class="grade-dot" style="background:var(--serious)"></i>有错 <b>${bad}</b></span>
             </div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
+              ${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length > 0 ? `<button class="btn ghost" id="sprintWrongBtnDone" style="border-color:var(--serious); color:var(--serious);">🔄 冲刺错题重练（${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length} 题）</button>` : ""}
               ${backlogCount() > 0 ? `<button class="btn" id="sprintBtnDone" style="background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
               <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
@@ -769,6 +785,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           ${answerHtml(it)}`;
         rl.appendChild(box);
       });
+      const swbDone = $("#sprintWrongBtnDone");
+      if (swbDone) swbDone.onclick = () => startSprintWrongRedo();
       const sbDone = $("#sprintBtnDone");
       if (sbDone) sbDone.onclick = () => startSprint();
       $("#pushGithubBtn").onclick = () => { syncToGitHub(p, rec); };  // 手动推送始终可用（自动推送才有防重闸门）
@@ -831,6 +849,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             第 ${qi + 1} / ${p.items.length} 题
             <div class="bar"><i style="width:${qi / p.items.length * 100}%"></i></div>
           </div>
+          ${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length > 0 ? `<button class="btn ghost" id="sprintWrongBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; border-color:var(--serious); color:var(--serious);">🔄 冲刺错题重练（${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length} 题）</button>` : ""}
           ${backlogCount() > 0 ? `<button class="btn" id="sprintBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
           ${p.items.some(x => x.jw) ? `<button class="btn ghost" id="redoWrongBtn2" style="padding:4px 12px; font-size:12px; margin-bottom:10px;">🔄 重练错题（${p.items.filter(x => x.jw).length} 题已判定）</button>` : ""}
           <div class="prompt">${it.q}${it.hint ? `<div style="margin-top:10px; font-size:13px; color:var(--series); background:var(--surface-1); border:1px dashed var(--grid); border-radius:8px; padding:8px 12px; display:inline-block;">🆕 新考点提示：${it.hint}</div>` : ""}</div>
@@ -848,6 +867,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date].answers[qi] = e.target.value;
         store.set("ep_progress", progress);
       };
+      const swb = $("#sprintWrongBtn");
+      if (swb) swb.onclick = () => startSprintWrongRedo();
       const sb = $("#sprintBtn");
       if (sb) sb.onclick = () => startSprint();
       const rw2 = $("#redoWrongBtn2");
@@ -1165,11 +1186,18 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date] = progress[p.date] || { answers: [], grades: [] };
         progress[p.date].grades[i] = btn.dataset.g;
         store.set("ep_progress", progress);
-        // 冲刺题：即时记录答对/答错（不等完成，中途退出也保留）
+        // 冲刺题：即时记录 + 答错的持久化存储（供错题重练）
         if (p.date.includes("-sprint") && it.eid) {
           const sc = store.get("ep_sprint_correct", {});
           sc[it.eid] = { t: Date.now(), ok: btn.dataset.g === "ok" };
           store.set("ep_sprint_correct", sc);
+          const sw = store.get("ep_sprint_wrong", {});
+          if (btn.dataset.g !== "ok") {
+            sw[it.eid] = { q: it.q, a: it.a, notes: it.notes || [], eid: it.eid, t: Date.now() };
+          } else {
+            delete sw[it.eid];  // 答对了就移出错题重练
+          }
+          store.set("ep_sprint_wrong", sw);
         }
         $$(".grade-btn", zone).forEach(b => b.classList.toggle("picked", b === btn));
       };
@@ -1862,7 +1890,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   const epb = $("#exportProgressBtn");
   if (epb) epb.onclick = () => {
     const data = {};
-    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack", "ep_sprint_correct"].forEach(k => {
+    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack", "ep_sprint_correct", "ep_sprint_wrong"].forEach(k => {
       const v = localStorage.getItem(k);
       if (v) data[k] = v;
     });
