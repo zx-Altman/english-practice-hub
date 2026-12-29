@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-28"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-29"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -582,16 +582,23 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   // 假日冲刺题包：从超2周积压区优先抽题，15题改错+翻译混合，可重复
   function buildSprintPack() {
     const now = Date.now(), D14 = 14 * 86400000;
-    // 去重：优先排除 72 小时内冲刺出现过的条目；若剩余不足 15 条再逐步放宽窗口
+    // 去重三层：①排除近期冲刺答对的（48h 冷却）②排除近期出现过的（72h）③都不够再放宽
     const recentSprint = store.get("ep_sprint_recent", []);
+    const sprintCorrect = store.get("ep_sprint_correct", {});
     const allErrs = (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong);
-    const poolFor = hours => {
-      const cutoff = now - hours * 3600000;
-      const rs = new Set(recentSprint.filter(r => r.t > cutoff).map(r => r.id));
-      return allErrs.filter(e => !rs.has(e.id));
-    };
-    let errs = poolFor(72);
-    if (errs.length < 15) errs = poolFor(24);
+    const correctCutoff = now - 48 * 3600000;
+    const recentCutoff = now - 72 * 3600000;
+    const recentCorrectSet = new Set(
+      Object.entries(sprintCorrect)
+        .filter(([id, r]) => r.ok && r.t > correctCutoff)
+        .map(([id]) => id)
+    );
+    const recentSet = new Set(recentSprint.filter(r => r.t > recentCutoff).map(r => r.id));
+    // 第一层：排除近期答对 + 近期出现过
+    let errs = allErrs.filter(e => !recentCorrectSet.has(e.id) && !recentSet.has(e.id));
+    // 第二层：只排除近期答对
+    if (errs.length < 15) errs = allErrs.filter(e => !recentCorrectSet.has(e.id));
+    // 第三层：全量
     if (errs.length < 15) errs = allErrs;
     const backlog = errs.filter(e => now - new Date(e.lastWrong).getTime() > D14);
     const rest = errs.filter(e => now - new Date(e.lastWrong).getTime() <= D14);
@@ -605,11 +612,12 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     store.set("ep_sprint_recent", recentSprint.filter(r => r.t > now - 72 * 3600000).concat(served));
     const items = pool.slice(0, 15).map((e, i) => {
       const useFix = i % 2 === 0;
+      const base = { eid: e.id };
       return useFix
-        ? { q: `冲刺·改错：❌ <span style="color:var(--serious)">${e.wrong}</span><br>📌 ${e.sc || ""}`,
-            a: `⭐ ${e.right}`, notes: [e.note] }
-        : { q: `冲刺·翻译：用英文表达<br><b>${e.sc || e.wrong}</b>`,
-            a: `⭐ ${e.right}`, notes: [e.note] };
+        ? Object.assign(base, { q: `冲刺·改错：❌ <span style="color:var(--serious)">${e.wrong}</span><br>📌 ${e.sc || ""}`,
+            a: `⭐ ${e.right}`, notes: [e.note] })
+        : Object.assign(base, { q: `冲刺·翻译：用英文表达<br><b>${e.sc || e.wrong}</b>`,
+            a: `⭐ ${e.right}`, notes: [e.note] });
     });
     return { date: todayStr() + "-sprint", weekday: "冲刺", type: "🏃 假日冲刺", items };
   }
@@ -785,6 +793,14 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       const dp = $("#digestPrev"), dn = $("#digestNext");
       if (dp) dp.onclick = () => { window.__digestIdx = Math.min((window.__digestIdx || 0) + 1, (D.dailyDigest || []).length - 1); renderToday(); const det = $("#tab-today details"); if (det) det.open = true; };
       if (dn) dn.onclick = () => { window.__digestIdx = Math.max((window.__digestIdx || 0) - 1, 0); renderToday(); const det = $("#tab-today details"); if (det) det.open = true; };
+      // 冲刺完成：记录答对/答错到 localStorage（下次冲刺优先排除近期答对的）
+      if (p.date.includes("-sprint") && p.items[0] && p.items[0].eid) {
+        const sc = store.get("ep_sprint_correct", {});
+        p.items.forEach((it, i) => {
+          if (it.eid) sc[it.eid] = { t: Date.now(), ok: rec.grades[i] === "ok" };
+        });
+        store.set("ep_sprint_correct", sc);
+      }
       // 完成后自动推送打卡（同步占位防并发重入；失败回滚标记，下次进入自动重试）
       if (localStorage.getItem("ep_github_token") && !pushedLog[p.date]) {
         pushedLog[p.date] = "pending";
@@ -1189,10 +1205,22 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
   function sampleFlash(n) {
     const pool = flashPool();
     if (!pool.length) return [];
-    // 权重抽样：错过次数越多权重越高（wrong × 2 + 1）
+    // 近期练习错误.boost：检查 errorBank 近7天 lastWrong 的条目，匹配到的短语权重×3
+    const now = Date.now(), D7 = 7 * 86400000;
+    const recentWrongText = (D.errorBank || [])
+      .filter(e => e.status !== "graduated" && now - new Date(e.lastWrong).getTime() < D7)
+      .map(e => ((e.wrong || "") + " " + (e.right || "")).toLowerCase())
+      .join(" | ");
+    const norm = t => (t || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
     const weighted = [];
     pool.forEach(p => {
-      const w = 1 + (((flashStore[p.id] || {}).wrong) || 0) * 2;
+      let w = 1 + (((flashStore[p.id] || {}).wrong) || 0) * 2;
+      // 近期错题里出现过的短语加权
+      const words = norm(p.en).split(" ").filter(w2 => w2.length > 2);
+      if (words.length >= 2) {
+        const key2 = words.slice(0, 3).join(" ");
+        if (recentWrongText.includes(key2)) w = w * 3;
+      }
       for (let i = 0; i < w; i++) weighted.push(p.id);
     });
     const out = [];
@@ -1828,7 +1856,7 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   const epb = $("#exportProgressBtn");
   if (epb) epb.onclick = () => {
     const data = {};
-    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack"].forEach(k => {
+    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack", "ep_sprint_correct"].forEach(k => {
       const v = localStorage.getItem(k);
       if (v) data[k] = v;
     });
