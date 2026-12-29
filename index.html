@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-29d"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-29e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1751,6 +1751,10 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     const reciteDoneCnt = Object.keys(reciteDone).length;
     const flashPool = (D.phrases || []).filter(p => !((flashStore[p.id] || {}).streak >= 2)).length;
     const flashGrad = (D.phrases || []).length - flashPool;
+    // 复习覆盖：data.js lastWrong + 冲刺本地触达记录（7天内）
+    const sprintTouch = store.get("ep_sprint_correct", {});
+    const sprintTouched = new Set(Object.entries(sprintTouch).filter(([, r]) => now - r.t <= D7).map(([id]) => id));
+    const coveredCnt = active.filter(e => now - new Date(e.lastWrong).getTime() <= D7 || sprintTouched.has(e.id)).length;
     const reviewHtml = `
       <div class="card" style="padding:16px; margin-bottom:14px;">
         <div style="font-size:15px; font-weight:700; margin-bottom:10px;">📊 复习进度</div>
@@ -1762,8 +1766,8 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
           </div>
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
             <div style="font-weight:600;">📖 复习覆盖（7天）</div>
-            <div><b style="color:var(--series);">${active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length}</b> / ${active.length}（${Math.round(active.filter(e => now - new Date(e.lastWrong).getTime() <= D7).length / Math.max(active.length, 1) * 100)}%）</div>
-            <div style="font-size:11px; color:var(--muted);">本周已触达 / 活跃错题</div>
+            <div><b style="color:var(--series);">${coveredCnt}</b> / ${active.length}（${Math.round(coveredCnt / Math.max(active.length, 1) * 100)}%）</div>
+            <div style="font-size:11px; color:var(--muted);">本周已触达（含冲刺）/ 活跃错题</div>
           </div>
           <div style="border:1px solid var(--border); border-radius:8px; padding:8px 10px;">
             <div style="font-weight:600;">活跃错题账龄</div>
