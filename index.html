@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-30"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-30c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -710,7 +710,10 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
 
   function backlogCount() {
     const now = Date.now(), D14 = 14 * 86400000;
-    return (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong && now - new Date(e.lastWrong).getTime() > D14).length;
+    // 冲刺近14天碰过的条目不算积压（本地记录，无需等 Claude 判定）
+    const st = store.get("ep_sprint_correct", {});
+    const touched = new Set(Object.entries(st).filter(([, r]) => now - r.t <= D14).map(([id]) => id));
+    return (D.errorBank || []).filter(e => e.status !== "graduated" && e.wrong && now - new Date(e.lastWrong).getTime() > D14 && !touched.has(e.id)).length;
   }
 
   function renderToday() {
@@ -1279,11 +1282,11 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     const cutoff = Date.now() - 12 * 3600000;
     const seenOk = new Set(Object.entries(seen).filter(([, r]) => r.ok && r.t > cutoff).map(([id]) => id));
     const fresh = pool.filter(p => !seenOk.has(p.id));
-    const usePool = fresh.length >= Math.min(10, pool.length) ? fresh : pool;
+    const usePool = fresh.length >= Math.min(30, pool.length) ? fresh : pool;
     const weighted = [];
     usePool.forEach(p => { const w = 1 + (((flashStore[p.id] || {}).wrong) || 0) * 2; for (let i = 0; i < w; i++) weighted.push(p.id); });
     const out = [];
-    while (out.length < Math.min(10, usePool.length) && weighted.length) {
+    while (out.length < Math.min(30, usePool.length) && weighted.length) {
       const pick = weighted[Math.floor(Math.random() * weighted.length)];
       if (!out.includes(pick)) out.push(pick);
       else for (let i = weighted.length - 1; i >= 0; i--) if (weighted[i] === pick) weighted.splice(i, 1);
@@ -1304,7 +1307,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           <div style="font-size:18px; font-weight:700; margin:6px 0;">随手练 · 词组闪卡</div>
           <div class="muted" style="font-size:13px; line-height:1.8;">
             看中文 → 心里说出英文短语 → 点卡片翻面对答案<br>
-            不打字，一轮 10 张，随时来随时走<br>
+            不打字，一轮 30 张，随时来随时走<br>
             连续两轮"认识"的短语自动毕业
           </div>
           <div class="done-chips" style="margin:12px 0;">
@@ -1313,7 +1316,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             <span>📦 总计 <b>${total}</b></span>
           </div>
           ${pool.length
-            ? `<button class="btn" id="flashStartBtn" style="font-size:15px; padding:10px 28px;">开始一轮（${Math.min(10, pool.length)} 张）</button>`
+            ? `<button class="btn" id="flashStartBtn" style="font-size:15px; padding:10px 28px;">开始一轮（${Math.min(30, pool.length)} 张）</button>`
             : `<div class="muted">🎉 全部毕业了！等 Claude 补充新卡片。</div>`}
         </div>
         <div class="card" style="padding:12px; margin-top:10px;">
@@ -1782,7 +1785,14 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
     const active = errs.filter(e => e.status !== "graduated");
     const grad = errs.filter(e => e.status === "graduated");
     const now = Date.now(), D3 = 3 * 86400000, D7 = 7 * 86400000, D14 = 14 * 86400000;
-    const ageOf = e => now - new Date(e.lastWrong).getTime();
+    // 有效触达时间：data.js lastWrong 和本地冲刺记录取最近
+    const stAll = store.get("ep_sprint_correct", {});
+    const stTime = id => { const r = stAll[id]; return r ? r.t : 0; };
+    const ageOf = e => {
+      const dAge = now - new Date(e.lastWrong).getTime();
+      const sT = stTime(e.id);
+      return sT ? Math.min(dAge, now - sT) : dAge;
+    };
     const a3 = active.filter(e => ageOf(e) <= D3).length;
     const a7 = active.filter(e => ageOf(e) > D3 && ageOf(e) <= D7).length;
     const a14 = active.filter(e => ageOf(e) > D7 && ageOf(e) <= D14).length;
