@@ -2266,6 +2266,13 @@ const PRACTICE_DATA = {
   // ============ 笔记库（按场景） ============
   // ============ 随手练词组闪卡（连续两轮"认识"毕业） ============
   phrases: [
+    { id: "keep-company", en: "keep her company", zh: "陪她 / 陪伴", note: "陪人=keep sb company（不是 accompany her 也可以但更正式）" },
+    { id: "muscle-definition", en: "muscle definition", zh: "肌肉线条", note: "线条清晰 = clear/sharp definition" },
+    { id: "put-on-weight", en: "put on weight", zh: "发胖了", note: "比 fatter 更礼貌自然；减重 lose weight" },
+    { id: "out-of-shape", en: "out of shape", zh: "身体走形 / 状态差", note: "反义 in shape" },
+    { id: "low-calorie", en: "low-calorie / low in calories", zh: "低卡", note: "不是 in a low calorie" },
+    { id: "course-of-treatment", en: "course of treatment", zh: "疗程", note: "完成疗程 finish the course of treatment" },
+
     { id: "ask-for-help-ph", zh: "向某人求助", en: "ask someone for help", tip: "ask + 人 + for + help，for 夹在中间", tags: "工作" },
     { id: "run-into-ph", zh: "（意外）遇到问题", en: "run into a problem", tip: "run into = 偶然碰上", tags: "工作" },
     { id: "be-on-call-ph", zh: "随时待命", en: "be on call", tip: "医生/运维值班待命", tags: "工作" },
@@ -2395,6 +2402,22 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-30", correct: [
+        { en: "squeeze in some time", note: "题包→口语自然迁移" },
+        { en: "cleared up（说奶奶的病）", note: "错题本词汇跨场景复用" },
+        { en: "work overtime / keep a good figure", note: "稳定" }
+      ], errors: [
+        { orig: "keep a company her（现场挣扎）", fix: "keep her company", note: "陪伴核心表达——已入短语库" },
+        { orig: "muscle figures are not very clear", fix: "muscle definition isn't as clear", note: "线条=definition" },
+        { orig: "I'm a little fatter", fix: "I've put on a little weight", note: "fatter 太 harsh" },
+        { orig: "un-exercise（造词）", fix: "out of shape", note: "走形=out of shape" },
+        { orig: "I need to departure", fix: "I need to leave / depart", note: "departure 是名词" },
+        { orig: "haven't start", fix: "haven't started", note: "完成时+过去分词" },
+        { orig: "restaurant who serves", fix: "restaurant that serves", note: "物用 that 不用 who" }
+      ], expressions: [
+        { en: "keep sb company", zh: "陪伴（口语首选）" },
+        { en: "course of treatment", zh: "疗程" }
+      ] },
     { date: "2026-12-29", correct: [
         { en: "the return window is almost closed", note: "挑错漏检但冲刺产出正确" },
         { en: "i like reading several pages of a book before bed", note: "同上：挑错漏检、冲刺对了" },
