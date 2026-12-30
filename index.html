@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-29e"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-30"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -559,6 +559,22 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
 
   // 开始冲刺：生成题包 + 清除旧进度 + 跳转
   // 冲刺错题重练：从 localStorage 读取持久化的冲刺错题，进入重练流程
+  // 冲刺结果统一记录：ok 进 7 天冷却名单，非 ok 进错题重练（手动评级和自动评级共用）
+  function recordSprintResult(p, it, grade) {
+    if (!p || !p.date || !p.date.includes("-sprint") || !it || !it.eid) return;
+    const sc = store.get("ep_sprint_correct", {});
+    sc[it.eid] = { t: Date.now(), ok: grade === "ok" };
+    store.set("ep_sprint_correct", sc);
+    const sw = store.get("ep_sprint_wrong", {});
+    if (grade !== "ok") {
+      if (!sw[it.eid] || !sw[it.eid].q) sw[it.eid] = { q: it.q, a: it.a, notes: it.notes || [], eid: it.eid, t: Date.now() };
+      else sw[it.eid].t = Date.now();
+    } else {
+      delete sw[it.eid];
+    }
+    store.set("ep_sprint_wrong", sw);
+  }
+
   function startSprintWrongRedo() {
     const sw = store.get("ep_sprint_wrong", {});
     const entries = Object.values(sw || {});
@@ -1186,19 +1202,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date] = progress[p.date] || { answers: [], grades: [] };
         progress[p.date].grades[i] = btn.dataset.g;
         store.set("ep_progress", progress);
-        // 冲刺题：即时记录 + 答错的持久化存储（供错题重练）
-        if (p.date.includes("-sprint") && it.eid) {
-          const sc = store.get("ep_sprint_correct", {});
-          sc[it.eid] = { t: Date.now(), ok: btn.dataset.g === "ok" };
-          store.set("ep_sprint_correct", sc);
-          const sw = store.get("ep_sprint_wrong", {});
-          if (btn.dataset.g !== "ok") {
-            sw[it.eid] = { q: it.q, a: it.a, notes: it.notes || [], eid: it.eid, t: Date.now() };
-          } else {
-            delete sw[it.eid];  // 答对了就移出错题重练
-          }
-          store.set("ep_sprint_wrong", sw);
-        }
+        // 冲刺题：手动评级也走统一记录
+        recordSprintResult(p, it, btn.dataset.g);
         $$(".grade-btn", zone).forEach(b => b.classList.toggle("picked", b === btn));
       };
     });
@@ -1207,6 +1212,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         progress[p.date].grades[i] = analysis.recommend;  // 点下一题时才落默认评级
         bumpActivity();
         store.set("ep_progress", progress);
+        // 冲刺题：自动评级也记录（修复点"下一题"时不进冷却名单的bug）
+        recordSprintResult(p, it, analysis.recommend);
       }
       revealed = false;
       if (i + 1 < p.items.length) { qi = i + 1; renderToday(); }
@@ -1266,9 +1273,12 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
     return out;
   }
   function startFlashRound() {
-    const last = store.get("ep_flash_recent", []);
     const pool = flashPool();
-    const fresh = pool.filter(p => !last.includes(p.id));
+    // 12h 去重：近期答"认识"的（未毕业）排除，答"没记住"的允许再出现
+    const seen = store.get("ep_flash_seen", {});
+    const cutoff = Date.now() - 12 * 3600000;
+    const seenOk = new Set(Object.entries(seen).filter(([, r]) => r.ok && r.t > cutoff).map(([id]) => id));
+    const fresh = pool.filter(p => !seenOk.has(p.id));
     const usePool = fresh.length >= Math.min(10, pool.length) ? fresh : pool;
     const weighted = [];
     usePool.forEach(p => { const w = 1 + (((flashStore[p.id] || {}).wrong) || 0) * 2; for (let i = 0; i < w; i++) weighted.push(p.id); });
@@ -1278,7 +1288,6 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       if (!out.includes(pick)) out.push(pick);
       else for (let i = weighted.length - 1; i >= 0; i--) if (weighted[i] === pick) weighted.splice(i, 1);
     }
-    store.set("ep_flash_recent", out);
     flashState = { queue: out, revealed: false, right: 0, relearned: 0, fail: 0, failedIds: {} };
     renderFlash();
   }
@@ -1306,8 +1315,36 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           ${pool.length
             ? `<button class="btn" id="flashStartBtn" style="font-size:15px; padding:10px 28px;">开始一轮（${Math.min(10, pool.length)} 张）</button>`
             : `<div class="muted">🎉 全部毕业了！等 Claude 补充新卡片。</div>`}
+        </div>
+        <div class="card" style="padding:12px; margin-top:10px;">
+          <div style="font-size:13px; font-weight:600; margin-bottom:8px;">🔍 查表达（忘了怎么说？搜中英文）</div>
+          <input id="flashSearchBox" placeholder="如：干呕 / 拖延 / drift off ..." style="width:100%; padding:8px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-1); color:var(--ink); font-size:14px; box-sizing:border-box;">
+          <div id="flashSearchResult" style="margin-top:8px;"></div>
         </div>`;
       const b = $("#flashStartBtn"); if (b) b.onclick = startFlashRound;
+      const sb = $("#flashSearchBox");
+      if (sb) {
+        sb.oninput = () => {
+          const q = sb.value.trim().toLowerCase();
+          const res = $("#flashSearchResult");
+          if (!q) { res.innerHTML = ""; return; }
+          const hits = [];
+          (D.phrases || []).forEach(p => {
+            if ((p.zh || "").toLowerCase().includes(q) || (p.en || "").toLowerCase().includes(q)) hits.push({ type: "短语", en: p.en, zh: p.zh, note: p.note || "" });
+          });
+          (D.errorBank || []).forEach(e => {
+            if (e.status === "graduated") return;
+            const hay = ((e.sc || "") + (e.wrong || "") + (e.right || "") + (e.note || "")).toLowerCase();
+            if (hay.includes(q)) hits.push({ type: "错题", en: e.right, zh: e.sc, note: e.note || "" });
+          });
+          (D.recite || []).forEach(g => g.items.forEach(it => {
+            if (((it.zh || "") + (it.right || "")).toLowerCase().includes(q)) hits.push({ type: "必背句", en: it.right, zh: it.zh, note: "" });
+          }));
+          res.innerHTML = hits.length
+            ? hits.slice(0, 12).map(x2 => `<div style="padding:6px 0; border-bottom:1px dashed var(--grid); font-size:13px;"><span style="font-size:11px; color:var(--series); border:1px solid var(--grid); border-radius:4px; padding:0 5px; margin-right:6px;">${x2.type}</span><b>${x2.en}</b>${x2.zh ? ` <span style="color:var(--muted);">—— ${x2.zh}</span>` : ""}${x2.note ? `<div style="font-size:11.5px; color:var(--muted); margin:2px 0 0 4px;">${x2.note}</div>` : ""}</div>`).join("")
+            : `<div class="muted" style="font-size:12.5px;">没找到——告诉 Claude，这个表达值得入库</div>`;
+        };
+      }
       return;
     }
 
@@ -1380,6 +1417,10 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
           flashState.queue.push(card.id); // 没记住 → 排到本轮末尾再考一次
         }
         flashStore[card.id] = rec; saveFlash();
+        // 12h 去重记录：认识的 12h 内不再出，没记住的可以继续出现
+        const fr = store.get("ep_flash_seen", {});
+        fr[card.id] = { t: Date.now(), ok: btn.dataset.g === "ok" };
+        store.set("ep_flash_seen", fr);
         flashState.queue.shift(); flashState.revealed = false;
         renderFlash();
       };
@@ -1894,16 +1935,36 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
   const epb = $("#exportProgressBtn");
   if (epb) epb.onclick = () => {
     const data = {};
-    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_sprint_pack", "ep_sprint_correct", "ep_sprint_wrong"].forEach(k => {
+    ["ep_progress", "ep_activity", "ep_recite", "ep_flash", "ep_pushed", "ep_recite_mode", "ep_recite_hide", "ep_recite_day", "ep_sprint_recent", "ep_flash_recent", "ep_flash_seen", "ep_sprint_pack", "ep_sprint_correct", "ep_sprint_wrong"].forEach(k => {
       const v = localStorage.getItem(k);
       if (v) data[k] = v;
     });
     const json = JSON.stringify(data);
     const box = $("#syncBox");
-    if (box) { box.value = json; box.focus(); box.select(); }
-    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json); } catch (e) {}
+    if (box) {
+      box.value = json;
+      box.readOnly = true;
+      // 兼容 iOS/安卓的选中文本
+      try { box.setSelectionRange(0, json.length); } catch (e) { box.select(); }
+    }
     const st = $("#syncStatus");
-    if (st) st.textContent = "✅ 已生成（" + json.length + " 字符）并尝试复制。把这段文字发到另一台设备，粘贴后在那边点导入。";
+    // 手机端：clipboard API 常被限制，用 execCommand 兜底
+    const doCopy = () => {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(json).then(() => {
+            if (st) st.textContent = "✅ 已复制到剪贴板（" + json.length + " 字符）。直接粘贴到微信发给自己即可。";
+          }, () => {
+            if (box) { box.focus(); box.select(); document.execCommand("copy"); }
+            if (st) st.textContent = "✅ 已生成。长按文本框可全选复制，发到另一台设备后粘贴点导入。";
+          });
+          return;
+        }
+      } catch (e) {}
+      if (box) { box.focus(); box.select(); try { document.execCommand("copy"); } catch (e) {} }
+      if (st) st.textContent = "✅ 已生成。长按文本框可全选复制，发到另一台设备后粘贴点导入。";
+    };
+    doCopy();
   };
   const ipb = $("#importProgressBtn");
   if (ipb) ipb.onclick = () => {
