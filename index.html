@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-30c"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2026-12-31b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -646,6 +646,25 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         : Object.assign(base, { q: `冲刺·翻译：用英文表达<br><b>${e.sc || e.wrong}</b>`,
             a: `⭐ ${e.right}`, notes: [e.note] });
     });
+    // 错题不足 15 题时从短语库补位（未毕业短语 → 翻译题，把认识级推向产出级）
+    if (items.length < 15) {
+      const phrasePool = (D.phrases || []).filter(p2 => {
+        if (!p2.zh || !p2.en) return false;
+        const fs = flashStore[p2.id] || {};
+        if (fs.streak >= 2) return false; // 已毕业
+        const pid = "phrase:" + p2.id;
+        return !recentCorrectSet.has(pid) && !recentSet.has(pid);
+      });
+      phrasePool.sort(() => Math.random() - 0.5);
+      phrasePool.slice(0, 15 - items.length).forEach(p2 => {
+        const pid = "phrase:" + p2.id;
+        served.push({ id: pid, t: now });
+        items.push({ eid: pid,
+          q: `冲刺·短语：用英文表达<br><b>${p2.zh}</b>`,
+          a: `⭐ ${p2.en}`, notes: [p2.note || ""] });
+      });
+      store.set("ep_sprint_recent", recentSprint.filter(r => r.t > now - 72 * 3600000).concat(served));
+    }
     return { date: todayStr() + "-sprint", weekday: "冲刺", type: "🏃 假日冲刺", items };
   }
 
