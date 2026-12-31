@@ -2,7 +2,7 @@
 // 修改这里，网站刷新即可看到最新内容
 const PRACTICE_DATA = {
 
-  updatedAt: "2026-12-30",
+  updatedAt: "2026-12-31",
 
   // ============ 每日题包（按日期） ============
   packs: [
@@ -2097,15 +2097,21 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "tissue-plural", category: "词汇", sc: "客房清洁忘了放纸巾", wrong: "The housekeeping has forgot to left tissue in my room", right: "Housekeeping has forgotten to leave tissues in my room", note: "tissue 纸巾可数要加 s；has forgot→forgotten 过去分词；to left→to leave", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
+    { id: "phrase-vs-phase", category: "词汇", sc: "项目收尾阶段", wrong: "The project is in the wrap-up phrase", right: "The project is in the wrap-up phase", note: "阶段=phase；短语=phrase（发音相同拼写差一个字母）", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
+    { id: "scenario-vs-solution", category: "词汇", sc: "方案已敲定可以回家了", wrong: "The scenario has been finalized and I can go back home", right: "The proposal has been finalized and I can go back home", note: "方案=proposal/solution；scenario=场景", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
+    { id: "catch-up-speed", category: "固定搭配", sc: "新同事尽快熟悉业务", wrong: "The new colleague needs to catch up to the speed with the business", right: "The new colleague needs to get up to speed with the business", note: "get up to speed（熟悉情况）固定搭配，不是 catch up to the speed", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
+    { id: "how-long-until", category: "语法", sc: "咳嗽多久能好", wrong: "I'm not sure how long my cough clears up", right: "I'm not sure how long until my cough clears up", note: "how long + until + 从句；直接 how long + 句子结构不完整", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
+    { id: "do-me-good", category: "固定搭配", sc: "这对我的身体好", wrong: "It will do my good", right: "It will do me good", note: "do sb good 对某人有好处（人间接宾语，不是 my good）——来自随手记", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
     { id: "worry-worried", category: "语法", sc: "担心胜任不了新项目", wrong: "i m worry about that i couldn't handle the new project", right: "I'm worried that I might not handle the new project well", note: "worried 形容词（worry 是动词但一般说 I worry 或 I'm worried）；about that → that", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "scream-cream", category: "词汇", sc: "在脚趾上涂药膏", wrong: "I put scream on my toe", right: "I put some cream on my toe", note: "cream 药膏/乳霜；scream 是尖叫——拼写差一个字母", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "feedback-verb", category: "语法", sc: "把纸巾的事告知前台", wrong: "I feedback the front desk about the tissue", right: "I let the front desk know about the tissues", note: "feedback 不是动词；告知用 let sb know / tell sb", wrongCount: 1, lastWrong: "2026-12-26", status: "active" },
     { id: "make-relaxed", category: "语法", sc: "泰国总让人放松", wrong: "Thailand can always make people to be relaxed", right: "Thailand always makes people feel relaxed", note: "make sb do 不加 to（make people feel relaxed）；三单 makes", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "talk-about", category: "介词", sc: "聊出差安排", wrong: "We are talking the business trip arrangements", right: "We are talking about the business trip arrangements", note: "talk 后接宾语必须带 about（talk about sth）", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "can-healed-modal", category: "语法", sc: "咳嗽多久能完全好", wrong: "How long the cough can healed completely", right: "How long until my cough clears up completely", note: "情态动词后必须动词原形（can heal 不是 can healed）；疑问句要倒装——How long until...? / How long will it take...?", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
-    { id: "bother-vs-bored", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little", note: "被打扰的烦 = bother（it's bothering me / annoyed）；bored = 无聊（人感受）——同族第5次混淆", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
+    { id: "bother-vs-bored", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "I feel a little bored with the next room's noise", right: "The noise from the next room is bothering me a little", note: "被打扰的烦 = bother（it's bothering me / annoyed）；bored = 无聊（人感受）——同族第5次混淆", wrongCount: 2, lastWrong: "2026-12-30", status: "active" },
     { id: "see-how-it-goes", category: "句式", sc: "咳嗽观察到明天再说", wrong: "I keep the cough observing for tomorrow", right: "I'll see how it goes tomorrow", note: "观察病情/事态走向 = see how it goes（万能口语）；同族 let's wait and see；keep an eye on it = 留意", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
-    { id: "symptoms-tense", category: "语法", sc: "感冒症状几乎消失", wrong: "My cold almost clears up", right: "My cold has almost cleared up", note: "描述症状已消失到某程度用现在完成时（has almost cleared up / is almost gone）；clear up 选词正确但时态错", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
+    { id: "symptoms-tense", category: "语法", sc: "感冒症状几乎消失", wrong: "My cold almost clears up", right: "My cold has almost cleared up", note: "描述症状已消失到某程度用现在完成时（has almost cleared up / is almost gone）；clear up 选词正确但时态错", wrongCount: 2, lastWrong: "2026-12-30", status: "active" },
     { id: "at-my-own-pace", category: "搭配", sc: "厚书按自己节奏读", wrong: "I will read the thick book as my rhythm", right: "I'll read it at my own pace", note: "按自己节奏 = at my own pace（固定搭配）；as my rhythm 是中式直译", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
     { id: "date-meetup", category: "词汇", sc: "约老同学吃晚饭", wrong: "I also date one of my classmates to have dinner together", right: "I'm also meeting up with a classmate for dinner", note: "date = 恋爱约会！朋友见面用 meet up with / have dinner with", wrongCount: 1, lastWrong: "2026-12-21", status: "active" },
     { id: "too-much-my", category: "语法", sc: "白天还没消耗多少精力", wrong: "I haven't spent too much my energy in the daylight", right: "I haven't spent much energy during the day", note: "too much 后不能直接跟 my（too much OF my energy）；否定句里 much 单独用=没多少；in the daylight → during the day", wrongCount: 1, lastWrong: "2026-12-23", status: "active" },
@@ -2138,12 +2144,10 @@ const PRACTICE_DATA = {
     { id: "worth-it", category: "语法", sc: "少拿补贴但陪家人值得", wrong: "I think it's worth", right: "I think it's worth it", note: "worth 后必须有 it：it's worth it（12-24~27 冲刺多次写 it worth it 漏 is）", wrongCount: 2, lastWrong: "2026-12-29", status: "active" },
     { id: "have-headache", category: "搭配", sc: "锻炼时有点头疼恶心", wrong: "I feel a little headache", right: "I have a slight headache", note: "症状用 have：have a headache / have a cough / have a fever——feel 后只接形容词（feel dizzy/nauseous）", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
     { id: "whether-lunch", category: "中式直译", sc: "干呕不分午饭晚饭时段", wrong: "It happens whether from the lunch or the dinner", right: "It happens whether I go there for lunch or dinner", note: "whether 后接完整从句（whether I...or...），不能直译「无论是午饭还是晚饭」的名词并列", wrongCount: 1, lastWrong: "2026-12-08", status: "active" },
-    { id: "been-disappeared", category: "语法", sc: "描述感冒症状几乎消失", wrong: "most of my symptoms has been disappeared completely", right: "most of my symptoms have disappeared completely", note: "disappear 是不及物动词不能加被动 been；主语复数用 have——两个错误叠一句", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
     { id: "cant-sure", category: "语法", sc: "不确定感冒是否痊愈", wrong: "I can't sure my problem has healed completely", right: "I'm not sure I've fully recovered", note: "can't 后接动词原形，不能接形容词 sure——用 I'm not sure 或 I can't be sure", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
     { id: "cough-clears-up", category: "词汇", sc: "咳嗽多久能完全好", wrong: "when my cough can heal completely", right: "how long until my cough clears up", note: "咳嗽好转 clears up；dry heaving 干呕（12-26 冲刺写成 dry dreaming——中文直译乱造）", wrongCount: 1, lastWrong: "2026-12-29", status: "active" },
     { id: "have-a-cough", category: "搭配", sc: "还有点咳嗽时是否恢复锻炼", wrong: "when I'm still feel a little cough", right: "when I still have a slight cough", note: "咳嗽是 have a cough（I'm still a little cough ✗）；feel 只接形容词", wrongCount: 2, lastWrong: "2026-12-17", status: "active" },
     { id: "temp-drop", category: "中式直译", sc: "明天温度大降", wrong: "there is a big amount of the decrease on the temperature tomorrow", right: "the temperature will drop a lot tomorrow", note: "长难句绕圈典型：大降就是 drop a lot——先想核心事件（温度降）再组句", wrongCount: 1, lastWrong: "2026-12-07", status: "active" },
-    { id: "bored-bother", category: "词汇", sc: "隔壁噪音让我有点烦", wrong: "It's noisy for my next room which makes me much bored", right: "There's some noise from the next room, and it's bothering me a little", note: "烦（被打扰）用 bother：it's bothering me；bored 是无聊。much 也不能修饰原级形容词", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
     { id: "at-pace", category: "介词", sc: "厚书按自己节奏读", wrong: "I need to read it on my own pace", right: "I'll read it at my own pace", note: "按自己节奏用 at my own pace", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "need-to-do", category: "语法", sc: "增肌期需要摄入更多营养", wrong: "I m in the muscle growth stage and need get more nutritions", right: "I'm trying to build muscle, so I need to get more nutrition", note: "need 后接 to do（need get ✗）；nutrition 不可数不加 s；增肌说 trying to build muscle 不堆名词", wrongCount: 2, lastWrong: "2026-12-24", status: "active" },
     { id: "handle-with", category: "介词", sc: "同事休假后独自处理工作", wrong: "I need to handle with my work", right: "I need to handle my work on my own", note: "handle 是及物动词直接跟宾语，不加 with", wrongCount: 1, lastWrong: "2026-12-06", status: "active" },
@@ -2157,7 +2161,7 @@ const PRACTICE_DATA = {
     { id: "near-nearby", category: "介词", sc: "朋友住在芭提雅附近", wrong: "He live in a country side, nearby the Pattaya", right: "He lives in the countryside near Pattaya", note: "near 可作介词（near Pattaya ✓）或动词（nearing the end ✓）；nearby 永远不是介词也不是动词——只有形容词和副词。你想写 nearby the XX 时，改用 near the XX。口诀：动词后要介词连接地点（lives NEAR Pattaya），nearby 只能修饰名词或独立用", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "smooth-soothe", category: "词汇", sc: "喝水缓解嗓子不适", wrong: "I hope the water can smooth my throat well", right: "I hope it helps soothe my throat", note: "缓解（喉咙）用 soothe；smooth 是光滑", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
     { id: "ate-full", category: "中式直译", sc: "午饭吃得很饱", wrong: "I ate a little full", right: "I'm quite full / I ate a lot and I'm full", note: "饱是状态 be full / feel full：I ate a little full ✗、help me get full → help me feel full", wrongCount: 1, lastWrong: "2026-12-05", status: "active" },
-    { id: "might-not-able", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team might not able to take over", right: "The client's IT team might not be able to take over", note: "might not 后必须带 be：might not be able to（able 是形容词）", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
+    { id: "might-not-able", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team might not able to take over", right: "The client's IT team might not be able to take over", note: "might not 后必须带 be：might not be able to（able 是形容词）", wrongCount: 2, lastWrong: "2026-12-30", status: "active" },
     { id: "traveling-plan", category: "中式直译", sc: "和泰国朋友商量旅行计划", wrong: "discussing the traveling plan with my friend", right: "discussing the plans with my friends", note: "旅行计划 = travel plans / the plans（travel 不加 ing）；朋友泛指复数 friends", wrongCount: 1, lastWrong: "2026-12-04", status: "active" },
     { id: "on-subway", category: "介词", sc: "在地铁上听播客", wrong: "I ran out of my phone data in the subway", right: "I ran out of mobile data on the subway", note: "交通工具用 on：on THE subway（定冠词 the 别丢，12-05 写成 on subway）；小汽车 in the car", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
     { id: "busying-with", category: "中式直译", sc: "问对方最近在忙什么", wrong: "what are you busying with recently", right: "What have you been up to lately? / What's keeping you busy?", note: "busy 是形容词不能加 ing 变动词；最近在忙什么 = what have you been up to", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
@@ -2165,7 +2169,6 @@ const PRACTICE_DATA = {
     { id: "backshift-could", category: "语法", sc: "主管今天来告诉我可以休假", wrong: "he told me I can take some days off", right: "he told me I could take a few days off", note: "转述时态回退 can→could：12-04 口语复发、12-06 周赛修正正确（识别固化，产出观察中）", wrongCount: 2, lastWrong: "2026-12-04", status: "active" },
     { id: "discuss-communicate", category: "搭配", sc: "和在泰国定居的朋友商量行程", wrong: "I'm still communicating the schedule with my friends", right: "I'm still discussing the plans with my friends", note: "商量某事用 discuss sth with sb（直接及物）；communicate 偏传达信息（communicate sth to sb）；另外长期居住状态用 who live 而非 who have been living", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
     { id: "abroad-order", category: "语法", sc: "这次出国旅行的行程", wrong: "the schedule for this abroad trip", right: "the schedule for my trip abroad", note: "abroad 是副词，放在名词后面：my trip abroad / my friend abroad——与 foreign friends（形容词前置）区分", wrongCount: 1, lastWrong: "2026-12-01", status: "active" },
-    { id: "seems-that", category: "语法", sc: "客户IT团队可能接不了手", wrong: "The client's IT team seems that they can't take over", right: "It seems that the client's IT team might not be able to take over", note: "seems that 的主语必须是 it：It seems that... 或改用 might not be able to 直接说", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
     { id: "postpone-passive", category: "语法", sc: "新项目被推迟了", wrong: "the new project which has been negotiating will delay", right: "the new project we've been negotiating with the clients has been postponed", note: "①项目被推迟用被动 has been postponed（will delay 是主动）②项目不会自己谈判，主语要换人：we've been negotiating；搁置也可说 has been put on hold", wrongCount: 1, lastWrong: "2026-11-30", status: "active" },
     { id: "accompany-with", category: "中式直译", sc: "休假回家陪家人", wrong: "go back home to accompany with my parents", right: "go home to spend time with my parents and grandparents", note: "陪家人用 spend time with / keep her company（GPT 也给了这个建议）；accompany 不加 with 且偏正式——第三次复发", wrongCount: 3, lastWrong: "2026-12-23", status: "active" },
     { id: "for-the-bed", category: "语法", sc: "睡前准备", wrong: "get ready for the bed", right: "get ready for bed", note: "固定短语里 bed 不加 the：for bed / before bed", wrongCount: 1, lastWrong: "2026-12-30", status: "active" },
@@ -2266,6 +2269,18 @@ const PRACTICE_DATA = {
   // ============ 笔记库（按场景） ============
   // ============ 随手练词组闪卡（连续两轮"认识"毕业） ============
   phrases: [
+    { id: "make-out", en: "make out", zh: "亲热", note: "口语常用；注意和 make out（辨认出）区别" },
+    { id: "hover-over", en: "hover over", zh: "在某处盘旋 / 徘徊", note: "The drone hovered over the field" },
+    { id: "turn-down", en: "turn down", zh: "拒绝（提议/邀请）", note: "She turned down his offer" },
+    { id: "lose-to", en: "lose to sb", zh: "输给某人", note: "We lost to the other team" },
+    { id: "pick-up-phone", en: "pick up the phone", zh: "接电话", note: "反义 hang up 挂断" },
+    { id: "bathtub-tub", en: "tub", zh: "浴缸（bathtub 口语缩写）", note: "take a bath 泡澡" },
+    { id: "life-hack", en: "life hack", zh: "生活窍门", note: "hack 这里是巧妙捷径，不是黑客" },
+    { id: "nothing-much", en: "It's nothing much", zh: "没什么大不了的（自谦）", note: "回应夸奖：It's nothing / It's no big deal" },
+    { id: "honeymoon-phase", en: "honeymoon phase", zh: "蜜月期（引申：新关系/新工作的甜蜜期）", note: "We're still in the honeymoon phase of the new job" },
+    { id: "desperate-adj", en: "desperate", zh: "不顾一切的 / 极度渴望的", note: "desperate for sth / desperate to do" },
+    { id: "infiltrate-meddle", en: "meddle in / interfere with", zh: "插手（别人的事）", note: "随手记的 infiltrate 是渗透/潜入（军事），插手用 meddle" },
+
     { id: "keep-company", en: "keep her company", zh: "陪她 / 陪伴", note: "陪人=keep sb company（不是 accompany her 也可以但更正式）" },
     { id: "muscle-definition", en: "muscle definition", zh: "肌肉线条", note: "线条清晰 = clear/sharp definition" },
     { id: "put-on-weight", en: "put on weight", zh: "发胖了", note: "比 fatter 更礼貌自然；减重 lose weight" },
@@ -2402,6 +2417,20 @@ const PRACTICE_DATA = {
 
   // ============ 昨日判定速览（Claude 每日判定后同步，供当天复习） ============
   dailyDigest: [
+    { date: "2026-12-31", correct: [
+        { en: "I will see how it goes for my cough tomorrow", note: "see how it goes 稳定" },
+        { en: "The actual business doesn't always match the theory", note: "否定词序稳定" },
+        { en: "I'm building muscle, so I need to get more nutrition", note: "nutrition 不可数稳定" },
+        { en: "A user called to say that he ran into a system problem", note: "完整正确" }
+      ], errors: [
+        { orig: "has forgot to left tissue", fix: "has forgotten to leave tissues", note: "tissue 可数加 s；forgot→forgotten；to left→to leave（三个错误叠加）" },
+        { orig: "wrap-up phrase", fix: "wrap-up phase", note: "阶段=phase 短语=phrase，发音相同" },
+        { orig: "The scenario has been finalized", fix: "The proposal has been finalized", note: "方案=proposal 场景=scenario" },
+        { orig: "catch up to the speed", fix: "get up to speed", note: "固定搭配记整块" },
+        { orig: "how long my cough clears up", fix: "how long until my cough clears up", note: "缺 until" }
+      ], expressions: [
+        { en: "随手记判定 16 条已入库", zh: "11 条进闪卡 + 1 错题（do me good）+ 4 条认识级" }
+      ] },
     { date: "2026-12-30", correct: [
         { en: "squeeze in some time", note: "题包→口语自然迁移" },
         { en: "cleared up（说奶奶的病）", note: "错题本词汇跨场景复用" },

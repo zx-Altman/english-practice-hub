@@ -1714,7 +1714,14 @@ ${pending.map((n, i) => `#### ${i + 1}. ${n.en}
           ${todayItems.map(itemHtml).join("")}
         </div>
         ${poolCount > todayItems.length ? `<div class="muted" style="text-align:center; margin:10px 0; font-size:13px;">今天还想多背？还有 ${poolCount - todayItems.length} 句未毕业<br><button class="btn ghost" id="moreReciteBtn" style="margin:8px 0; font-size:13px;">🔄 再抽 5 句继续背</button> · <a href="#" id="gotoAllRecite" style="color:var(--series); font-weight:600;">查看全部句子</a></div>` : ""}`
-        : `<div class="card empty">🎉 必背句全部毕业了！<br>练习产生新的高频错误后，Claude 会补充新的必背句。</div>`;
+        : (poolCount > 0
+          ? `<div class="card" style="text-align:center; padding:26px 18px;">
+              <div style="font-size:34px;">✅</div>
+              <div style="font-size:16px; font-weight:700; margin:8px 0;">今天的 5 句已背完！</div>
+              <div class="muted" style="font-size:13px; margin-bottom:12px;">还有 ${poolCount} 句未毕业</div>
+              <button class="btn" id="moreReciteBtn" style="font-size:14px;">🔄 再抽 5 句继续背</button>
+            </div>`
+          : `<div class="card empty">🎉 必背句全部毕业了！<br>练习产生新的高频错误后，Claude 会补充新的必背句。</div>`);
     } else {
       body = `<div class="muted" style="margin-bottom:12px; font-size:13px">全部必背句浏览（勾选 = 已能脱口而出）</div>` +
         (D.recite || []).map((g, gi) => {
