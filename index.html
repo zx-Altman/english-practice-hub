@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2026-12-31b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2027-01-01"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -621,18 +621,27 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         .map(([id]) => id)
     );
     const recentSet = new Set(recentSprint.filter(r => r.t > recentCutoff).map(r => r.id));
-    // 第一层：排除近期答对 + 近期出现过
-    let errs = allErrs.filter(e => !recentCorrectSet.has(e.id) && !recentSet.has(e.id));
+    // 近期答错/半对的条目：不受72h去重限制（错题优先重现），且排在池子最前
+    const recentWrongSet = new Set(
+      Object.entries(sprintCorrect)
+        .filter(([id, r]) => !r.ok)
+        .map(([id]) => id)
+    );
+    // 第一层：排除近期答对 + 近期出现过（答错的除外）
+    let errs = allErrs.filter(e => !recentCorrectSet.has(e.id) && (!recentSet.has(e.id) || recentWrongSet.has(e.id)));
     // 第二层：只排除近期答对
     if (errs.length < 15) errs = allErrs.filter(e => !recentCorrectSet.has(e.id));
     // 第三层：全量
     if (errs.length < 15) errs = allErrs;
-    const backlog = errs.filter(e => now - new Date(e.lastWrong).getTime() > D14);
-    const rest = errs.filter(e => now - new Date(e.lastWrong).getTime() <= D14);
-    // 积压区随机打乱
+    const D3 = 3 * 86400000;
+    const justWrong = errs.filter(e => recentWrongSet.has(e.id) || (now - new Date(e.lastWrong).getTime() <= D3 && e.lastWrong >= "2026-12-28"));
+    const backlog = errs.filter(e => !justWrong.includes(e) && now - new Date(e.lastWrong).getTime() > D14);
+    const rest = errs.filter(e => !justWrong.includes(e) && !backlog.includes(e));
+    // 优先级：近期答错 → 积压 → 其余
+    justWrong.sort(() => Math.random() - 0.5);
     backlog.sort(() => Math.random() - 0.5);
     rest.sort(() => Math.random() - 0.5);
-    const pool = backlog.concat(rest);
+    const pool = justWrong.concat(backlog, rest);
     if (pool.length < 5) return null;
     // 记录本轮出的题（保留 72 小时记录）
     const served = pool.slice(0, 15).map(e => ({ id: e.id, t: now }));
@@ -801,7 +810,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             </div>
             <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:14px 0 6px;">
               ${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length > 0 ? `<button class="btn ghost" id="sprintWrongBtnDone" style="border-color:var(--serious); color:var(--serious);">🔄 冲刺错题重练（${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length} 题）</button>` : ""}
-              ${backlogCount() > 0 ? `<button class="btn" id="sprintBtnDone" style="background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
+              <button class="btn" id="sprintBtnDone" style="background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺</button>
               <button class="btn" id="pushGithubBtn">🚀 推送记录至 GitHub${pushedLog[p.date] && pushedLog[p.date] !== "pending" ? "（已推送，可重推）" : ""}</button>
               <button class="btn ghost" id="copyReportBtn">📋 复制练习报告</button>
               <button class="btn ghost" id="redoWrongBtn">🔄 错题重练（${p.items.filter(it => it.jw).length || rec.grades.filter(g => g === "bad" || g === "half").length} 题）</button>
@@ -888,7 +897,7 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
             <div class="bar"><i style="width:${qi / p.items.length * 100}%"></i></div>
           </div>
           ${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length > 0 ? `<button class="btn ghost" id="sprintWrongBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; border-color:var(--serious); color:var(--serious);">🔄 冲刺错题重练（${Object.keys(store.get("ep_sprint_wrong", {}) || {}).length} 题）</button>` : ""}
-          ${backlogCount() > 0 ? `<button class="btn" id="sprintBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺（${backlogCount()} 条积压）</button>` : ""}
+          <button class="btn" id="sprintBtn" style="padding:6px 14px; font-size:13px; margin-bottom:10px; background:linear-gradient(135deg, var(--series), #e8734a); color:white; border:none;">🏃 假日冲刺</button>
           ${p.items.some(x => x.jw) ? `<button class="btn ghost" id="redoWrongBtn2" style="padding:4px 12px; font-size:12px; margin-bottom:10px;">🔄 重练错题（${p.items.filter(x => x.jw).length} 题已判定）</button>` : ""}
           <div class="prompt">${it.q}${it.hint ? `<div style="margin-top:10px; font-size:13px; color:var(--series); background:var(--surface-1); border:1px dashed var(--grid); border-radius:8px; padding:8px 12px; display:inline-block;">🆕 新考点提示：${it.hint}</div>` : ""}</div>
           <textarea id="ansBox" placeholder="写下你的答案（练习记忆效果：先自己写，再对照）">${(rec.answers || [])[qi] || ""}</textarea>
