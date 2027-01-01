@@ -2098,6 +2098,7 @@ const PRACTICE_DATA = {
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
     { id: "drifted-off", category: "词汇", sc: "吃了感冒药迷迷糊糊睡着了", wrong: "I feel drifted after taking the medicine and go to sleep", right: "I drifted off after taking the cold medicine", note: "drifted off 迷迷糊糊睡着（无意识入睡）；不是 feel drifted", wrongCount: 2, lastWrong: "2027-01-01", status: "active" },
+    { id: "throat-sore", category: "语法", sc: "喉咙痛需要休息", wrong: "My throat sore, and i need to take it easy", right: "My throat feels sore, so I need to take it easy", note: "sore 是形容词缺系动词：throat IS/FEELS sore——口语+打字双重复发", wrongCount: 2, lastWrong: "2027-01-01", status: "active" },
     { id: "tissue-plural", category: "词汇", sc: "客房清洁忘了放纸巾", wrong: "The housekeeping has forgot to left tissue in my room", right: "Housekeeping has forgotten to leave tissues in my room", note: "tissue 纸巾可数要加 s；has forgot→forgotten 过去分词；to left→to leave", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
     { id: "phrase-vs-phase", category: "词汇", sc: "项目收尾阶段", wrong: "The project is in the wrap-up phrase", right: "The project is in the wrap-up phase", note: "阶段=phase；短语=phrase（发音相同拼写差一个字母）", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
     { id: "scenario-vs-solution", category: "词汇", sc: "方案已敲定可以回家了", wrong: "The scenario has been finalized and I can go back home", right: "The proposal has been finalized and I can go back home", note: "方案=proposal/solution；scenario=场景", wrongCount: 1, lastWrong: "2026-12-31", status: "active" },
