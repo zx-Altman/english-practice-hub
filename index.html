@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2027-01-02"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2027-01-02b"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -668,9 +668,16 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
       phrasePool.slice(0, 15 - items.length).forEach(p2 => {
         const pid = "phrase:" + p2.id;
         served.push({ id: pid, t: now });
-        items.push({ eid: pid,
-          q: `冲刺·短语：用英文表达<br><b>${p2.zh}</b>`,
-          a: `⭐ ${p2.en}`, notes: [p2.note || ""] });
+        // 优先用场景造句（sZh/sEn），没有句子数据的退回短语模式
+        if (p2.sZh && p2.sEn) {
+          items.push({ eid: pid,
+            q: `冲刺·造句：用英文表达<br><b>${p2.sZh}</b>`,
+            a: `⭐ ${p2.sEn}`, notes: [p2.note || ""] });
+        } else {
+          items.push({ eid: pid,
+            q: `冲刺·短语：用英文表达<br><b>${p2.zh}</b>`,
+            a: `⭐ ${p2.en}`, notes: [p2.note || ""] });
+        }
       });
       store.set("ep_sprint_recent", recentSprint.filter(r => r.t > now - 72 * 3600000).concat(served));
     }
