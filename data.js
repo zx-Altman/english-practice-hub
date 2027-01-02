@@ -2097,6 +2097,11 @@ const PRACTICE_DATA = {
   // status: active 活跃 | watching 观察中 | graduated 已毕业
   // 毕业标准：自由输出中自然用对 2 次
   errorBank: [
+    { id: "accident-spelling", category: "词汇", sc: "为应对意外多请一天假", wrong: "in case of accidence to take another day off", right: "take another day off in case of an accident", note: "accident（意外）不是 accidence；in case of + 名词放句尾更顺", wrongCount: 2, lastWrong: "2027-01-02", status: "active" },
+    { id: "celebrate-new-year", category: "词汇", sc: "约朋友一起跨年", wrong: "i invited my friend to go through the new year eve", right: "I invited my friends to celebrate New Year's Eve together", note: "跨年=celebrate New Year's Eve / ring in the New Year；go through 是经历（困难）", wrongCount: 1, lastWrong: "2027-01-02", status: "active" },
+    { id: "address-concerns", category: "固定搭配", sc: "顾问要解决客户的顾虑", wrong: "you need to solve the client's concerns", right: "you need to address the client's concerns", note: "搭配：address concerns（处理顾虑）；solve 搭配 problem", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
+    { id: "help-me-do", category: "语法", sc: "我用 AI 帮我分析方案", wrong: "I can use the AI to help me to analyze the solutions", right: "I can use AI to help me analyze the solutions", note: "help sb (to) do——口语不加 to 更自然；AI 前通常不加 the", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
+    { id: "back-to-home", category: "介词", sc: "同事们都回家了", wrong: "my colleagues have gone back their home", right: "my colleagues have gone back to their homes", note: "back 后接地点必须带 to（go back to）", wrongCount: 1, lastWrong: "2026-12-24", status: "active" },
     { id: "invite-appoint", category: "词汇", sc: "前同事约我吃午饭", wrong: "one of my former colleague appointed me to have lunch", right: "A former colleague invited me to have lunch", note: "appoint=任命官员！约人=invite / make plans——12-28口语与1-1口语两次出现", wrongCount: 2, lastWrong: "2027-01-01", status: "active" },
     { id: "no-any", category: "语法", sc: "没有什么特别原因", wrong: "There is no any special reason", right: "There's no special reason / not any special reason", note: "no 和 any 不能连用（no any 中式双重否定）", wrongCount: 1, lastWrong: "2026-12-28", status: "active" },
     { id: "welfare-benefits", category: "词汇", sc: "公司福利", wrong: "the welfare from the company", right: "company benefits / employee benefits", note: "welfare=社会福利体系；公司福利=benefits", wrongCount: 1, lastWrong: "2026-12-28", status: "active" },
