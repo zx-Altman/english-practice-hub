@@ -2275,6 +2275,15 @@ const PRACTICE_DATA = {
   // ============ 笔记库（按场景） ============
   // ============ 随手练词组闪卡（连续两轮"认识"毕业） ============
   phrases: [
+    { id: "salmon", en: "salmon", zh: "三文鱼", note: "salmon roe 三文鱼籽" },
+    { id: "send-package", en: "send a package / mail a parcel", zh: "寄快递", note: "快递 package（美）/parcel（英）" },
+    { id: "contact-lenses", en: "contact lenses", zh: "隐形眼镜", note: "戴隐形 wear contacts；眼镜 glasses" },
+    { id: "photovoltaic", en: "photovoltaics / the solar industry", zh: "光伏", note: "PV 是缩写；光伏产业 the PV industry" },
+    { id: "acceptance-process", en: "acceptance / UAT sign-off", zh: "验收", note: "项目验收 acceptance；用户验收 UAT" },
+    { id: "home-delivery", en: "home delivery / delivered to my door", zh: "送货上门", note: "The delivery will be sent to my dorm" },
+    { id: "kidney-beans", en: "white kidney beans / green beans", zh: "云豆/四季豆", note: "白芸豆 white kidney beans；四季豆 green beans" },
+    { id: "semiconductor", en: "semiconductors / chips", zh: "半导体/芯片", note: "hot industry 热门行业语境" },
+
     { id: "under-the-bar", en: "under the bar", zh: "上杠 / 就位准备开练", note: "健身黑话：站到杠铃下准备 squat" },
     { id: "back-off", en: "back off a bit / go lighter", zh: "退一点 / 减重量", note: "感觉不对时主动降强度" },
     { id: "cut-out", en: "cut out (of power)", zh: "（机器/发动机）突然熄火断电", note: "The engine kept cutting out" },
