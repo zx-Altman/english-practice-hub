@@ -274,7 +274,7 @@
   </div>
 </div>
 
-<script src="data.js?v=2027-01-01"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
+<script src="data.js?v=2027-01-02"></script><!-- ?v= 版本号随 data.js 更新同步修改，用于绕过浏览器缓存 -->
 <script>
 (function () {
   "use strict";
@@ -1092,6 +1092,8 @@ ${it.notes && it.notes.length ? `- **要点**: ${it.notes.join('; ')}` : ''}`).j
         const parts = clean.split(/[\/,;；]/);
         const options = [];
         parts.forEach(part => {
+          // 跳过否定/警示片段（"不是 X"、"避免 X"、"别用 X"）——里面的英文是错误示范，不能当检测目标
+          if (/不是|不能用|别用|避免|错误|❌|而不是/.test(part)) return;
           const matches = part.match(/([a-zA-Z\s'\-]{2,})/g);
           if (matches) {
             matches.forEach(m => {
